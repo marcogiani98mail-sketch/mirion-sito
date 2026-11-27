@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /grazie.html
+Disallow: /fit/grazie.html
 
 Sitemap: https://mirionsoftware.com/sitemap.xml
