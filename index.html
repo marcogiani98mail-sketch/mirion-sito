@@ -24,8 +24,7 @@
      Il modulo usa i moduli di Netlify come il sito di Marco (Sito/modello.html): fuori da Netlify non manda niente.
      Bozza: online solo con il sì di Marco. -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/caratteri.css">
 <style>
 :root {
   --fondo: #0f0a11; --carta: #1b151d; --carta-2: #211b23; --linea: #2f2831; --linea-forte: #3d3440;
@@ -266,6 +265,7 @@ footer .privacy { max-width: 44rem; }
       <a href="#su-misura">Su misura</a>
       <a href="#come-funziona">Come funziona</a>
       <a href="#chi-siamo">Chi siamo</a>
+      <a href="/fit/">Mirion Fit</a>
       <a class="tasto primario" href="#attiva">Attiva il pass</a>
     </nav>
   </div>
@@ -331,6 +331,20 @@ footer .privacy { max-width: 44rem; }
         <div class="segreto vetro appare"><div class="lucchetto"><svg><use href="#i-lucchetto"/></svg></div><b>Per il tuo lavoro</b><div class="oscurato"><i style="width:65%"></i><i style="width:80%"></i></div></div>
       </div>
       <p class="chiave-nota appare">Il prossimo software di Mirion <span class="sfuma">potrebbe essere il tuo.</span></p>
+    </div>
+  </section>
+
+  <section class="blocco" id="mirion-fit" style="padding-top:20px;padding-bottom:20px">
+    <div class="contenitore">
+      <a class="vetro appare" href="/fit/" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:26px 28px;text-decoration:none;color:inherit">
+        <img src="/fit/img/mirion-fit.svg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:18px;flex:none">
+        <div style="flex:1;min-width:220px">
+          <p class="occhiello" style="margin-bottom:8px">Fatto con Mirion</p>
+          <h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800">Mirion Fit e Mirion Trainer</h2>
+          <p style="color:var(--testo-2);margin-top:8px">Le app per personal trainer e palestre: il diario e le schede per i clienti, e chi ha bisogno di te ogni mattina.</p>
+        </div>
+        <span class="tasto primario">Scopri Mirion Fit</span>
+      </a>
     </div>
   </section>
 
@@ -408,7 +422,7 @@ footer .privacy { max-width: 44rem; }
 <footer>
   <div class="contenitore">
     <a class="marchio" href="#inizio" style="font-size:1.05rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#marchio"/></svg>Mirion</a>
-    <span>© 2026 Marco Giani · Mirion alpha · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+    <span>© 2026 Marco Giani · Mirion alpha · <a href="/fit/">Mirion Fit</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
     <span class="privacy" id="privacy">I dati del modulo (numero dell'invito, nome, telefono, email, lavoro) servono solo a ricontattarti per l'alpha; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
   </div>
 </footer>
