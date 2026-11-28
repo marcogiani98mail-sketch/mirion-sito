@@ -1,33 +1,45 @@
-/* Le pagine semplici del sito di Mirion Fit (grazie, privacy, pagina non trovata): stesso tema di index.html. */
+/* Le pagine semplici del sito di Mirion Fit (grazie, privacy): stesso stile di index.html e delle app (prugna, vetro, Nunito). */
 :root {
-  --fondo: #0f0a11; --carta: #1b151d; --linea: #2f2831; --linea-forte: #3d3440;
-  --testo: #f4eef6; --testo-2: #c9bfcd; --tenue: #9a8f9e;
-  --viola: #b666ce; --lilla: #ebacff; --rosa: #d06ad8; --arancio: #ffa364; --blu: #48a0f4;
-  --titoli: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --corpo: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --viola: #a87cf0; --lilla: #d9c2ff; --rosa: #f08fb8;
+  --testo: #f5eeea; --testo-2: #c9bfc6; --tenue: #948a97;
+  --sfuma: linear-gradient(120deg in oklch, var(--viola), color-mix(in oklch, var(--viola), var(--rosa)) 50%, var(--rosa));
+  --titoli: "Nunito", system-ui, sans-serif; --corpo: "Nunito Sans", system-ui, sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; color: var(--testo); font: 16px/1.65 var(--corpo); background-color: var(--fondo);
-  background-image:
-    radial-gradient(800px 520px at 85% -10%, color-mix(in srgb, var(--viola) 32%, transparent), transparent 70%),
-    radial-gradient(800px 520px at -10% 110%, color-mix(in srgb, var(--blu) 12%, transparent), transparent 70%);
-  background-repeat: no-repeat; display: flex; flex-direction: column; }
+html { background: #110d1a; }
+body { margin: 0; min-height: 100vh; color: var(--testo); font: 16px/1.65 var(--corpo); display: flex; flex-direction: column; isolation: isolate;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / .05) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    linear-gradient(180deg, color-mix(in oklch, var(--viola) 26%, #15101f) 0%, color-mix(in oklch, var(--viola) 14%, #110d1a) 60%, color-mix(in oklch, var(--rosa) 10%, #110d1a) 100%);
+  background-attachment: fixed; }
+body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none; opacity: .85;
+  background:
+    radial-gradient(38% 30% at 18% 22%, color-mix(in oklch, var(--viola) 38%, transparent), transparent 70%),
+    radial-gradient(34% 28% at 84% 46%, color-mix(in oklch, var(--rosa) 28%, transparent), transparent 70%);
+  filter: blur(18px); animation: luci 40s ease-in-out infinite alternate; }
+@keyframes luci { 50% { transform: translate3d(5%, -4%, 0) scale(1.08); } 100% { transform: translate3d(-4%, 5%, 0) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 a { color: var(--lilla); }
 a:focus-visible { outline: 2px solid var(--lilla); outline-offset: 3px; }
-h1, h2 { font-family: var(--titoli); letter-spacing: -.03em; line-height: 1.06; margin: 0; }
+h1, h2 { font-family: var(--titoli); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; margin: 0; }
 .cima { width: min(880px, 100% - 32px); margin: 0 auto; padding: 22px 0; }
-.marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--testo); text-decoration: none; font: 800 1.25rem/1 var(--titoli); letter-spacing: -.03em; }
-.marchio img { width: 32px; height: 32px; }
+.marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--testo); text-decoration: none; font: 800 1.25rem/1 var(--titoli); }
+.marchio img { width: 34px; height: 34px; border-radius: 10px; }
 main { width: min(880px, 100% - 32px); margin: 0 auto; flex: 1; padding: 24px 0 64px; }
-.centro { display: grid; place-content: center; text-align: center; min-height: 60vh; gap: 18px; }
-.centro h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; }
+.centro { display: grid; place-content: center; justify-items: center; text-align: center; min-height: 60vh; gap: 18px; }
+.centro h1 { font-size: clamp(2.4rem, 7vw, 4rem); }
 .centro p { color: var(--testo-2); font-size: 1.1rem; max-width: 34rem; margin: 0 auto; }
-.sfuma { background: linear-gradient(90deg, var(--lilla), var(--rosa) 50%, var(--arancio)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.tasto { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 1.4rem; border-radius: 14px; margin: 8px auto 0;
-  font: 600 .95rem var(--corpo); text-decoration: none; color: #1a0f1c; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
-.testo h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 8px; }
+.sfuma { background: linear-gradient(100deg in oklch, var(--lilla), var(--rosa) 55%, #f6b3a0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tasto { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem; border-radius: 16px; margin: 8px auto 0;
+  font: 700 .98rem var(--titoli); text-decoration: none; color: var(--testo); background: var(--sfuma); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 14px 32px -14px color-mix(in oklch, var(--rosa) 80%, transparent); }
+.testo { padding: 32px; margin-top: 8px; border-radius: 28px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / .015) 45%), color-mix(in oklch, #1a1426 26%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), inset 0 0 0 1px rgb(255 255 255 / .09); }
+.testo h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 8px; }
 .testo h2 { font-size: 1.3rem; margin: 34px 0 8px; }
 .testo p, .testo li { color: var(--testo-2); }
 .testo .data { color: var(--tenue); font-size: .9rem; }
-footer { width: min(880px, 100% - 32px); margin: 0 auto; padding: 24px 0 calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); color: var(--tenue); font-size: .85rem; }
+@media (max-width: 520px) { .testo { padding: 22px; } }
+footer { width: min(880px, 100% - 32px); margin: 0 auto; padding: 24px 0 calc(28px + env(safe-area-inset-bottom, 0px)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); color: var(--tenue); font-size: .85rem; }
