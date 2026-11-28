@@ -1,0 +1,9 @@
+/* I caratteri del sito di Mirion Fit, gli stessi delle app: Nunito (titoli) e Nunito Sans (testo).
+   Stanno qui accanto alla pagina (caratteri/), non su Google Fonts: chi apre il sito non manda il suo IP a Google.
+   Licenza SIL Open Font License 1.1: licenze/OFL-nunito.txt e licenze/OFL-nunito-sans.txt. Solo latino (italiano compreso). */
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 600; font-display: swap; src: url("caratteri/nunito-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 700; font-display: swap; src: url("caratteri/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap; src: url("caratteri/nunito-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("caratteri/nunito-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("caratteri/nunito-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("caratteri/nunito-sans-latin-700-normal.woff2") format("woff2"); }
