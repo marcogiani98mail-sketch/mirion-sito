@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collegamento a Mirion</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0a11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/pagina.css">
+<!-- La pagina dove tornano Facebook, Google, TikTok, LinkedIn e Microsoft dopo «Accedi» dal centro di controllo di Mirion
+     (Flussi → Le API). L'indirizzo contiene il codice d'accesso: la pagina non lo manda da nessuna parte, lo mostra solo con
+     un tasto per copiarlo, perché lo incolli tu in Mirion sul tuo computer (Mirion controlla che l'accesso l'abbia aperto lei). -->
+<style>
+  .collega { display: grid; gap: 22px; max-width: 36rem; margin: 0 auto; padding-top: 4vh; }
+  .collega h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; }
+  .collega > p { color: var(--testo-2); font-size: 1.08rem; margin: 0; }
+  .segno { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: color-mix(in srgb, var(--viola) 22%, transparent); border: 1px solid color-mix(in srgb, var(--lilla) 30%, transparent); animation: entra .6s cubic-bezier(.2,.8,.2,1) both; }
+  .segno svg { width: 30px; height: 30px; stroke: var(--lilla); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .segno.no { background: color-mix(in srgb, var(--arancio) 18%, transparent); border-color: color-mix(in srgb, var(--arancio) 40%, transparent); }
+  .segno.no svg { stroke: var(--arancio); }
+  .carta { display: grid; gap: 14px; padding: 20px; border-radius: 20px; background: color-mix(in srgb, var(--carta) 85%, transparent); border: 1px solid var(--linea); backdrop-filter: blur(14px); animation: entra .6s .08s cubic-bezier(.2,.8,.2,1) both; }
+  .indirizzo { display: block; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linea-forte); background: var(--fondo); color: var(--testo-2); font: .85rem/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; word-break: break-all; max-height: 5.6em; overflow: auto; }
+  .copia { height: 52px; width: 100%; border: 0; border-radius: 14px; cursor: pointer; font: 700 1rem var(--corpo); color: #1a0f1c; background: linear-gradient(90deg, var(--lilla), var(--arancio)); transition: transform .2s, filter .2s; }
+  .copia:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .copia:focus-visible { outline: 2px solid var(--lilla); outline-offset: 3px; }
+  .copia.fatto { background: linear-gradient(90deg, #8fe3b0, #c6f6d5); }
+  ol { margin: 0; padding-left: 1.3rem; color: var(--testo-2); display: grid; gap: 6px; }
+  ol b { color: var(--testo); }
+  [hidden] { display: none !important; }
+  .piccolo { color: var(--tenue); font-size: .88rem; margin: 0; }
+  @keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .segno, .carta { animation: none; } .copia { transition: none; } }
+</style>
+</head>
+<body>
+<header class="cima"><a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a></header>
+<main>
+  <section class="collega" id="collega" aria-live="polite">
+    <div class="segno" id="segno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="titolo">Collegamento <span class="sfuma">quasi fatto.</span></h1>
+    <p id="sotto">Manca un passo: copia l’indirizzo e incollalo in Mirion.</p>
+    <div class="carta" id="carta">
+      <code class="indirizzo" id="indirizzo"></code>
+      <button class="copia" id="copia" type="button">Copia l’indirizzo</button>
+      <ol>
+        <li>Premi <b>Copia l’indirizzo</b> qui sopra.</li>
+        <li>Torna in <b>Mirion</b>, in <b>Flussi → Le API</b>, nella riga di <b id="chi2">questo servizio</b>.</li>
+        <li>Incollalo nella casella <b>«Incolla qui l’indirizzo»</b> e premi <b>Collega</b>.</li>
+      </ol>
+      <p class="piccolo">Il codice vale pochi minuti e funziona una volta sola. Questa pagina non lo manda da nessuna parte: lo usa solo la tua Mirion.</p>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Marco Giani · Mirion alpha · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></footer>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search)
+  var stato = q.get('state') || ''
+  // chi ha aperto l'accesso, dal «state» che mette Mirion (google-…, tiktok-…, linkedin-…, ms-…; Facebook: solo cifre e lettere)
+  var chi = /^google-/.test(stato) ? 'Google' : /^tiktok-/.test(stato) ? 'TikTok' : /^linkedin-/.test(stato) ? 'LinkedIn' : /^ms-/.test(stato) ? 'Microsoft' : stato ? 'Facebook' : null
+  var $ = function (id) { return document.getElementById(id) }
+  if (chi) $('chi2').textContent = chi
+  var errore = q.get('error') || q.get('error_code')
+  var codice = q.get('code')
+  if (errore) {
+    $('segno').className = 'segno no'
+    $('segno').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>'
+    $('titolo').textContent = 'Collegamento non riuscito'
+    var perche = q.get('error_description') || q.get('error_message') || errore
+    $('sotto').textContent = (chi ? chi + ' ha risposto: ' : 'Risposta: ') + perche.replace(/\+/g, ' ') + '. Torna in Mirion e premi di nuovo «Accedi»: se hai detto no per sbaglio, questa volta accetta i permessi.'
+    $('carta').hidden = true
+    return
+  }
+  if (!codice) {
+    $('titolo').innerHTML = 'Qui arriva <span class="sfuma">il collegamento.</span>'
+    $('sotto').textContent = 'Questa pagina si apre da sola dopo «Accedi» nel centro di controllo di Mirion (Flussi → Le API). Da qui non c’è niente da fare.'
+    $('carta').hidden = true
+    return
+  }
+  $('titolo').innerHTML = (chi ? chi + ' ha detto sì. ' : 'Accesso riuscito. ') + '<span class="sfuma">Ultimo passo.</span>'
+  $('indirizzo').textContent = location.href
+  var tasto = $('copia')
+  tasto.addEventListener('click', function () {
+    var fatto = function () { tasto.textContent = 'Copiato: ora incollalo in Mirion'; tasto.classList.add('fatto') }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(fatto, seleziona)
+    else seleziona()
+    function seleziona () { var r = document.createRange(); r.selectNodeContents($('indirizzo')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); tasto.textContent = 'Premi Ctrl+C per copiare' }
+  })
+})()
+</script>
+</body>
+</html>
