@@ -4,40 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · Mirion</title>
-<meta name="description" content="Come usiamo i dati del modulo «Attiva il pass» di Mirion alpha.">
+<meta name="description" content="Come Mirion usa i dati: il sito, il programma Mirion e i collegamenti con Meta, Google, Microsoft e gli altri servizi.">
 <meta name="theme-color" content="#0f0a11">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/caratteri.css">
 <link rel="stylesheet" href="pagina.css">
-<!-- Bozza scritta da Claude il 27-11-2026 sui dati che il modulo raccoglie davvero. Da far vedere al consulente prima di pubblicarla
-     (Sito/Sito.md: «Il testo della privacy, con il consulente»). -->
+<!-- BOZZA del 29-11-2026, scritta da Claude partendo dalle bozze legali di Sava (repo Mirion, Condiviso/Procedure/Documenti legali:
+     02 Informativa privacy e cookie, 06 Registro dei trattamenti, 10 Procedura per i diritti delle persone).
+     NON è consulenza legale: va fatta controllare al consulente privacy PRIMA di mandare l'app Meta «Mirion» in revisione
+     e prima della verifica Google. Quando l'impresa ha la partita IVA, il titolare diventa l'impresa (vedi 01 Dati dell'impresa).
+     Se cambiano i trattamenti, aggiornare anche il registro (06) e i DPA (04, 05). -->
+<style>
+  .testo ul { padding-left: 1.2rem; display: grid; gap: 6px; }
+  .testo b { color: var(--testo); }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .indice a { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linea-forte); text-decoration: none; font-size: .88rem; color: var(--testo-2); }
+  .indice a:hover { border-color: var(--lilla); color: var(--testo); }
+  .tabella { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 10px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--linea); color: var(--testo-2); }
+  th { color: var(--testo); font-weight: 600; }
+  .nota { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--linea-forte); background: color-mix(in srgb, var(--carta) 85%, transparent); }
+</style>
 </head>
 <body>
 <header class="cima"><a class="marchio" href="./"><img src="favicon.svg" alt="">Mirion</a></header>
 <main class="testo">
   <h1>Come usiamo i tuoi dati</h1>
-  <p class="data">Informativa sul modulo «Attiva il pass» · aggiornata il 27 novembre 2026</p>
+  <p class="data">Informativa privacy di Mirion (artt. 13 e 14 del Regolamento UE 2016/679, «GDPR») · aggiornata il 29 novembre 2026</p>
 
-  <h2>Chi li tratta</h2>
-  <p>Il titolare è Marco Giani. Per qualsiasi domanda sui tuoi dati scrivi a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>.</p>
+  <ul class="indice">
+    <li><a href="#titolare">Chi li tratta</a></li>
+    <li><a href="#sito">Il sito</a></li>
+    <li><a href="#programma">Il programma Mirion</a></li>
+    <li><a href="#collegamenti">I collegamenti</a></li>
+    <li><a href="#google">Dati di Google</a></li>
+    <li><a href="#ia">L'intelligenza artificiale</a></li>
+    <li><a href="#diritti">I tuoi diritti</a></li>
+    <li><a href="cancellazione-dati.html">Cancellare i dati</a></li>
+  </ul>
 
-  <h2>Quali dati</h2>
-  <p>Quelli che scrivi nel modulo: il numero dell'invito (se ce l'hai), il nome, l'email, il telefono e il lavoro (facoltativi), e il consenso a essere ricontattato. Non usiamo cookie di profilazione né strumenti che tracciano quello che fai sul sito.</p>
+  <h2 id="titolare">Chi li tratta</h2>
+  <p>Il titolare del trattamento è <b>Marco Giani</b> («Mirion»). Per qualsiasi domanda sui tuoi dati scrivi a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. Non abbiamo nominato un responsabile della protezione dei dati (DPO), perché per ora non è obbligatorio.</p>
 
-  <h2>Perché e su che base</h2>
-  <p>Solo per ricontattarti e farti entrare nell'alpha di Mirion: fissare il primo incontro e parlare del software che ti serve. La base è il consenso che dai spuntando la casella; puoi ritirarlo quando vuoi, scrivendoci.</p>
+  <h2 id="sito">Il sito mirionsoftware.com</h2>
+  <p><b>Quali dati.</b> Quelli che scrivi nel modulo «Attiva il pass» (o «Richiedi l'accesso» su Mirion Fit): il numero dell'invito se ce l'hai, il nome, l'email e, se vuoi, il telefono e il lavoro che fai, più la spunta del consenso. Non chiediamo dati sulla salute: non scriverli nei campi liberi.</p>
+  <p><b>Perché e su che base.</b> Per ricontattarti, fissare il primo incontro e darti l'accesso a Mirion: è una tua richiesta, quindi la base sono le misure prima di un contratto (art. 6.1.b GDPR). Senza nome ed email non possiamo ricontattarti; gli altri campi sono facoltativi.</p>
+  <p><b>Come arrivano.</b> Quando mandi il modulo, il sito ti prepara una mail per noi: i dati passano dal tuo servizio di posta e arrivano alla nostra casella Gmail (Google). Il sito è ospitato da GitHub Pages (GitHub, Inc.), che registra per sicurezza i dati tecnici delle visite (indirizzo IP, browser, ora) e non riceve i dati del modulo.</p>
+  <p><b>Cookie.</b> Il sito non usa cookie di profilazione, né strumenti che misurano o tracciano quello che fai (niente Google Analytics, niente pixel dei social). I caratteri sono sul sito stesso, quindi aprendolo non mandi niente a Google o ad altri. Per questo non c'è un banner dei cookie.</p>
+  <p><b>Per quanto tempo.</b> 12 mesi dall'ultimo contatto, poi li cancelliamo. Se diventi cliente, passano al contratto e seguono i suoi tempi (per le fatture, 10 anni come chiede la legge).</p>
 
-  <h2>Chi li vede</h2>
-  <p>Marco Giani e Leonardo Savarese, che ti ricontattano. Non li cediamo né li vendiamo a nessuno. Il sito è ospitato da GitHub Pages (GitHub, Inc.), che non riceve i dati del modulo; i caratteri del sito stanno sul sito stesso, quindi aprendolo non mandi niente a Google o ad altri. Quando mandi il modulo, il sito ti prepara una mail per noi: i dati passano dal tuo servizio di posta e arrivano alla nostra casella Gmail.</p>
+  <h2 id="programma">Il programma Mirion</h2>
+  <p>Mirion è un programma che si installa sul tuo computer. Quello che ci scrivi (attività, appuntamenti, note, clienti, conti) resta <b>sul tuo computer</b>: noi non lo riceviamo e non lo vediamo. Le chiavi e i codici d'accesso dei servizi che colleghi sono salvati <b>cifrati</b> sul tuo computer, con la protezione del sistema operativo, e non vengono mandati a noi.</p>
+  <p>Mirion Fit e Mirion Trainer, le app per personal trainer e clienti, hanno una loro informativa: <a href="fit/privacy.html">la privacy di Mirion Fit</a>.</p>
 
-  <h2>Per quanto tempo</h2>
-  <p>Finché serve per l'alpha, o finché non ci chiedi di cancellarli: lo facciamo appena lo chiedi.</p>
+  <h2 id="collegamenti">I collegamenti con altri servizi</h2>
+  <p>Dentro Mirion puoi scegliere di collegare i tuoi account di altri servizi, per vedere e gestire tutto in un posto solo. Ogni collegamento parte solo se lo attivi tu, con il pulsante «Accedi» del servizio, e puoi toglierlo quando vuoi. Mirion chiede solo i permessi che servono alla funzione che usi e legge o scrive i dati <b>dal tuo computer direttamente verso quel servizio</b>: non passano da server nostri e non li conserviamo noi.</p>
+  <div class="tabella">
+  <table>
+    <thead><tr><th>Servizio</th><th>Cosa può leggere o fare Mirion, se lo colleghi</th><th>A cosa serve</th></tr></thead>
+    <tbody>
+      <tr><td>Meta: Facebook, Instagram, WhatsApp</td><td>nome e immagine della tua Pagina e del profilo Instagram professionale, i post, i commenti e le statistiche; pubblicare post e rispondere ai commenti quando lo chiedi tu; mandare e ricevere i messaggi WhatsApp del tuo numero aziendale</td><td>vedere i tuoi social nella card Social, rispondere e programmare i post</td></tr>
+      <tr><td>Google: Gmail, Calendar, YouTube, Business Profile</td><td>le tue email (leggere, ordinare, preparare bozze), gli eventi del calendario, i dati del tuo canale YouTube, la scheda della tua attività e le recensioni</td><td>la posta di Mirion Mail, l'agenda, i numeri dei social e le recensioni</td></tr>
+      <tr><td>Microsoft 365</td><td>la posta e il calendario di Outlook</td><td>come per Google, se usi Microsoft</td></tr>
+      <tr><td>TikTok, LinkedIn</td><td>i dati di base del profilo, i post e le loro statistiche</td><td>vedere i numeri dei social</td></tr>
+      <tr><td>Telegram</td><td>i messaggi del bot che colleghi tu</td><td>ricevere avvisi e messaggi</td></tr>
+      <tr><td>Stripe</td><td>pagamenti, incassi e clienti del tuo account Stripe</td><td>vedere gli incassi</td></tr>
+      <tr><td>Cal.com</td><td>le prenotazioni del tuo calendario</td><td>gli appuntamenti nell'agenda</td></tr>
+      <tr><td>VIES (Commissione europea)</td><td>la partita IVA che scrivi tu</td><td>controllare che una partita IVA esista</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Non vendiamo questi dati, non li usiamo per pubblicità e non li usiamo per costruire profili su di te o sulle persone che ti scrivono. Ognuno di questi servizi tratta i tuoi dati anche secondo la sua informativa (per esempio quella di Meta o di Google), che accetti quando apri il tuo account con loro.</p>
+  <p><b>Base giuridica.</b> L'esecuzione del servizio che ci chiedi (art. 6.1.b GDPR). Se nei messaggi, nei commenti o nelle email ci sono dati di altre persone (per esempio i tuoi clienti), per quei dati il titolare sei tu e Mirion è solo lo strumento che usi: noi non li riceviamo.</p>
+  <p><b>Per quanto tempo.</b> Finché tieni il collegamento. Quando lo togli, Mirion cancella dal tuo computer la chiave d'accesso e smette di leggere i dati. Come fare è spiegato in <a href="cancellazione-dati.html">Cancellare i tuoi dati</a>.</p>
 
-  <h2>I tuoi diritti</h2>
-  <p>Puoi chiederci in ogni momento di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso o averne una copia, e opporti al loro uso, scrivendo a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. Se pensi che li usiamo male, puoi fare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+  <h2 id="google">Dati ricevuti dalle API di Google</h2>
+  <p>L'uso e il trasferimento ad altre app delle informazioni ricevute dalle API di Google rispettano le <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Norme sui dati utente dei servizi API di Google</a>, compresi i requisiti di Uso limitato. In particolare: i dati di Gmail, Calendar, YouTube e Business Profile si usano solo per le funzioni di Mirion che vedi; non li trasferiamo a terzi se non per farle funzionare (vedi <a href="#ia">l'intelligenza artificiale</a>, solo se la attivi), per obbligo di legge o con il tuo consenso; non li usiamo per pubblicità; nessuna persona li legge, salvo tuo consenso per un caso preciso, per motivi di sicurezza o per obbligo di legge; non li usiamo per addestrare modelli di intelligenza artificiale.</p>
 
-  <p style="margin-top:36px"><a href="./#attiva">← Torna al modulo</a></p>
+  <h2 id="ia">L'intelligenza artificiale (facoltativa)</h2>
+  <p>Mirion funziona anche senza intelligenza artificiale. Se la attivi, mettendo nel programma la tua chiave di Anthropic, Mirion può mandare ad Anthropic (il modello Claude) il testo che serve per la richiesta che fai in quel momento: per esempio un commento a cui preparare la risposta, una mail da riassumere o l'idea di un post. Lo manda dal tuo computer, solo quando lo chiedi tu, e la risposta resta una proposta che puoi cambiare prima di usarla. Anthropic, PBC ha sede negli Stati Uniti e, secondo le sue condizioni commerciali, non usa i dati mandati tramite le sue API per addestrare i suoi modelli.</p>
+
+  <h2 id="estero">Fuori dall'Unione europea</h2>
+  <p>Alcuni servizi (Meta, Google, Microsoft, GitHub, Stripe, Anthropic, LinkedIn, TikTok, Telegram) hanno sede o server fuori dall'Unione europea, soprattutto negli Stati Uniti. Quando colleghi un tuo account, il trasferimento avviene fra te e quel servizio, sulla base della decisione di adeguatezza UE-USA (Data Privacy Framework) per le società certificate, o delle clausole contrattuali standard della Commissione europea.</p>
+
+  <h2 id="chi">Chi vede i dati che riceviamo noi</h2>
+  <p>Solo le persone di Mirion che ti ricontattano o ti danno assistenza, autorizzate e istruite: Marco Giani e Leonardo Savarese. Non vendiamo e non cediamo i tuoi dati a nessuno. Non prendiamo decisioni automatiche su di te.</p>
+
+  <h2 id="sicurezza">Sicurezza</h2>
+  <p>Chiavi e password cifrate sul tuo computer, collegamenti solo in HTTPS, il server locale di Mirion raggiungibile solo dal tuo computer, aggiornamenti del programma firmati. Se succedesse una violazione dei dati che ti riguarda, ti avviseremo e avviseremo il Garante come prevede la legge.</p>
+
+  <h2 id="diritti">I tuoi diritti</h2>
+  <p>Puoi chiederci in ogni momento di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso, averne una copia in un formato leggibile, opporti al loro uso e ritirare il consenso, senza che cambi quello che è stato fatto prima (artt. 15-22 GDPR). Scrivi a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>: rispondiamo entro un mese, gratis. Per cancellare i dati dei collegamenti trovi i passi in <a href="cancellazione-dati.html">Cancellare i tuoi dati</a>. Se pensi che li usiamo male, puoi fare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+
+  <h2 id="modifiche">Se cambia qualcosa</h2>
+  <p>Se aggiungiamo un servizio o cambiamo il modo in cui usiamo i dati, aggiorniamo questa pagina e la data in alto. Per i cambiamenti importanti te lo diciamo anche dentro Mirion.</p>
+
+  <p style="margin-top:36px"><a href="./">← Torna al sito</a></p>
 </main>
-<footer>© 2026 Marco Giani · Mirion alpha · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></footer>
+<footer>© 2026 Marco Giani · Mirion · <a href="privacy.html">Privacy</a> · <a href="cancellazione-dati.html">Cancellare i dati</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></footer>
 </body>
 </html>
