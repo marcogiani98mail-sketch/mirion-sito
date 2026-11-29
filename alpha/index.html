@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mirion Alpha · tutta la tua azienda, in un posto solo</title>
-<meta name="description" content="Mirion Alpha è il gestionale con l'IA per piccole aziende: giornata, task, calendario, clienti, preventivi, conti e squadra in un posto solo. Si entra con il pass del volantino.">
+<meta name="description" content="Mirion Alpha è il gestionale con l'IA per piccole aziende: giornata, task, calendario, clienti, preventivi, conti e squadra in un posto solo. Si entra con il codice del biglietto d'invito.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b1427">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Mirion Alpha">
 <meta property="og:title" content="Mirion Alpha">
-<meta property="og:description" content="Tutta la tua azienda, in un posto solo. Si entra con il pass del volantino.">
+<meta property="og:description" content="Tutta la tua azienda, in un posto solo. Si entra con il codice del biglietto d'invito.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <!-- Marco, 29-11-2026: «l'alpha serve per far capire com'è Mirion Alpha e quali cose può fare: con la giusta implementazione possiamo fare
@@ -239,17 +239,6 @@ section.blocco { padding: 80px 0; }
 @media (max-width: 960px) { .passi, .giorno { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .passi, .giorno { grid-template-columns: 1fr; } }
 
-/* prezzi */
-.piani { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.piano { padding: 28px; display: grid; gap: 10px; align-content: start; }
-.piano.su { box-shadow: var(--filo), 0 0 0 2px color-mix(in oklch, var(--rosa) 60%, transparent), 0 30px 60px -36px color-mix(in oklch, var(--viola) 50%, #0b0712); }
-.piano .t { font: 800 1.1rem/1 var(--titoli); }
-.piano .p { font: 800 2.6rem/1 var(--titoli); }
-.piano .p small { font: 600 1rem var(--corpo); color: var(--tenue); }
-.piano .m { color: var(--testo-2); font-size: .94rem; }
-.nota { margin-top: 16px; color: var(--tenue); font-size: .9rem; }
-@media (max-width: 820px) { .piani { grid-template-columns: 1fr; } }
-
 /* domande */
 .domande { max-width: 860px; padding: 8px 10px; }
 details { border-radius: 18px; transition: background .3s ease; }
@@ -369,9 +358,8 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
       <a href="#cosa-fa">Cosa fa</a>
       <a href="#vantaggi">Vantaggi</a>
       <a href="#come-si-usa">Come si usa</a>
-      <a href="#prezzi">Prezzi</a>
       <span class="mio-pass" id="mio-pass"></span>
-      <a class="tasto primario" href="#attiva">Attiva il mio pass</a>
+      <a class="tasto primario" href="#attiva">Ti richiamiamo?</a>
     </nav>
   </div>
 </header>
@@ -384,17 +372,17 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
       <div>
         <span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Solo con il pass</span>
         <h1>Mirion Alpha si apre <span class="sfuma">con il tuo pass.</span></h1>
-        <p class="lead">Il pass è il codice stampato sul tuo volantino, sotto il QR. Ogni volantino ha il suo: vale per un'azienda sola.</p>
+        <p class="lead">Il pass è il codice sul retro del tuo biglietto, sotto il QR. Lo scrivi una volta: poi resta salvato su questo dispositivo.</p>
       </div>
       <div class="vetro chiave">
         <h2>Scrivi il tuo pass</h2>
         <p>Se hai inquadrato il QR, è già scritto qui sotto.</p>
         <form id="porta" novalidate style="padding:0">
-          <label class="campo"><span>Il codice del volantino</span><input class="codice" id="codice" type="text" name="pass" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="MA00-XXXXXXXX" required></label>
+          <label class="campo"><span>Il codice del tuo invito</span><input class="codice" id="codice" type="text" name="pass" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="MA00-XXXXXXXX" required></label>
           <p class="errore" id="errore-porta" role="alert"></p>
-          <button class="tasto primario" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Apri Mirion Alpha</button>
+          <button class="tasto primario" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Attiva il mio pass</button>
         </form>
-        <p class="senza">Non hai un volantino? Scrivici a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>: i posti dell'alpha sono pochi, ma ogni tanto se ne libera uno.</p>
+        <p class="senza">Non hai un invito? Scrivici a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>: i posti dell'alpha sono pochi, ma ogni tanto se ne libera uno.</p>
       </div>
     </div>
   </section>
@@ -408,7 +396,7 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
         <h1>Tutta la tua azienda, <span class="sfuma">in un posto solo.</span></h1>
         <p class="lead"><b>Mirion Alpha</b> è la versione pulita di Mirion: un nucleo semplice (la giornata, le task, il calendario, i clienti, i conti e la squadra) a cui si aggiungono i pezzi che servono al tuo lavoro. Con la giusta preparazione fa <b>un po' di tutto</b>, e lo prepariamo insieme a te.</p>
         <div class="azioni">
-          <a class="tasto primario" href="#attiva">Attiva il mio pass<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="tasto primario" href="#attiva">Vuoi che ti richiamiamo?<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="tasto" href="#cosa-fa">Guarda cosa fa</a>
         </div>
       </div>
@@ -478,9 +466,9 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
         <h2>Dal volantino al lavoro di tutti i giorni, <span class="sfuma">in quattro passi.</span></h2>
       </div>
       <div class="passi">
-        <div class="passo vetro appare"><div class="n">1</div><h3>Attivi il pass</h3><p>Qui sotto, con nome, mail e che lavoro fai. Ti arriva una nostra chiamata.</p></div>
+        <div class="passo vetro appare"><div class="n">1</div><h3>Attivi il pass</h3><p>Scrivi il codice del biglietto, o inquadra il QR: Mirion Alpha si apre e il pass resta salvato. Se vuoi, ci lasci i tuoi dati e ti chiamiamo.</p></div>
         <div class="passo vetro appare"><div class="n">2</div><h3>Lo prepariamo insieme</h3><p>Un incontro da te: ci racconti il lavoro, e mettiamo dentro i tuoi contatti, il calendario e i movimenti della banca.</p></div>
-        <div class="passo vetro appare"><div class="n">3</div><h3>Entri con mail e pass</h3><p>Quando il tuo accesso è pronto, apri Mirion Alpha con la tua mail e lo stesso pass del volantino.</p></div>
+        <div class="passo vetro appare"><div class="n">3</div><h3>Entri con mail e pass</h3><p>Quando il tuo accesso è pronto, apri il programma con la tua mail e lo stesso codice del biglietto.</p></div>
         <div class="passo vetro appare"><div class="n">4</div><h3>Lo usi ogni giorno</h3><p>Oggi la mattina, le task durante il giorno, i conti a fine settimana. E inviti la tua squadra.</p></div>
       </div>
       <div class="vetro giorno appare">
@@ -492,21 +480,6 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
     </div>
   </section>
 
-  <section class="blocco" id="prezzi">
-    <div class="contenitore">
-      <div class="titolo-blocco appare">
-        <p class="occhiello">Quanto costa</p>
-        <h2>Un prezzo per azienda, <span class="sfuma">al mese.</span></h2>
-      </div>
-      <div class="piani">
-        <div class="piano vetro appare"><div class="t">Solo</div><div class="p">19 € <small>al mese</small></div><div class="m">Per chi lavora da solo: tutto il nucleo.</div></div>
-        <div class="piano vetro su appare"><div class="t">Base</div><div class="p">29 € <small>al mese</small></div><div class="m">Per una piccola squadra: il nucleo e le persone con i loro ruoli.</div></div>
-        <div class="piano vetro appare"><div class="t">Pro</div><div class="p">59 € <small>al mese</small></div><div class="m">Per chi vuole di più: più IA e i collegamenti in arrivo.</div></div>
-      </div>
-      <p class="nota">Durante l'alpha ne parliamo al primo incontro: niente si paga prima che ci siamo accordati.</p>
-    </div>
-  </section>
-
   <section class="blocco" id="domande">
     <div class="contenitore">
       <div class="titolo-blocco appare"><p class="occhiello">Domande</p><h2>Quello che ci chiedono.</h2></div>
@@ -515,7 +488,7 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
         <details><summary>E sul telefono?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Si apre anche lì, ma Alpha è pensata per il computer, dove si lavora con calma. La versione comoda per il telefono è fra le cose in arrivo.</p></details>
         <details><summary>L'IA legge tutti i miei dati?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Legge solo quello che le dai quando usi una card (per esempio le due righe di un preventivo), e lo legge Claude di Anthropic passando dal nostro server. Se non la usi, non legge niente, e Mirion funziona lo stesso.</p></details>
         <details><summary>Posso portare dentro quello che ho già?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sì: lo facciamo insieme al primo incontro. Contatti, calendario, fogli Excel e i movimenti della banca (il file che scarichi dall'home banking) entrano in Mirion.</p></details>
-        <details><summary>Il pass vale per sempre?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Un pass si attiva una volta sola, per un'azienda. Dopo lo usi, con la tua mail, per entrare in Mirion Alpha. Le persone della tua squadra le inviti tu, da dentro l'app.</p></details>
+        <details><summary>Devo lasciare i miei dati?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Per guardare Mirion Alpha basta il pass. I tuoi dati ce li lasci solo se vuoi che ti richiamiamo: un pass vale per un'azienda, e le persone della tua squadra le inviti tu, da dentro l'app.</p></details>
       </div>
     </div>
   </section>
@@ -523,9 +496,9 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
   <section class="blocco" id="attiva">
     <div class="contenitore accesso">
       <div class="vetro spiega appare">
-        <p class="occhiello" style="margin:0">Attiva il mio pass</p>
-        <h2>Il tuo posto <span class="sfuma">nell'alpha.</span></h2>
-        <p>Attiva il pass con i tuoi dati: ti chiamiamo noi per fissare il primo incontro e preparare Mirion sul tuo lavoro.</p>
+        <p class="occhiello" style="margin:0">Solo se vuoi</p>
+        <h2>Vuoi che <span class="sfuma">ti richiamiamo?</span></h2>
+        <p>Lasciaci i tuoi dati: ti chiamiamo noi per fissare il primo incontro e preparare Mirion sul tuo lavoro. Non è obbligatorio: il pass funziona anche senza.</p>
         <p>Una persona vera ti risponde, una alla volta.</p>
         <div class="contatti">
           <span><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+393926980523">Marco · +39 392 698 0523</a></span>
@@ -558,10 +531,10 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
           <label class="campo"><span>Cosa vorresti avere sotto mano? <em>(facoltativo)</em></span><input type="text" name="desiderio" maxlength="140" placeholder="Es. i preventivi e chi deve ancora pagare"></label>
           <label class="consenso"><input type="checkbox" name="consenso" required><span>Acconsento a essere ricontattato per l'alpha di Mirion. <a href="privacy.html">Come usiamo i tuoi dati</a>.</span></label>
           <p class="errore" id="errore-form" role="alert"></p>
-          <button class="tasto primario" type="submit" id="tasto-attiva">Attiva il mio pass</button>
-          <p class="piccolo">Il pass si attiva una volta sola.</p>
+          <button class="tasto primario" type="submit" id="tasto-attiva">Richiamatemi</button>
+          <p class="piccolo">Una persona vera, una alla volta.</p>
         </form>
-        <div class="grazie" role="status" tabindex="-1"><div class="icona-tema"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div><b id="grazie-titolo">Pass attivato</b><p id="grazie-testo">Ti chiamiamo presto per fissare il primo incontro. Quando il tuo accesso è pronto, entri in Mirion Alpha con la tua mail e questo pass.</p></div>
+        <div class="grazie" role="status" tabindex="-1"><div class="icona-tema"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div><b id="grazie-titolo">Ricevuto</b><p id="grazie-testo">Ti chiamiamo presto per fissare il primo incontro. Quando il tuo accesso è pronto, entri in Mirion Alpha con la tua mail e questo pass.</p></div>
       </div>
     </div>
   </section>
@@ -588,7 +561,7 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
   function leggi () { try { return JSON.parse(localStorage.getItem(CHIAVE)); } catch (e) { return null; } }
   function tieni (v) { try { v ? localStorage.setItem(CHIAVE, JSON.stringify(v)) : localStorage.removeItem(CHIAVE); } catch (e) {} }
   function pulisci (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-  function bello (s) { var p = pulisci(s); return p.length > 4 ? p.slice(0, 4) + '-' + p.slice(4) : p; }
+  function bello (s) { var p = pulisci(s); return /^MA/.test(p) && p.length > 4 ? p.slice(0, 4) + '-' + p.slice(4) : p.replace(/^(INVITO|N)(?=\d)/, ''); }
   function chiama (percorso, corpo) {
     return fetch(SERVER + percorso, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._stato = r.status; return d; }); });
@@ -613,7 +586,7 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
     return chiama('/pass/controlla', { codice: codice }).then(function (d) {
       if (d._stato === 200 && d.valido) return apri(codice, d);
       if (inSilenzio) { tieni(null); return; }
-      err.textContent = d.errore || (d._stato === 429 ? 'Troppi tentativi: riprova fra un minuto.' : 'Questo codice non torna. Controlla il pass stampato sul tuo volantino.');
+      err.textContent = d.errore || (d._stato === 429 ? 'Troppi tentativi: riprova fra un minuto.' : 'Questo codice non torna: controlla il retro del tuo biglietto.');
     }).catch(function () {
       err.textContent = 'Non riesco a controllare il pass in questo momento. Riprova fra poco, o scrivici a ' + MIRION_MAIL + '.';
     }).then(function () { tasto.disabled = false; });
@@ -621,7 +594,7 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
   porta.addEventListener('submit', function (e) {
     e.preventDefault();
     var c = bello(campo.value);
-    if (!/^MA\d{2}-[A-Z0-9]{8}$/.test(c)) { err.textContent = 'Il pass ha questa forma: MA, due numeri, un trattino e otto lettere o cifre.'; campo.focus(); return; }
+    if (!/^MA\d{2}-[A-Z0-9]{8}$/.test(c) && !/^\d{1,4}$/.test(c)) { err.textContent = 'Il codice ha questa forma: MA, due numeri, un trattino e otto lettere o cifre.'; campo.focus(); return; }
     controlla(c);
   });
   var dalQR = new URLSearchParams(location.search).get('pass'), salvato = leggi();
@@ -740,7 +713,7 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
     box.classList.add('inviato'); box.querySelector('.grazie').focus();
   }
   function giaAttivo () {
-    fatto('Questo pass è già attivo', 'Entra in Mirion Alpha con la mail che hai scritto e questo pass: <a href="' + APP + '">apri Mirion Alpha</a>. Se non sei stato tu ad attivarlo, scrivici a <a href="mailto:' + MIRION_MAIL + '">' + MIRION_MAIL + '</a>.');
+    fatto('Ci hai già lasciato i tuoi dati', 'Ti richiamiamo noi. Quando il tuo accesso è pronto, entri nel <a href="' + APP + '">programma</a> con la tua mail e questo pass. Se non sei stato tu, scrivici a <a href="mailto:' + MIRION_MAIL + '">' + MIRION_MAIL + '</a>.');
   }
   // se il server non risponde, il pass parte con una mail già scritta per noi: così nessuno resta fuori
   function conLaMail (d) {
@@ -753,14 +726,14 @@ footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 24px; align-item
     if (!f.checkValidity()) { var primo = f.querySelector(':invalid'); errF.textContent = primo.name === 'consenso' ? 'Spunta il consenso per farti ricontattare.' : primo.name === 'mail' ? 'Scrivi una mail valida.' : primo.name === 'nome' ? 'Scrivi il tuo nome.' : 'Controlla il telefono: solo numeri, spazi e +.'; primo.focus(); return; }
     var settore = (f.querySelector('input[name=settore]:checked') || {}).value || '';
     var d = { codice: passOk.codice, nome: f.nome.value.trim(), azienda: f.azienda.value.trim(), mail: f.mail.value.trim(), telefono: f.telefono.value.trim(), lavoro: [settore, f.desiderio.value.trim()].filter(Boolean).join(' · '), consenso: true };
-    tastoA.disabled = true; tastoA.textContent = 'Lo attiviamo…';
+    tastoA.disabled = true; tastoA.textContent = 'Lo mandiamo…';
     chiama('/pass/attiva', d).then(function (r) {
-      if (r._stato === 200 && r.ok) return fatto('Pass attivato', 'Ti chiamiamo presto per fissare il primo incontro. Quando il tuo accesso è pronto, entri in <a href="' + APP + '">Mirion Alpha</a> con <b>' + esc(d.mail) + '</b> e il pass <b>' + esc(d.codice) + '</b>.');
+      if (r._stato === 200 && r.ok) return fatto('Ricevuto', 'Ti chiamiamo presto per fissare il primo incontro. Quando il tuo accesso è pronto, entri in <a href="' + APP + '">Mirion Alpha</a> con <b>' + esc(d.mail) + '</b> e il pass <b>' + esc(d.codice) + '</b>.');
       if (r._stato === 409 && /già attivo/.test(r.errore || '')) return giaAttivo();
       if (r._stato >= 500 || !r._stato) return conLaMail(d);
       errF.textContent = r.errore || 'Qualcosa non torna: riprova.';
     }).catch(function () { conLaMail(d); })
-      .then(function () { tastoA.disabled = false; tastoA.textContent = 'Attiva il mio pass'; });
+      .then(function () { tastoA.disabled = false; tastoA.textContent = 'Richiamatemi'; });
   });
 
   // le card che appaiono piano mentre scorri

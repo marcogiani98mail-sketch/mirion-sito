@@ -378,28 +378,21 @@ footer .privacy { max-width: 44rem; }
       <div class="spiega vetro appare">
         <p class="occhiello">Il tuo pass</p>
         <h2>Il biglietto è <span class="sfuma">la tua chiave.</span></h2>
-        <p>Se hai ricevuto il biglietto Mirion, scrivi qui il numero del tuo invito: ti richiamiamo noi per fissare il primo incontro.</p>
-        <p>Non hai un invito? Lasciaci comunque i tuoi dati: i posti dell'alpha sono pochi, ma ogni tanto se ne libera uno.</p>
-        <div class="numero-invito">N° <i></i></div>
-        <div class="numero-invito" style="padding-top:0"><small>Il numero è scritto a mano sul retro della brochure.</small></div>
+        <p>Se hai ricevuto il biglietto Mirion, scrivi qui il codice del tuo invito: si apre Mirion Alpha, con tutto quello che sa fare.</p>
+        <p>Se vuoi, da lì ci lasci i tuoi dati e ti richiamiamo noi per il primo incontro. Non è obbligatorio.</p>
+        <div class="numero-invito" style="padding-top:0"><small>Il codice è sul retro del biglietto, sotto il QR.</small></div>
       </div>
       <div class="vetro appare" id="modulo">
-        <!-- su Netlify: il modulo arriva nel pannello «Forms»; senza JavaScript, Netlify porta a grazie.html -->
-        <form name="pass-alpha" method="POST" action="grazie.html" data-netlify="true" netlify-honeypot="campo-vuoto">
-          <input type="hidden" name="form-name" value="pass-alpha">
-          <p hidden><label>Non riempire: <input name="campo-vuoto" tabindex="-1" autocomplete="off"></label></p>
-          <label class="campo"><span>Numero dell'invito <em>(se ce l'hai)</em></span><input class="num-invito" type="text" name="invito" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" placeholder="N° —" title="Solo il numero, per esempio 27"></label>
-          <div class="due">
-            <label class="campo"><span>Nome</span><input type="text" name="nome" autocomplete="name" required minlength="2" maxlength="80"></label>
-            <label class="campo"><span>Telefono <em>(facoltativo)</em></span><input type="tel" name="telefono" autocomplete="tel" pattern="\+?[0-9 ]{6,20}" maxlength="20" title="Solo numeri, spazi e +"></label>
-          </div>
-          <label class="campo"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="120"></label>
-          <label class="campo"><span>Che lavoro fai? <em>E cosa vorresti avere sotto mano?</em></span><input type="text" name="lavoro" maxlength="200"></label>
-          <label class="consenso"><input type="checkbox" name="consenso" value="sì" required><span>Acconsento a essere ricontattato per l'alpha di Mirion. <a href="privacy.html">Come usiamo i tuoi dati</a>.</span></label>
+        <!-- 29-11-2026, Marco: «lo integri quando uno digita il sito in quello che già c'è sul dominio, glielo lasci salvato ogni volta che
+             accede con il codice, e poi gli fai scrivere solo se vuole». Il numero si controlla sul server di Mirion Alpha; se va bene il
+             browser lo ricorda e apre Mirion Alpha (/alpha/). I dati per farsi richiamare si scrivono là, solo se uno vuole. -->
+        <form id="form-pass" novalidate>
+          <label class="campo"><span>Il codice del tuo invito</span><input class="num-invito" id="num-invito" type="text" name="invito" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="MA00-XXXXXXXX" required></label>
+          <p class="piccolo" id="stato-modulo" aria-live="polite" style="text-align:left">Il codice è sul retro del biglietto, sotto il QR. Se hai inquadrato il QR, entri già da solo.</p>
           <button class="tasto primario" type="submit">Attiva il mio pass</button>
-          <p class="piccolo" id="stato-modulo" aria-live="polite">Ti rispondiamo noi, una persona alla volta.</p>
+          <p class="piccolo">Non serve altro: il pass resta salvato su questo dispositivo. Non hai un invito? Scrivici a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>.</p>
         </form>
-        <div class="grazie" role="status" tabindex="-1"><b>Pass ricevuto ✦</b><p id="grazie-testo">Ti scriviamo presto per fissare il primo incontro.<br>Intanto tieni il biglietto: è la tua chiave.</p></div>
+        <div class="grazie" role="status" tabindex="-1"><b>Il tuo pass è attivo</b><p id="grazie-testo">Ti apro Mirion Alpha…</p><a class="tasto primario" href="/alpha/">Entra in Mirion Alpha</a></div>
       </div>
     </div>
   </section>
@@ -424,7 +417,7 @@ footer .privacy { max-width: 44rem; }
   <div class="contenitore">
     <a class="marchio" href="#inizio" style="font-size:1.05rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#marchio"/></svg>Mirion</a>
     <span>© 2026 Marco Giani · Mirion alpha · <a href="/fit/">Mirion Fit</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
-    <span class="privacy" id="privacy">I dati del modulo (numero dell'invito, nome, telefono, email, lavoro) servono solo a ricontattarti per l'alpha; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
+    <span class="privacy" id="privacy">Il codice dell'invito serve solo ad aprirti Mirion Alpha; i dati che ci lasci, se vuoi, servono solo a ricontattarti per l'alpha; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
   </div>
 </footer>
 
@@ -449,45 +442,34 @@ footer .privacy { max-width: 44rem; }
   });
 })();
 
-// il modulo. Su Netlify lo manda senza lasciare la pagina (arriva nel pannello Forms del sito).
-// Se Netlify non risponde, o la pagina è aperta da un file o da un altro hosting, prepara una mail già scritta
-// a mirion.exe.mail@gmail.com: la persona la manda con il suo programma di posta. Così il pass arriva sempre.
-var MIRION_MAIL = 'mirion.exe.mail@gmail.com';
-function mailDelPass(dati) {
-  var n = (dati.get('invito') || '').trim();
-  var oggetto = 'Attiva il mio pass Mirion' + (n ? ' N° ' + n : '');
-  var righe = [
-    'Ciao, vorrei entrare nell\'alpha di Mirion.', '',
-    'Numero dell\'invito: ' + (n || 'non ce l\'ho'),
-    'Nome: ' + (dati.get('nome') || ''),
-    'Telefono: ' + (dati.get('telefono') || '—'),
-    'Email: ' + (dati.get('email') || ''),
-    'Il mio lavoro: ' + (dati.get('lavoro') || '—'), '',
-    'Acconsento a essere ricontattato per l\'alpha di Mirion.'
-  ];
-  return 'mailto:' + MIRION_MAIL + '?subject=' + encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(righe.join('\n'));
-}
+// il pass: il numero dell'invito si controlla sul server di Mirion Alpha; se va bene resta salvato e si apre Mirion Alpha (/alpha/)
 (function () {
-  var f = document.querySelector('form[name="pass-alpha"]'), box = document.getElementById('modulo');
-  var stato = document.getElementById('stato-modulo'), tasto = f.querySelector('button[type=submit]');
-  var suInternet = false; // su GitHub Pages (mirionsoftware.com) non c'è Netlify: il pass parte sempre con la mail già scritta
-  function fatto(conMail) {
-    if (conMail) document.getElementById('grazie-testo').innerHTML =
-      'Si è aperta una mail già scritta per noi: <b>premi «Invia»</b> e il pass è attivo.<br>Se non si apre, scrivici a <a href="mailto:' + MIRION_MAIL + '">' + MIRION_MAIL + '</a>.';
-    box.classList.add('inviato');
-    var g = box.querySelector('.grazie'); g.focus();
+  var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha', CHIAVE = 'mirion-alpha:pass';
+  var f = document.getElementById('form-pass'), campo = document.getElementById('num-invito'), stato = document.getElementById('stato-modulo');
+  var tasto = f.querySelector('button[type=submit]'), box = document.getElementById('modulo');
+  var salvato = null; try { salvato = JSON.parse(localStorage.getItem(CHIAVE)); } catch (e) {}
+  if (salvato && salvato.codice) { // chi è già entrato trova la porta aperta
+    document.querySelectorAll('a[href="#attiva"]').forEach(function (a) { a.href = '/alpha/'; if (a.classList.contains('tasto')) a.textContent = 'Entra in Mirion Alpha'; });
+    document.getElementById('grazie-testo').textContent = 'Il tuo pass è salvato su questo dispositivo.'; box.classList.add('inviato');
   }
-  function conLaMail(dati) { location.href = mailDelPass(dati); fatto(true); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (f.elements['campo-vuoto'].value) return;                    // un robot: non si manda niente
-    var dati = new FormData(f);
-    if (!suInternet) { conLaMail(dati); return; }
-    tasto.disabled = true; stato.textContent = 'Lo stiamo mandando…';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(dati).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); fatto(false); })
-      .catch(function () { conLaMail(dati); })
-      .finally(function () { tasto.disabled = false; stato.textContent = 'Ti rispondiamo noi, una persona alla volta.'; });
+    var c = campo.value.trim().toUpperCase();
+    if (!c) { stato.textContent = 'Scrivi il codice che trovi sul retro del biglietto.'; campo.focus(); return; }
+    tasto.disabled = true; stato.textContent = 'Controllo il pass…';
+    fetch(SERVER + '/pass/controlla', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codice: c }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._stato = r.status; return d; }); })
+      .then(function (d) {
+        if (d._stato === 200 && d.valido) {
+          try { localStorage.setItem(CHIAVE, JSON.stringify({ codice: c })); } catch (x) {}
+          box.classList.add('inviato'); box.querySelector('.grazie').focus();
+          setTimeout(function () { location.href = '/alpha/'; }, 900);
+          return;
+        }
+        stato.textContent = d.errore || (d._stato === 429 ? 'Troppi tentativi: riprova fra un minuto.' : 'Questo codice non torna: controlla il retro del biglietto.');
+      })
+      .catch(function () { stato.innerHTML = 'Non riesco a controllare il pass adesso. Riprova fra poco, o scrivici a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>.'; })
+      .then(function () { tasto.disabled = false; });
   });
 })();
 </script>
