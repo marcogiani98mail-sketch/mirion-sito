@@ -448,12 +448,19 @@ footer .privacy { max-width: 44rem; }
   var NUOVO = /^[A-Z]{2}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
   var f = document.getElementById('form-pass'), campo = document.getElementById('num-invito'), stato = document.getElementById('stato-modulo');
   var tasto = f.querySelector('button[type=submit]'), box = document.getElementById('modulo');
+  // il codice nuovo si accetta anche senza trattini, in minuscolo o con spazi: BB7K4P2MXZ, bb 7k4p 2mxz → BB-7K4P-2MXZ
+  function sistema(t) {
+    var c = String(t || '').trim().toUpperCase().replace(/\s+/g, '');
+    var p = c.replace(/[^A-Z0-9]/g, '');
+    if (/^[A-Z]{2}[A-HJ-NP-Z2-9]{8}$/.test(p) && !/^MA00/.test(p)) return p.slice(0, 2) + '-' + p.slice(2, 6) + '-' + p.slice(6);
+    return c;
+  }
   function apriDemo(c) { stato.textContent = 'Ti apro la tua demo…'; location.href = DEMO + encodeURIComponent(c); }
-  var q = new URLSearchParams(location.search), daLink = (q.get('t') || q.get('pass') || '').trim().toUpperCase();
+  var q = new URLSearchParams(location.search), daLink = sistema(q.get('t') || q.get('pass'));
   if (daLink) { campo.value = daLink; if (NUOVO.test(daLink)) { apriDemo(daLink); return; } }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var c = campo.value.trim().toUpperCase().replace(/\s+/g, '');
+    var c = sistema(campo.value);
     if (!c) { stato.textContent = 'Scrivi il codice che trovi sul retro della tessera.'; campo.focus(); return; }
     if (NUOVO.test(c)) { apriDemo(c); return; }
     tasto.disabled = true; stato.textContent = 'Controllo il codice…';
