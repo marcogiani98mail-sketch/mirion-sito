@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prenota il tuo posto · Mirion</title>
-<meta name="description" content="Prenota il tuo posto in Mirion per gennaio 2027: posti contati per settore. Prenotare non costa nulla e non ti impegna.">
+<meta name="description" content="Prenota il tuo posto in Mirion per gennaio 2027: per B&amp;B, case vacanza e Airbnb. Prenotare non costa nulla e non ti impegna.">
 <meta name="theme-color" content="#0f0a11">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/caratteri.css">
 <link rel="stylesheet" href="/posti.css">
+<style>[hidden]{display:none!important}</style>
 <!-- Marco, 2-12-2026: prezzo e canone si vedono qui e alla fine delle demo, non in home né su Instagram. Posti contati per settore:
      ALPHA 2 posti (0 € fino al 31-3-2027, poi -20% per 12 mesi, il canone parte da solo salvo disdetta),
      BETA 10 posti, si apre quando l'Alpha del settore è prenotata (avvio -50% entro il 31-12, poi -30%; 1 mese di prova, poi canone pieno).
@@ -26,10 +27,10 @@
   <section class="testa">
     <p class="occhiello">Posti per gennaio 2027</p>
     <h1>Prenota il <span class="sfuma">tuo posto.</span></h1>
-    <p class="lead">I posti sono contati per ogni settore. Prenotare non costa nulla e non ti impegna: l'Alpha parte l'8 gennaio 2027, la Beta dal 18 gennaio 2027, in ordine di prenotazione. Il giorno esatto dell'installazione te lo diamo noi quando ti chiamiamo.</p>
+    <p class="lead">Per gennaio apriamo solo a B&amp;B, case vacanza e Airbnb: host e chi fa per loro pulizie e check-in. I posti sono contati. Prenotare non costa nulla e non ti impegna: l'Alpha parte l'8 gennaio 2027, la Beta dal 18 gennaio 2027, in ordine di prenotazione. Il giorno esatto dell'installazione te lo diamo noi quando ti chiamiamo.</p>
   </section>
 
-  <p class="occhiello" id="et-settore">Il tuo settore</p>
+  <p class="occhiello" id="et-settore" hidden>Il tuo settore</p>
   <div class="settori" id="settori" role="group" aria-labelledby="et-settore"></div>
 
   <div class="contatore" id="contatore" aria-live="polite"></div>
@@ -74,7 +75,10 @@
   var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha';
   var NOMI = { bb: 'B&B, case vacanza e Airbnb', artigiani: 'Artigiani e imprese', estetica: 'Estetica e parrucchieri', palestre: 'Palestre e centri fitness' };
   var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', PA: 'palestre' };
-  var ATTIVITA = { bb: 'Nome della struttura', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', palestre: 'Nome della palestra' };
+  // 2-12-2026, Marco: «facciamo una cosa pulita, solo proposta B&B». Gli altri settori restano nel codice ma non si vedono;
+  // si aprono solo da un link diretto (?n=palestre dalla demo palestre o da una tessera PA).
+  var VISIBILI = ['bb'];
+  var ATTIVITA = { bb: 'Nome della struttura (o della tua attività di pulizie e check-in)', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', palestre: 'Nome della palestra' };
   var DESCR = {
     base: 'Il gestionale fatto attorno al tuo lavoro: clienti, agenda, conti, promemoria.',
     ia: 'In più l\'intelligenza artificiale quando la chiedi: risposte, preventivi, riassunti.',
@@ -94,7 +98,9 @@
   function quadratini (posti, presi) { var h = ''; for (var i = 0; i < posti; i++) h += '<i class="' + (i < presi ? 'preso' : '') + '"></i>'; return h; }
 
   function disegna () {
-    $('settori').innerHTML = Object.keys(NOMI).map(function (k) { return '<button type="button" data-s="' + k + '" aria-pressed="' + (k === settore) + '">' + esc(NOMI[k]) + '</button>'; }).join('');
+    var mostra = Object.keys(NOMI).filter(function (k) { return VISIBILI.indexOf(k) >= 0 || k === settore; });
+    $('settori').hidden = $('et-settore').hidden = mostra.length < 2;
+    $('settori').innerHTML = mostra.map(function (k) { return '<button type="button" data-s="' + k + '" aria-pressed="' + (k === settore) + '">' + esc(NOMI[k]) + '</button>'; }).join('');
     $('et-struttura').textContent = ATTIVITA[settore];
     if (!dati) { $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">Sto contando i posti…</p></div>'; return; }
     var s = dati[settore], f = fase(s), p = s.prezzi;
