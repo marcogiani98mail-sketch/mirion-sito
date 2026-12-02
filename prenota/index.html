@@ -72,9 +72,9 @@
 <script>
 (function () {
   var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha';
-  var NOMI = { bb: 'B&B e case vacanza', artigiani: 'Artigiani e imprese', estetica: 'Estetica e parrucchieri', ristoranti: 'Ristoranti e agriturismi' };
-  var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', RI: 'ristoranti' };
-  var ATTIVITA = { bb: 'Nome della struttura', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', ristoranti: 'Nome del locale' };
+  var NOMI = { bb: 'B&B e case vacanza', artigiani: 'Artigiani e imprese', estetica: 'Estetica e parrucchieri', palestre: 'Palestre e centri fitness' };
+  var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', PA: 'palestre' };
+  var ATTIVITA = { bb: 'Nome della struttura', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', palestre: 'Nome della palestra' };
   var DESCR = {
     base: 'Il gestionale fatto attorno al tuo lavoro: clienti, agenda, conti, promemoria.',
     ia: 'In più l\'intelligenza artificiale quando la chiedi: risposte, preventivi, riassunti.',
@@ -118,7 +118,7 @@
         '<span class="dopo">Il primo mese di prova è gratis, poi <b>' + euro(x.canone) + '/mese</b>.</span>';
       else h = '<span class="per-te">' + euro(x.canone) + ' <small>/mese</small></span><span class="valore">Avvio ' + euro(x.avvio) + '</span>' +
         '<span class="dopo">I posti di questo giro sono finiti: entri in <b>lista d\'attesa</b> e ti chiamiamo appena si libera un posto.</span>';
-      return '<button type="button" class="pacchetto vetro" data-p="' + k + '" aria-pressed="' + (k === pacchetto) + '"><span class="nome">' + esc(x.nome) + '</span><span class="descr">' + DESCR[k] + '</span>' + h + '</button>';
+      return '<button type="button" class="pacchetto vetro" data-p="' + k + '" aria-pressed="' + (k === pacchetto) + '"><span class="nome">' + esc(x.nome) + '</span><span class="descr">' + DESCR[k] + (settore === 'palestre' ? ' Con Mirion Fit per iscritti e trainer.' : '') + '</span>' + h + '</button>';
     }).join('');
 
     var x = p[pacchetto];
