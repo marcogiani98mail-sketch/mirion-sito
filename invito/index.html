@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vorrei un invito · Mirion</title>
+<meta name="description" content="Non hai la tessera Mirion? Chiedi un invito: ti richiamiamo noi.">
+<meta name="theme-color" content="#0f0a11">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/posti.css">
+<!-- Marco, 2-12-2026: i biglietti da visita generici, senza codice, portano qui. Chi non è stato invitato chiede l'invito;
+     Leonardo (Sava) richiama e decide se dargli la tessera, che poi apre la demo del settore e la prenotazione (/prenota/).
+     Le richieste finiscono sul server di Mirion Alpha (POST /invito) e Marco le vede nella casella Alpha. -->
+</head>
+<body>
+<header class="cima"><div class="largo">
+  <a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a>
+  <a class="torna" href="/">Torna al sito</a>
+</div></header>
+
+<main class="largo">
+  <section class="testa">
+    <p class="occhiello">Mirion · su invito</p>
+    <h1>Vorresti <span class="sfuma">un invito?</span></h1>
+    <p class="lead">Mirion costruisce il software attorno a come lavori. Si entra con la tessera, che apre la demo del tuo settore: se non ce l'hai, chiedila qui. Ti richiamiamo noi, di solito entro 3 giorni lavorativi.</p>
+  </section>
+
+  <section class="modulo" style="margin-top:8px">
+    <div class="riepilogo vetro">
+      <h3>Come funziona</h3>
+      <dl>
+        <dt>1</dt><dd>Ci lasci i tuoi contatti e che lavoro fai.</dd>
+        <dt>2</dt><dd>Leonardo ti chiama e ti racconta cosa possiamo fare per te.</dd>
+        <dt>3</dt><dd>Se fa per te, ricevi la tessera: apre la demo del tuo settore e la prenotazione del posto.</dd>
+      </dl>
+      <p class="stato" style="margin-top:16px">Chiedere l'invito non costa nulla e non ti impegna.</p>
+    </div>
+    <div class="vetro" id="scatola">
+      <form id="form" novalidate>
+        <div class="due">
+          <label class="campo"><span>Nome e cognome</span><input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+          <label class="campo"><span>La tua attività</span><input type="text" name="attivita" autocomplete="organization" maxlength="80" placeholder="Es. B&B La Collina" required></label>
+        </div>
+        <label class="campo"><span>Il tuo settore</span>
+          <select name="settore">
+            <option value="bb">B&amp;B e case vacanza</option>
+            <option value="artigiani">Artigiani e imprese</option>
+            <option value="estetica">Estetica e parrucchieri</option>
+            <option value="ristoranti">Ristoranti e agriturismi</option>
+            <option value="altro" selected>Altro</option>
+          </select>
+        </label>
+        <div class="due">
+          <label class="campo"><span>Telefono</span><input type="tel" name="telefono" autocomplete="tel" maxlength="20" required></label>
+          <label class="campo"><span>Email</span><input type="email" name="mail" autocomplete="email" maxlength="200" required></label>
+        </div>
+        <label class="campo"><span>Comune</span><input type="text" name="comune" autocomplete="address-level2" maxlength="60"></label>
+        <label class="campo"><span>Cosa ti fa perdere più tempo? <em>(facoltativo)</em></span><textarea name="nota" maxlength="300"></textarea></label>
+        <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+        <label class="consenso"><input type="checkbox" name="consenso" required><span>Va bene che Mirion usi questi dati solo per richiamarmi. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
+        <p class="stato" id="stato" aria-live="polite"></p>
+        <button class="tasto" type="submit" id="invia">Chiedi l'invito</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="largo">
+  <span>Hai già la tessera? <a href="/#attiva">Apri la tua demo</a>. Preferisci parlarne? Leonardo <a href="tel:+393452893673">345 289 3673</a> · Marco <a href="tel:+393926980523">392 698 0523</a></span>
+  <span>I dati del modulo servono solo a richiamarti; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani. <a href="/privacy.html">Informativa completa</a>.</span>
+</div></footer>
+
+<script>
+(function () {
+  var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha';
+  var n = new URLSearchParams(location.search).get('n');
+  var f = document.getElementById('form');
+  if (n && f.settore.querySelector('option[value="' + n.replace(/[^a-z]/g, '') + '"]')) f.settore.value = n;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var stato = document.getElementById('stato');
+    var corpo = { nome: f.nome.value, attivita: f.attivita.value, settore: f.settore.value, telefono: f.telefono.value, mail: f.mail.value,
+      comune: f.comune.value, nota: f.nota.value, sito: f.sito.value, consenso: f.consenso.checked };
+    if (!corpo.nome.trim() || !corpo.attivita.trim() || !corpo.telefono.trim() || !corpo.mail.trim()) { stato.className = 'stato errore'; stato.textContent = 'Scrivi nome, attività, telefono ed email.'; return; }
+    if (!corpo.consenso) { stato.className = 'stato errore'; stato.textContent = 'Serve il consenso per poterti richiamare.'; return; }
+    document.getElementById('invia').disabled = true; stato.className = 'stato'; stato.textContent = 'Invio la richiesta…';
+    fetch(SERVER + '/invito', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.errore || 'Non sono riuscito a mandare la richiesta.'); }); })
+      .then(function () {
+        document.getElementById('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Richiesta arrivata <span class="sfuma">✦</span></b><p>Leonardo ti chiama entro 3 giorni lavorativi. Se hai fretta, chiamalo tu al <a href="tel:+393452893673">345 289 3673</a>.</p></div>';
+        document.getElementById('fatto').focus();
+      })
+      .catch(function (err) { stato.className = 'stato errore'; stato.textContent = err.message === 'Failed to fetch' ? 'Il server non risponde: riprova fra poco o chiamaci.' : err.message; document.getElementById('invia').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
