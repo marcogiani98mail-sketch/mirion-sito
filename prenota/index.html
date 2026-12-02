@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prenota il tuo posto · Mirion</title>
+<meta name="description" content="Prenota il tuo posto in Mirion per gennaio 2027: posti contati per settore. Prenotare non costa nulla e non ti impegna.">
+<meta name="theme-color" content="#0f0a11">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/posti.css">
+<!-- Marco, 2-12-2026: prezzo e canone si vedono qui e alla fine delle demo, non in home né su Instagram. Posti contati per settore:
+     ALPHA 2 posti (0 € fino al 31-3-2027, poi -20% per 12 mesi, il canone parte da solo salvo disdetta),
+     BETA 10 posti, si apre quando l'Alpha del settore è prenotata (avvio -50% entro il 31-12, poi -30%; 1 mese di prova, poi canone pieno).
+     Fino al 1-1-2027 non si incassa niente: la prenotazione non costa e non impegna. I numeri del contatore vengono dal server di
+     Mirion Alpha (GET /posti) e sono solo prenotazioni vere. L'immobiliare non c'è: per ora è in esclusiva. -->
+</head>
+<body>
+<header class="cima"><div class="largo">
+  <a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a>
+  <a class="torna" href="/">Torna al sito</a>
+</div></header>
+
+<main class="largo">
+  <section class="testa">
+    <p class="occhiello">Posti per gennaio 2027</p>
+    <h1>Prenota il <span class="sfuma">tuo posto.</span></h1>
+    <p class="lead">I posti sono contati per ogni settore. Prenotare non costa nulla e non ti impegna: installiamo da gennaio 2027, in ordine di prenotazione, e la data esatta te la diamo noi quando ti chiamiamo.</p>
+  </section>
+
+  <p class="occhiello" id="et-settore">Il tuo settore</p>
+  <div class="settori" id="settori" role="group" aria-labelledby="et-settore"></div>
+
+  <div class="contatore" id="contatore" aria-live="polite"></div>
+
+  <h2 class="titoletto">Scegli il pacchetto</h2>
+  <div class="pacchetti" id="pacchetti" role="group" aria-label="Pacchetti"></div>
+  <div class="chiaro vetro" id="chiaro"></div>
+
+  <section class="modulo" id="modulo">
+    <div class="riepilogo vetro">
+      <h3>La tua prenotazione</h3>
+      <dl id="riepilogo"></dl>
+      <p class="stato" style="margin-top:16px">Dopo la prenotazione Leonardo ti chiama entro 3 giorni lavorativi e ti manda il modulo da firmare, con tutte le condizioni. Fino ad allora non firmi e non paghi nulla.</p>
+    </div>
+    <div class="vetro" id="scatola">
+      <form id="form" novalidate>
+        <div class="due">
+          <label class="campo"><span>Nome e cognome</span><input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+          <label class="campo"><span id="et-struttura">Nome della tua attività</span><input type="text" name="struttura" autocomplete="organization" maxlength="80" required></label>
+        </div>
+        <div class="due">
+          <label class="campo"><span>Telefono</span><input type="tel" name="telefono" autocomplete="tel" maxlength="20" required></label>
+          <label class="campo"><span>Email</span><input type="email" name="mail" autocomplete="email" maxlength="200" required></label>
+        </div>
+        <label class="campo"><span>Comune <em>(per organizzare le installazioni)</em></span><input type="text" name="comune" autocomplete="address-level2" maxlength="60"></label>
+        <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+        <label class="consenso"><input type="checkbox" name="consenso" required><span>Va bene che Mirion usi questi dati solo per richiamarmi e organizzare il mio posto. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
+        <p class="stato" id="stato" aria-live="polite"></p>
+        <button class="tasto" type="submit" id="invia">Prenota il mio posto</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="largo">
+  <span>Preferisci parlarne? Marco <a href="tel:+393926980523">392 698 0523</a> · Leonardo <a href="tel:+393452893673">345 289 3673</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+  <span>I dati del modulo servono solo a richiamarti e organizzare il tuo posto; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani. <a href="/privacy.html">Informativa completa</a>.</span>
+</div></footer>
+
+<script>
+(function () {
+  var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha';
+  var NOMI = { bb: 'B&B e case vacanza', artigiani: 'Artigiani e imprese', estetica: 'Estetica e parrucchieri', ristoranti: 'Ristoranti e agriturismi' };
+  var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', RI: 'ristoranti' };
+  var ATTIVITA = { bb: 'Nome della struttura', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', ristoranti: 'Nome del locale' };
+  var DESCR = {
+    base: 'Il gestionale fatto attorno al tuo lavoro: clienti, agenda, conti, promemoria.',
+    ia: 'In più l\'intelligenza artificiale quando la chiedi: risposte, preventivi, riassunti.',
+    agenti: 'In più gli agenti: preparano il lavoro da soli, tu approvi con un tocco.'
+  };
+  var q = new URLSearchParams(location.search);
+  var tessera = (q.get('t') || '').trim().toUpperCase();
+  var settore = q.get('n') && NOMI[q.get('n')] ? q.get('n') : (PREFISSI[tessera.slice(0, 2)] || 'bb');
+  var pacchetto = ['base', 'ia', 'agenti'].indexOf(q.get('p')) >= 0 ? q.get('p') : 'ia';
+  var dati = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var euro = function (n) { return n.toLocaleString('it-IT') + ' €'; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function fase (s) { return s.alpha.liberi > 0 ? 'alpha' : s.beta.liberi > 0 ? 'beta' : 'attesa'; }
+
+  function quadratini (posti, presi) { var h = ''; for (var i = 0; i < posti; i++) h += '<i class="' + (i < presi ? 'preso' : '') + '"></i>'; return h; }
+
+  function disegna () {
+    $('settori').innerHTML = Object.keys(NOMI).map(function (k) { return '<button type="button" data-s="' + k + '" aria-pressed="' + (k === settore) + '">' + esc(NOMI[k]) + '</button>'; }).join('');
+    $('et-struttura').textContent = ATTIVITA[settore];
+    if (!dati) { $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">Sto contando i posti…</p></div>'; return; }
+    var s = dati[settore], f = fase(s), p = s.prezzi;
+    $('contatore').innerHTML =
+      '<div class="fase vetro ' + (f === 'alpha' ? 'attiva' : 'chiusa') + '"><span class="tag">Alpha · ' + esc(NOMI[settore]) + '</span><h2>' + (s.alpha.liberi ? 'I primi ' + s.alpha.posti : 'Alpha al completo') + '</h2>' +
+        '<p class="cosa">Niente avvio e niente canone fino al 31 marzo 2027. In cambio ci dici cosa funziona e cosa no.</p>' +
+        '<div class="posti" aria-hidden="true">' + quadratini(s.alpha.posti, s.alpha.presi) + '</div>' +
+        '<p class="conto"><b>' + s.alpha.liberi + '</b> ' + (s.alpha.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + s.alpha.posti + '</p></div>' +
+      '<div class="fase vetro ' + (f === 'beta' ? 'attiva' : 'chiusa') + '"><span class="tag">Beta · ' + esc(NOMI[settore]) + '</span><h2>' + (s.beta.aperta ? (s.beta.liberi ? 'Aperta' : 'Beta al completo') : 'Si apre quando l\'Alpha è piena') + '</h2>' +
+        '<p class="cosa">Avvio scontato, il primo mese di prova gratis, poi il canone.</p>' +
+        '<div class="posti" aria-hidden="true">' + quadratini(s.beta.posti, s.beta.presi) + '</div>' +
+        '<p class="conto"><b>' + s.beta.liberi + '</b> ' + (s.beta.liberi === 1 ? 'posto' : 'posti') + ' su ' + s.beta.posti + (s.beta.aperta ? '' : ', ancora chiusi') + '</p></div>';
+
+    $('pacchetti').innerHTML = ['base', 'ia', 'agenti'].map(function (k) {
+      var x = p[k], h;
+      if (f === 'alpha') h = '<span class="valore">Valore <s>' + euro(x.canone) + '/mese + ' + euro(x.avvio) + ' di avvio</s></span>' +
+        '<span class="per-te">0 € <small>fino al 31 marzo 2027</small></span>' +
+        '<span class="dopo">Dal 1° aprile 2027: <b>' + euro(x.alpha.canoneDopo) + '/mese</b> per 12 mesi, poi ' + euro(x.canone) + '/mese. Puoi disdire prima, senza costi.</span>';
+      else if (f === 'beta') h = '<span class="valore">Avvio <s>' + euro(x.avvio) + '</s> · ' + Math.round(x.beta.scontoAvvio * 100) + '% di sconto' + (x.beta.scontoFinoAl ? ' fino al 31 dicembre' : '') + '</span>' +
+        '<span class="per-te">' + euro(x.beta.avvio) + ' <small>di avvio</small></span>' +
+        '<span class="dopo">Il primo mese di prova è gratis, poi <b>' + euro(x.canone) + '/mese</b>.</span>';
+      else h = '<span class="per-te">' + euro(x.canone) + ' <small>/mese</small></span><span class="valore">Avvio ' + euro(x.avvio) + '</span>' +
+        '<span class="dopo">I posti di questo giro sono finiti: entri in <b>lista d\'attesa</b> e ti chiamiamo appena si libera un posto.</span>';
+      return '<button type="button" class="pacchetto vetro" data-p="' + k + '" aria-pressed="' + (k === pacchetto) + '"><span class="nome">' + esc(x.nome) + '</span><span class="descr">' + DESCR[k] + '</span>' + h + '</button>';
+    }).join('');
+
+    var x = p[pacchetto];
+    $('chiaro').innerHTML = f === 'alpha'
+      ? '<span><b>Dopo l\'Alpha c\'è un canone mensile.</b> Dal 1° aprile 2027 il pacchetto ' + esc(x.nome) + ' costa ' + euro(x.alpha.canoneDopo) + '/mese per 12 mesi, poi ' + euro(x.canone) + '/mese. Il canone parte da solo, ma puoi disdire prima del 1° aprile senza costi: te lo ricordiamo a inizio marzo.</span><span>I messaggi WhatsApp e l\'IA sono inclusi fino a un tetto mensile; oltre, te lo diciamo prima.</span>'
+      : f === 'beta'
+        ? '<span><b>La Beta è il prodotto vero, a pagamento.</b> Paghi l\'avvio scontato quando installiamo, il primo mese è di prova gratis, poi ' + euro(x.canone) + '/mese.</span><span>Lo sconto sull\'avvio è del 50% per chi prenota entro il 31 dicembre 2026, poi del 30%.</span>'
+        : '<span><b>Lista d\'attesa.</b> Prenotare non ti impegna: se si libera un posto ti chiamiamo, e decidi allora.</span>';
+
+    $('riepilogo').innerHTML = '<dt>Settore</dt><dd>' + esc(NOMI[settore]) + '</dd><dt>Pacchetto</dt><dd>' + esc(x.nome) + '</dd>' +
+      '<dt>Posto</dt><dd>' + (f === 'alpha' ? 'Alpha' : f === 'beta' ? 'Beta' : 'Lista d\'attesa') + '</dd>' +
+      (f === 'alpha' ? '<dt>Fino al 31-3-2027</dt><dd>0 €</dd><dt>Poi</dt><dd>' + euro(x.alpha.canoneDopo) + '/mese per 12 mesi</dd>'
+        : f === 'beta' ? '<dt>Avvio</dt><dd>' + euro(x.beta.avvio) + '</dd><dt>Dopo un mese di prova</dt><dd>' + euro(x.canone) + '/mese</dd>'
+          : '<dt>Prezzo</dt><dd>' + euro(x.canone) + '/mese + ' + euro(x.avvio) + ' di avvio</dd>') +
+      (tessera ? '<dt>Tessera</dt><dd>' + esc(tessera) + '</dd>' : '');
+  }
+
+  function carica () {
+    fetch(SERVER + '/posti', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.settori) throw new Error();
+      dati = d.settori; disegna();
+    }).catch(function () {
+      $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">Il contatore dei posti non risponde in questo momento. Puoi prenotare chiamando Leonardo al <a href="tel:+393452893673">345 289 3673</a> o Marco al <a href="tel:+393926980523">392 698 0523</a>.</p></div>';
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (b) { settore = b.getAttribute('data-s'); disegna(); return; }
+    var c = e.target.closest('[data-p]'); if (c) { pacchetto = c.getAttribute('data-p'); disegna(); }
+  });
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, stato = $('stato');
+    var corpo = { settore: settore, pacchetto: pacchetto, tessera: tessera, nome: f.nome.value, struttura: f.struttura.value, telefono: f.telefono.value,
+      mail: f.mail.value, comune: f.comune.value, sito: f.sito.value, consenso: f.consenso.checked };
+    if (!corpo.nome.trim() || !corpo.struttura.trim() || !corpo.telefono.trim() || !corpo.mail.trim()) { stato.className = 'stato errore'; stato.textContent = 'Scrivi nome, attività, telefono ed email.'; return; }
+    if (!corpo.consenso) { stato.className = 'stato errore'; stato.textContent = 'Serve il consenso per poterti richiamare.'; return; }
+    $('invia').disabled = true; stato.className = 'stato'; stato.textContent = 'Prenoto il tuo posto…';
+    fetch(SERVER + '/prenota', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error(x.d.errore || 'Non sono riuscito a prenotare.');
+        var d = x.d, cosa = d.fase === 'alpha' ? 'Alpha n. ' + d.numero : d.fase === 'beta' ? 'Beta n. ' + d.numero : 'n. ' + d.numero + ' in lista d\'attesa';
+        $('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Posto prenotato <span class="sfuma">✦</span></b>' +
+          '<p>Sei il posto <strong>' + esc(cosa) + '</strong> per ' + esc(d.settore) + ', pacchetto ' + esc(d.pacchetto) + '.</p>' +
+          '<p>Leonardo ti chiama entro 3 giorni lavorativi e ti manda il modulo da firmare. Fino ad allora non paghi nulla.</p></div>';
+        $('fatto').focus(); carica();
+      })
+      .catch(function (err) { stato.className = 'stato errore'; stato.textContent = err.message === 'Failed to fetch' ? 'Il server non risponde: riprova fra poco o chiamaci.' : err.message; $('invia').disabled = false; });
+  });
+
+  disegna(); carica();
+})();
+</script>
+</body>
+</html>
