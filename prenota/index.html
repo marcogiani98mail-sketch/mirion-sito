@@ -26,7 +26,7 @@
   <section class="testa">
     <p class="occhiello">Posti per gennaio 2027</p>
     <h1>Prenota il <span class="sfuma">tuo posto.</span></h1>
-    <p class="lead">I posti sono contati per ogni settore. Prenotare non costa nulla e non ti impegna: installiamo da gennaio 2027, in ordine di prenotazione, e la data esatta te la diamo noi quando ti chiamiamo.</p>
+    <p class="lead">I posti sono contati per ogni settore. Prenotare non costa nulla e non ti impegna: l'Alpha parte l'8 gennaio 2027, la Beta dal 18 gennaio 2027, in ordine di prenotazione. Il giorno esatto dell'installazione te lo diamo noi quando ti chiamiamo.</p>
   </section>
 
   <p class="occhiello" id="et-settore">Il tuo settore</p>
@@ -100,11 +100,11 @@
     var s = dati[settore], f = fase(s), p = s.prezzi;
     $('contatore').innerHTML =
       '<div class="fase vetro ' + (f === 'alpha' ? 'attiva' : 'chiusa') + '"><span class="tag">Alpha · ' + esc(NOMI[settore]) + '</span><h2>' + (s.alpha.liberi ? 'I primi ' + s.alpha.posti : 'Alpha al completo') + '</h2>' +
-        '<p class="cosa">Niente avvio e niente canone fino al 31 marzo 2027. In cambio ci dici cosa funziona e cosa no.</p>' +
+        '<p class="cosa"><b>Parte l\'8 gennaio 2027.</b> Niente avvio e niente canone fino al 31 marzo 2027. In cambio ci dici cosa funziona e cosa no.</p>' +
         '<div class="posti" aria-hidden="true">' + quadratini(s.alpha.posti, s.alpha.presi) + '</div>' +
         '<p class="conto"><b>' + s.alpha.liberi + '</b> ' + (s.alpha.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + s.alpha.posti + '</p></div>' +
       '<div class="fase vetro ' + (f === 'beta' ? 'attiva' : 'chiusa') + '"><span class="tag">Beta · ' + esc(NOMI[settore]) + '</span><h2>' + (s.beta.aperta ? (s.beta.liberi ? 'Aperta' : 'Beta al completo') : 'Si apre quando l\'Alpha è piena') + '</h2>' +
-        '<p class="cosa">Avvio scontato, il primo mese di prova gratis, poi il canone.</p>' +
+        '<p class="cosa"><b>Parte dal 18 gennaio 2027.</b> Avvio scontato, il primo mese di prova gratis, poi il canone.</p>' +
         '<div class="posti" aria-hidden="true">' + quadratini(s.beta.posti, s.beta.presi) + '</div>' +
         '<p class="conto"><b>' + s.beta.liberi + '</b> ' + (s.beta.liberi === 1 ? 'posto' : 'posti') + ' su ' + s.beta.posti + (s.beta.aperta ? '' : ', ancora chiusi') + '</p></div>';
 
