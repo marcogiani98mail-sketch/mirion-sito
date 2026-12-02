@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La tua idea · Mirion</title>
+<meta name="description" content="Hai un'idea per il tuo gestionale? Raccontacela: la costruiamo attorno a come lavori, anche sopra il programma che usi già.">
+<meta name="theme-color" content="#0f0a11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/posti.css">
+<!-- Marco, 2-12-2026: al posto di «Come funziona l'alpha» in home, una casella per chi ha idee per un suo gestionale e lo vuole
+     provare. La pagina guida l'idea con quello che Mirion sa fare davvero (funzioni, IA, collegamenti, anche sopra il gestionale
+     che il cliente usa già) e la manda a Marco: POST /lista del server Alpha con origine «idea» (casella Alpha → «Idea dal sito»). -->
+<style>
+.passo { padding: 22px 24px; margin-top: 14px; }
+.passo h2 { font-size: 1.25rem; display: flex; gap: 10px; align-items: baseline; }
+.passo h2 i { font: 700 .72rem/1 var(--corpo); font-style: normal; letter-spacing: .2em; color: var(--lilla); }
+.passo .aiuto { color: var(--tenue); font-size: .9rem; margin-top: 6px; }
+.scelte { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.scelte button { font: 600 .9rem/1.2 var(--corpo); color: var(--testo-2); padding: .7em 1em; border-radius: 99px; cursor: pointer; text-align: left;
+  background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
+.scelte button[aria-pressed="true"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.livelli { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.livelli button { text-align: left; padding: 14px 16px; border-radius: 16px; cursor: pointer; color: var(--testo); font: 500 .9rem/1.4 var(--corpo);
+  background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
+.livelli button b { display: block; font: 700 1rem/1.2 var(--titoli); margin-bottom: 4px; }
+.livelli button span { color: var(--testo-2); }
+.livelli button[aria-pressed="true"] { border-color: var(--viola); background: linear-gradient(150deg, color-mix(in srgb, var(--viola) 30%, var(--carta)), var(--carta)); }
+@media (max-width: 720px) { .livelli { grid-template-columns: 1fr; } }
+.passo .campo { margin-top: 12px; }
+.passo textarea { min-height: 110px; }
+.colonne { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; align-items: start; }
+.colonne .riepilogo { position: sticky; top: 16px; margin-top: 14px; }
+.riepilogo ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--testo-2); font-size: .92rem; display: grid; gap: 6px; }
+.riepilogo ul b { color: var(--testo); }
+.riepilogo .vuoto { color: var(--tenue); font-size: .92rem; margin-top: 12px; }
+@media (max-width: 860px) { .colonne { grid-template-columns: 1fr; } .colonne .riepilogo { position: static; } }
+.sopra { margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: .9rem; color: var(--testo-2);
+  border: 1px dashed color-mix(in srgb, var(--viola) 60%, transparent); }
+</style>
+</head>
+<body>
+<header class="cima"><div class="largo">
+  <a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a>
+  <a class="torna" href="/">Torna al sito</a>
+</div></header>
+
+<main class="largo">
+  <section class="testa">
+    <p class="occhiello">La tua idea</p>
+    <h1>Hai un'idea per <span class="sfuma">il tuo gestionale?</span></h1>
+    <p class="lead">Raccontacela qui: ti facciamo vedere cosa si può fare e, se ti piace, te la facciamo provare. Puoi partire da zero o tenere il programma che usi già: Mirion ci si attacca sopra e aggiunge quello che manca.</p>
+  </section>
+
+  <form id="form" novalidate>
+  <div class="colonne">
+    <div>
+      <section class="passo vetro">
+        <h2><i>1</i> Chi sei</h2>
+        <div class="due">
+          <label class="campo"><span>Nome e cognome</span><input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+          <label class="campo"><span>La tua attività</span><input type="text" name="attivita" autocomplete="organization" maxlength="80" placeholder="Es. Guide del Monte Rosa" required></label>
+        </div>
+        <div class="due">
+          <label class="campo"><span>Che lavoro fai</span>
+            <select name="settore">
+              <option value="altro" selected>Scegli…</option>
+              <option value="bb">B&amp;B, case vacanza e Airbnb</option>
+              <option value="artigiani">Artigiani e imprese</option>
+              <option value="estetica">Estetica e parrucchieri</option>
+              <option value="palestre">Palestre e personal trainer</option>
+              <option value="guide">Guide alpine, maestri di sci, noleggi</option>
+              <option value="negozio">Negozio o commercio</option>
+              <option value="studio">Studio professionale</option>
+              <option value="altro2">Altro</option>
+            </select>
+          </label>
+          <label class="campo"><span>Comune</span><input type="text" name="comune" autocomplete="address-level2" maxlength="60"></label>
+        </div>
+      </section>
+
+      <section class="passo vetro">
+        <h2><i>2</i> Cosa usi già oggi</h2>
+        <p class="aiuto">Tocca tutto quello che usi. Non devi cambiare niente: partiamo da lì.</p>
+        <div class="scelte" data-gruppo="usi">
+          <button type="button">Carta e quaderno</button><button type="button">Excel o fogli Google</button><button type="button">WhatsApp</button>
+          <button type="button">Google Calendar</button><button type="button">Booking o Airbnb</button><button type="button">Fatture in Cloud o simili</button>
+          <button type="button">Un gestionale di settore</button><button type="button">Il mio sito</button><button type="button">Niente di preciso</button>
+        </div>
+        <label class="campo"><span>Il programma che usi <em>(se ne hai uno)</em></span><input type="text" name="programma" maxlength="80" placeholder="Es. Smoobu, AgestaNET, TeamSystem…"></label>
+        <p class="sopra" id="sopra" hidden>Bene: lo teniamo. Mirion si collega al tuo programma e aggiunge le parti che mancano, senza farti cambiare abitudini.</p>
+      </section>
+
+      <section class="passo vetro">
+        <h2><i>3</i> Cosa vorresti che facesse</h2>
+        <p class="aiuto">Sono le cose che costruiamo già. Scegline quante vuoi.</p>
+        <div class="scelte" data-gruppo="funzioni">
+          <button type="button">Clienti e contatti</button><button type="button">Agenda, prenotazioni e turni</button><button type="button">Preventivi e fatture</button>
+          <button type="button">Incassi e pagamenti</button><button type="button">Magazzino e ordini</button><button type="button">Lavori, task e squadra</button>
+          <button type="button">Messaggi automatici WhatsApp e mail</button><button type="button">Documenti, firme e scadenze</button><button type="button">Social e recensioni</button>
+          <button type="button">Numeri e report del mese</button><button type="button">Un'app per i miei clienti</button><button type="button">Burocrazia italiana (schedine, tasse, ricevute)</button>
+        </div>
+      </section>
+
+      <section class="passo vetro">
+        <h2><i>4</i> Quanta intelligenza artificiale</h2>
+        <p class="aiuto">Funziona tutto anche senza IA. Con l'IA scrive e riassume; con gli agenti lavora da sola e tu approvi.</p>
+        <div class="livelli" data-gruppo="ia" data-uno>
+          <button type="button" aria-pressed="false"><b>Senza IA</b><span>Tutto a mano, ma in ordine e in un posto solo.</span></button>
+          <button type="button" aria-pressed="false"><b>Con l'IA</b><span>Scrive risposte, preventivi e riassunti quando glielo chiedi.</span></button>
+          <button type="button" aria-pressed="false"><b>Con gli agenti</b><span>Risponde, prenota e sollecita da sola. Le decisioni restano tue.</span></button>
+        </div>
+      </section>
+
+      <section class="passo vetro">
+        <h2><i>5</i> Con cosa deve parlare</h2>
+        <div class="scelte" data-gruppo="collega">
+          <button type="button">WhatsApp</button><button type="button">Gmail o Outlook</button><button type="button">Google Calendar</button><button type="button">La banca</button>
+          <button type="button">Stripe, SumUp o POS</button><button type="button">Booking, Airbnb, portali</button><button type="button">Instagram e Facebook</button>
+          <button type="button">Il mio gestionale</button><button type="button">Il mio sito</button>
+        </div>
+      </section>
+
+      <section class="passo vetro">
+        <h2><i>6</i> La tua idea</h2>
+        <label class="campo"><span>Raccontala come la diresti a voce</span><textarea name="idea" maxlength="2000" placeholder="Es. Vorrei che quando un cliente prenota su WhatsApp mi arrivasse già in agenda, con la caparra chiesta da sola…"></textarea></label>
+        <label class="campo"><span>La cosa che oggi ti fa perdere più tempo <em>(facoltativo)</em></span><input type="text" name="tempo" maxlength="200"></label>
+        <p class="aiuto" style="margin-top:14px">Come vorresti provarla?</p>
+        <div class="scelte" data-gruppo="prova">
+          <button type="button">Vedere una demo</button><button type="button">Provarla gratis per qualche mese</button><button type="button">Avere un preventivo</button><button type="button">Parlarne a voce</button>
+        </div>
+      </section>
+
+      <section class="passo vetro">
+        <h2><i>7</i> Come ti ricontattiamo</h2>
+        <div class="due">
+          <label class="campo"><span>Telefono</span><input type="tel" name="telefono" autocomplete="tel" maxlength="20"></label>
+          <label class="campo"><span>Email</span><input type="email" name="mail" autocomplete="email" maxlength="200"></label>
+        </div>
+        <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+        <label class="consenso"><input type="checkbox" name="consenso"><span>Va bene che Mirion usi questi dati solo per ricontattarmi sulla mia idea. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
+        <p class="stato" id="stato" aria-live="polite"></p>
+        <button class="tasto" type="submit" id="invia">Manda la mia idea</button>
+      </section>
+    </div>
+
+    <aside class="riepilogo vetro" id="scatola">
+      <h3>La tua idea in breve</h3>
+      <div id="breve"><p class="vuoto">Si riempie mentre scegli.</p></div>
+      <p class="stato" style="margin-top:16px">Mandarla non costa nulla e non ti impegna. Ti richiamiamo noi, di solito entro 3 giorni lavorativi.</p>
+    </aside>
+  </div>
+  </form>
+</main>
+
+<footer><div class="largo">
+  <span>Preferisci parlarne? Marco <a href="tel:+393926980523">392 698 0523</a> · Leonardo <a href="tel:+393452893673">345 289 3673</a>. Hai una tessera? <a href="/#attiva">Apri la tua demo</a>.</span>
+  <span>I dati del modulo servono solo a ricontattarti sulla tua idea; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani. <a href="/privacy.html">Informativa completa</a>.</span>
+</div></footer>
+
+<script>
+(function () {
+  var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha';
+  var f = document.getElementById('form');
+  var sel = function (g) { return Array.prototype.map.call(document.querySelectorAll('[data-gruppo="' + g + '"] [aria-pressed="true"]'), function (b) { return (b.querySelector('b') || b).textContent.trim(); }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  document.querySelectorAll('[data-gruppo] button').forEach(function (b) { if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); });
+  document.querySelectorAll('[data-gruppo]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      if (g.hasAttribute('data-uno')) g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', String(on)); breve();
+    });
+  });
+  f.addEventListener('input', breve);
+  function settore () { var o = f.settore.selectedOptions[0]; return o && o.value !== 'altro' ? o.textContent : ''; }
+  function righe () {
+    var usi = sel('usi'), r = [];
+    if (f.attivita.value.trim() || settore()) r.push(['Attività', [f.attivita.value.trim(), settore()].filter(Boolean).join(' · ')]);
+    if (usi.length || f.programma.value.trim()) r.push(['Usa già', usi.concat(f.programma.value.trim() ? [f.programma.value.trim()] : []).join(', ')]);
+    if (sel('funzioni').length) r.push(['Vorrebbe', sel('funzioni').join(', ')]);
+    if (sel('ia').length) r.push(['IA', sel('ia')[0]]);
+    if (sel('collega').length) r.push(['Collegato a', sel('collega').join(', ')]);
+    if (f.idea.value.trim()) r.push(['L\'idea', f.idea.value.trim()]);
+    if (f.tempo.value.trim()) r.push(['Perde tempo con', f.tempo.value.trim()]);
+    if (sel('prova').length) r.push(['Vuole', sel('prova').join(', ')]);
+    return r;
+  }
+  function breve () {
+    var r = righe();
+    document.getElementById('sopra').hidden = !(f.programma.value.trim() || sel('usi').some(function (x) { return /gestionale|Booking|Fatture/.test(x); }));
+    document.getElementById('breve').innerHTML = r.length ? '<ul>' + r.map(function (x) { return '<li><b>' + esc(x[0]) + ':</b> ' + esc(x[1].length > 160 ? x[1].slice(0, 160) + '…' : x[1]) + '</li>'; }).join('') + '</ul>' : '<p class="vuoto">Si riempie mentre scegli.</p>';
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var stato = document.getElementById('stato');
+    var tel = f.telefono.value.trim(), mail = f.mail.value.trim();
+    if (!f.nome.value.trim() && !f.attivita.value.trim()) { stato.className = 'stato errore'; stato.textContent = 'Scrivi il tuo nome o quello dell\'attività.'; return; }
+    if (!tel && !mail) { stato.className = 'stato errore'; stato.textContent = 'Lascia un telefono o una email per ricontattarti.'; return; }
+    if (!f.idea.value.trim() && !sel('funzioni').length) { stato.className = 'stato errore'; stato.textContent = 'Raccontaci almeno un pezzo dell\'idea, o scegli cosa vorresti che facesse.'; return; }
+    if (!f.consenso.checked) { stato.className = 'stato errore'; stato.textContent = 'Serve il consenso per poterti ricontattare.'; return; }
+    var testo = 'IDEA DAL SITO\n' + righe().map(function (x) { return x[0] + ': ' + x[1]; }).join('\n');
+    var corpo = { origine: 'idea', nome: f.nome.value, attivita: f.attivita.value, comune: f.comune.value, settore: f.settore.value,
+      recapito: [tel, mail].filter(Boolean).join(' · '), ricontatto: tel ? 'telefono' : 'mail', testo: testo, sito: f.sito.value };
+    document.getElementById('invia').disabled = true; stato.className = 'stato'; stato.textContent = 'Mando la tua idea…';
+    fetch(SERVER + '/lista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.errore || 'Non sono riuscito a mandarla.'); }); })
+      .then(function () {
+        document.getElementById('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Idea arrivata <span class="sfuma">✦</span></b><p>La guardiamo e ti richiamiamo entro 3 giorni lavorativi, con quello che si può fare e come provarlo.</p></div>';
+        document.getElementById('fatto').focus(); document.getElementById('invia').textContent = 'Mandata'; stato.textContent = '';
+      })
+      .catch(function (err) { stato.className = 'stato errore'; stato.textContent = err.message === 'Failed to fetch' ? 'Il server non risponde: riprova fra poco o chiamaci.' : err.message; document.getElementById('invia').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
