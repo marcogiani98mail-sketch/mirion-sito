@@ -11,6 +11,15 @@ try { S = JSON.parse(localStorage.getItem(MEMO)) ?? {} } catch {}
 const scrivi = () => { try { localStorage.setItem(MEMO, JSON.stringify(S)) } catch {} }
 const salva = () => { scrivi(); cambiato() }
 registra('s', { leggi: () => S, metti: (id, v) => { if (v == null) delete S[id]; else S[id] = v }, salva: scrivi, daCopia: d => d[MEMO] ?? {} })
+// 3-12 21:00 (Marco: «ci si può arrivare solo tramite richiesta»; «un gestionale dove Sava gli controlla»): le richieste dal sito
+// (mirionsoftware.com/segnalatori/) arrivano qui come voci «r:…» del server di Sava. Sava accetta (gli dà un codice SG libero dal cervello,
+// e nasce la scheda) o scarta. Col codice il segnalatore entra nella sua pagina e vede solo la sua scheda; le persone che segnala arrivano
+// qui «da controllare». Senza l'accesso di Sava le richieste non si vedono: stanno sul server.
+const MEMO_R = 'mirion-demo:segnalatori-richieste'
+let RIC = {}
+try { RIC = JSON.parse(localStorage.getItem(MEMO_R)) ?? {} } catch {}
+const scriviR = () => { try { localStorage.setItem(MEMO_R, JSON.stringify(RIC)) } catch {} }
+registra('r', { leggi: () => RIC, metti: (id, v) => { if (v == null) delete RIC[id]; else RIC[id] = v }, salva: scriviR, daCopia: d => d[MEMO_R] ?? {} })
 
 const oggi = () => new Date().toISOString().slice(0, 10)
 const id = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
@@ -23,8 +32,8 @@ const AVVIO = [['pieno', 'Avvio pagato: 20%'], ['entro31', 'Prenotato entro il 3
 const STATI = [['contatto', 'Link girato'], ['demo', 'Ha visto la demo'], ['prenotato', 'Ha prenotato'], ['pagante', 'Paga'], ['perso', 'Non interessa']]
 const SETTORI = ['B&B', 'Case vacanza e Airbnb', 'Pulizie e check-in', 'Agenzie e gestori per conto terzi', 'Altro']
 export const LIVELLI = [
-  { n: 1, nome: 'Segnalatore', fa: 'Gira il suo link a chi conosce.', sblocca: ['Il codice e la sua pagina', 'I messaggi pronti', '20% dell\'avvio + 10% del canone per 12 mesi'], serve: 'l\'accordo firmato.' },
-  { n: 2, nome: 'Venditore', fa: 'Fa vedere lui la demo e accompagna il cliente fino alla prenotazione.', sblocca: ['La demo sul tablet con le schede dei giri', 'Le tessere stampate col suo codice', 'Un premio più alto (da decidere con Marco)'], serve: '3 clienti paganti e una giornata di demo con Sava.' },
+  { n: 1, nome: 'Segnalatore', fa: 'Gira il suo link a chi conosce.', sblocca: ['Il codice e la sua pagina (richiesta, poi codice da Sava)', 'Sava che lo segue', '20% dell\'avvio + 10% del canone per 12 mesi'], serve: 'l\'accordo firmato.' },
+  { n: 2, nome: 'Venditore', fa: 'Fa vedere lui la demo e accompagna il cliente fino alla prenotazione.', sblocca: ['La demo sul tablet con le schede dei giri', 'Le persone da chiamare per la demo, dalla sua zona', 'Un premio più alto (da decidere con Marco)'], serve: '3 clienti paganti e una giornata di demo con Sava.' },
   { n: 3, nome: 'Responsabile di zona', fa: 'Segue una zona e i venditori che ci lavorano.', sblocca: ['La sua zona', 'Un premio anche sui clienti della zona (da decidere)', 'Le riunioni con Marco'], serve: '10 clienti paganti e almeno 2 venditori nella sua zona.' }
 ]
 
@@ -51,7 +60,7 @@ function pronto (x) {
   return null
 }
 const pagina = x => `https://mirionsoftware.com/segnalatori/?c=${x.codice}`
-const benvenuto = x => `Ciao ${x.nome.split(' ')[0]}! Ecco la tua pagina di Mirion: c'è il tuo codice, il QR da far inquadrare, quanto prendi e i messaggi pronti col tuo link. ${pagina(x)}`
+const benvenuto = x => `Ciao ${x.nome.split(' ')[0]}! Ecco la tua pagina di Mirion: entra con il codice ${x.codice}. Ci trovi il tuo link, il QR, le persone che hai segnalato e quanto hai maturato. ${pagina(x)}`
 
 let NUOVO = false
 let NUOVO_C = false
@@ -66,6 +75,28 @@ function livelli (h, ora) {
   return h('div', { class: 'livelli' }, LIVELLI.map(l => h('div', { class: 'livello' + (l.n === ora ? ' ora' : '') },
     h('span', { class: 'liv-n' }, 'Livello ' + l.n), h('b', {}, l.nome), h('small', {}, l.fa),
     h('ul', {}, l.sblocca.map(t => h('li', {}, t))), h('small', { class: 'liv-serve' }, (l.n === 1 ? 'Per partire: ' : 'Ci si arriva con ') + l.serve))))
+}
+
+let ACCETTA = null
+function richieste (h, ridisegna) {
+  const r = Object.entries(RIC).sort((a, b) => (b[1].quando ?? '').localeCompare(a[1].quando ?? ''))
+  if (!r.length) return h('p', { class: 'tenue', style: 'margin-top: 16px' }, 'Le richieste dal sito arrivano qui (con l\'accesso di Sava). Nessuna per ora.')
+  const usati = new Set(Object.values(S).map(x => x.codice).filter(Boolean))
+  return h('section', { class: 'blocco', style: 'margin-top: 16px' }, h('h3', {}, `Richieste dal sito (${r.length})`),
+    h('p', { class: 'tenue', style: 'margin: 0 0 8px' }, 'Chiamale, conoscile, firmate l\'accordo; poi «Accetta» con un codice SG libero (lista nel cervello, «Segnalatori»).'),
+    h('div', { class: 'righe' }, r.map(([k, x]) => h('div', { class: 'riga chiamata' },
+      h('span', { class: 'testo' }, h('b', {}, `${x.nome} · ${x.zona}`), h('small', {}, [x.telefono, x.mail, x.lavoro, x.conosce?.length ? 'conosce: ' + x.conosce.join(', ') : '', x.come ? 'ci ha conosciuto: ' + x.come : '', 'il ' + (x.quando ?? '').split('-').reverse().join('-')].filter(Boolean).join(' · '))),
+      ACCETTA === k ? h('form', { class: 'azioni', onsubmit: e => {
+        e.preventDefault(); const c = e.target.codice.value.trim().toUpperCase()
+        if (!/^SG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c) || usati.has(c)) { e.target.codice.setCustomValidity('Un codice SG libero'); e.target.codice.reportValidity(); return }
+        const id2 = id(x.nome + '-' + x.zona)
+        S[id2] = { nome: x.nome, zona: x.zona, codice: c, recapito: [x.telefono, x.mail].filter(Boolean).join(' · '), livello: 1, settori: [], note: [x.lavoro, x.come].filter(Boolean).join('. '), portati: [], dal: oggi(), quando: oggi() }
+        delete RIC[k]; ACCETTA = null; scriviR(); salva(); location.hash = '#sg/' + id2
+      } }, h('input', { name: 'codice', placeholder: 'SG-XXXX-XXXX', maxlength: 14, oninput: e => e.target.setCustomValidity('') }), h('button', { type: 'submit', class: 'chip si' }, 'Dai il codice'), h('button', { type: 'button', class: 'chip', onclick: () => { ACCETTA = null; ridisegna() } }, 'Lascia'))
+        : h('div', { class: 'azioni' },
+          h('a', { class: 'chip', href: 'tel:' + (x.telefono ?? '').replace(/\s/g, '') }, 'Chiama'),
+          h('button', { type: 'button', class: 'chip si', onclick: () => { ACCETTA = k; ridisegna() } }, 'Accetta'),
+          h('button', { type: 'button', class: 'chip annulla', onclick: () => { if (TOGLI === k) { TOGLI = null; delete RIC[k]; scriviR(); cambiato(); ridisegna() } else { TOGLI = k; ridisegna() } } }, TOGLI === k ? 'Tocca ancora: scarta' : 'Scarta'))))))
 }
 
 function elenco (h, ic, ridisegna) {
@@ -97,13 +128,14 @@ function elenco (h, ic, ridisegna) {
       h('li', {}, 'Ognuno ha il suo codice SG (lista nel cervello, «Segnalatori»): il link apre la demo B&B e arriva fino a Prenota, così si vede chi ha portato chi.'))),
     h('h3', { style: 'margin-top: 20px' }, 'I livelli (proposta: le cifre dei livelli 2 e 3 le decide Marco)'),
     livelli(h, 0),
+    richieste(h, ridisegna),
     h('h3', { style: 'margin-top: 20px' }, 'Le persone'),
     tutti.length ? h('div', { class: 'righe' }, tutti.map(([k, x]) => { const c = conti(x), p = pronto(x)
       return h('a', { class: 'riga', href: '#sg/' + k }, h('span', { class: 'num' }, x.livello ?? 1),
         h('span', { class: 'testo' }, h('b', {}, x.nome), h('small', {}, `${LIVELLI[(x.livello ?? 1) - 1].nome}${x.zona ? ' · ' + x.zona : ''} · ${c.portati} portati, ${c.paganti} paganti · ${euro(c.maturato)} maturati`)),
         p ? h('span', { class: 'esito att' }, p) : null, ic('freccia')) })) : h('p', { class: 'vuoto' }, 'Ancora nessuno. Aggiungi il primo amico con il suo codice SG.'),
     form ?? h('button', { type: 'button', class: 'pillola forte grande', onclick: () => { NUOVO = true; ridisegna() } }, ic('cuore'), 'Aggiungi un segnalatore'),
-    h('p', { class: 'piede' }, 'Pagina per i segnalatori: mirionsoftware.com/segnalatori/?c=CODICE (da mandare a mano). I premi qui sono un conto indicativo; quello che vale è l\'accordo firmato.'))
+    h('p', { class: 'piede' }, 'Le richieste arrivano da mirionsoftware.com/segnalatori/ (non è in home: il link si dà a voce). Col codice il segnalatore vede solo la sua scheda, senza le tue note. I premi qui sono un conto indicativo; quello che vale è l\'accordo firmato.'))
 }
 
 function scheda (h, ic, k, ridisegna) {
@@ -142,8 +174,9 @@ function scheda (h, ic, k, ridisegna) {
     h('section', { class: 'blocco' }, h('h3', {}, 'Contatti portati'),
       (x.portati ?? []).length ? h('div', { class: 'righe' }, x.portati.map((y, i) => { const pr = premio(y)
         return h('div', { class: 'riga chiamata' },
-          h('span', { class: 'testo' }, h('b', {}, y.nome), h('small', {}, `${y.comune || 'comune da scrivere'} · ${PACCHETTI[y.pacchetto]?.[0] ?? 'pacchetto da scegliere'}` + (y.stato === 'pagante' ? ` · ${pr.mesi} ${pr.mesi === 1 ? 'mese pagato' : 'mesi pagati'} · ${euro(pr.maturato)} maturati` : ''))),
+          h('span', { class: 'testo' }, h('b', {}, y.nome, y.da === 'segnalatore' && !y.controllato ? h('span', { class: 'esito att', style: 'margin-left: 8px' }, 'Segnalata da lui: da controllare') : null), h('small', {}, `${y.comune || 'comune da scrivere'} · ${PACCHETTI[y.pacchetto]?.[0] ?? 'pacchetto da scegliere'}` + (y.stato === 'pagante' ? ` · ${pr.mesi} ${pr.mesi === 1 ? 'mese pagato' : 'mesi pagati'} · ${euro(pr.maturato)} maturati` : ''))),
           h('div', { class: 'azioni' },
+            y.da === 'segnalatore' && !y.controllato ? h('button', { type: 'button', class: 'chip si', onclick: () => cambiaPortato(i, { controllato: true }) }, 'Controllata') : null,
             h('select', { class: 'campo-ig', onchange: e => cambiaPortato(i, { stato: e.target.value }) }, STATI.map(([v, t]) => h('option', { value: v, selected: y.stato === v || null }, t))),
             h('select', { class: 'campo-ig', onchange: e => cambiaPortato(i, { pacchetto: e.target.value }) }, Object.entries(PACCHETTI).map(([v, [t]]) => h('option', { value: v, selected: y.pacchetto === v || null }, t))),
             y.stato === 'pagante' || y.stato === 'prenotato' ? h('select', { class: 'campo-ig', onchange: e => cambiaPortato(i, { avvio: e.target.value }) }, AVVIO.map(([v, t]) => h('option', { value: v, selected: y.avvio === v || null }, t))) : null,
