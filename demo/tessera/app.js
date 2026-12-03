@@ -502,4 +502,10 @@ let ultimo = location.hash
 addEventListener('hashchange', () => { const cambio = location.hash !== ultimo; ultimo = location.hash; seguiPagina(); disegna(); if (cambio) scrollTo({ top: 0 }) })
 if (N) document.title = N.nome + ' · demo'
 seguiPagina()
+// 3-12-2026, Marco: da telefono e tablet la demo si guarda da sola (automatica.js), dal computer si prova con le mani
+const AUTO = N ? await import('./automatica.js') : null
+if (AUTO?.automatica()) S.guida = 0
 disegna()
+if (AUTO?.automatica()) AUTO.avvia({ GUIDA, vaiGuida, puntoGuida, tastoCitato, nome: N.nome,
+  prenota: SU_PRENOTA.has(N.k) ? { url: 'https://mirionsoftware.com/prenota/' + SETTORE_SITO[N.k] + '/' + (tessera?.codice ? '?t=' + encodeURIComponent(tessera.codice) : ''), testo: 'Vedi i posti e prenota' }
+    : { url: 'https://mirionsoftware.com/invito/', testo: 'Chiedete l\'invito' } })

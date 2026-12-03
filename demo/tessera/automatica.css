@@ -1,0 +1,45 @@
+/* La demo automatica da telefono e tablet (automatica.js, 3-12-2026). Lo schermo sotto si guarda e non si tocca. */
+body.automatica .striscia-prova, body.automatica .barra, body.automatica .guida { display: none !important; }
+body.automatica { overflow: hidden; }
+body.automatica #radice { padding-top: 64px; padding-bottom: 46vh !important; }
+.auto-velo { position: fixed; inset: 0; z-index: 60; }
+.auto-testa { position: fixed; z-index: 61; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+  background: linear-gradient(var(--fondo, #160d18) 55%, transparent); font-weight: 700; font-size: 14px; color: var(--ink, #f4eef6); pointer-events: none; }
+.auto-testa .auto-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auto-pill { flex: none; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #1a0f1c; padding: .45em .8em; border-radius: 99px; background: linear-gradient(90deg, #ebacff, #ffa364); }
+.auto-barra { position: fixed; z-index: 62; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom) + 10px); max-width: 620px; margin: 0 auto;
+  display: grid; gap: 8px; padding: 14px 16px 12px; border-radius: 22px; color: var(--ink, #f4eef6);
+  background: color-mix(in srgb, var(--fondo, #160d18) 84%, var(--t, #b666ce) 16%); border: 1px solid color-mix(in srgb, var(--t, #b666ce) 50%, transparent);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.auto-riga { display: flex; }
+.auto-conta { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--t, #ebacff); }
+.auto-t { font-size: 18px; line-height: 1.2; }
+.auto-d { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--sub, #c9bfcd); max-height: 8.8em; overflow: hidden; }
+.auto-tempo { height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
+.auto-tempo i { display: block; height: 100%; background: linear-gradient(90deg, #ebacff, #ffa364); transform: scaleX(0); transform-origin: left; }
+.auto-tasti { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 2px; }
+.auto-tasto { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ink, #f4eef6);
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+.auto-tasto.grande { width: 56px; height: 56px; color: #1a0f1c; border: 0; background: linear-gradient(90deg, #ebacff, #ffa364); }
+.auto-tasto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.auto-tasto.grande svg path[d^="M8 5l11"] { fill: currentColor; }
+.auto-tasto:disabled { opacity: .35; }
+.auto-nota { margin: 2px 0 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.35; color: var(--sub, #c9bfcd);
+  background: rgba(255,255,255,.06); border: 1px dashed color-mix(in srgb, var(--t, #b666ce) 60%, transparent); }
+.auto-nota b { color: var(--ink, #f4eef6); }
+.auto-nota svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--t, #ebacff); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.auto-barra.finita .auto-tasti, .auto-barra.finita .auto-tempo { display: none; }
+.auto-fine-azioni { display: grid; gap: 8px; }
+.auto-fine-azioni a, .auto-fine-azioni button { height: 50px; border-radius: 15px; display: grid; place-items: center; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; }
+.auto-primo { color: #1a0f1c; background: linear-gradient(90deg, #ebacff, #ffa364); }
+.auto-secondo { color: var(--ink, #f4eef6); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+/* il dito finto */
+.auto-dito { position: fixed; z-index: 61; left: 50%; top: 110%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0 28%, rgba(255,255,255,.28) 30% 100%); box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  transition: left .8s cubic-bezier(.3,.7,.2,1), top .8s cubic-bezier(.3,.7,.2,1), opacity .3s; }
+.auto-dito.su { opacity: 1; }
+.auto-dito.tocca { animation: auto-tocca .5s ease; }
+.auto-dito.tocca::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255,255,255,.8); animation: auto-onda .6s ease-out forwards; }
+@keyframes auto-tocca { 40% { transform: scale(.78); } }
+@keyframes auto-onda { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .auto-dito { transition: none; } }

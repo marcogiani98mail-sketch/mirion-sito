@@ -1051,4 +1051,8 @@ function seguiPagina () {
 }
 addEventListener('hashchange', () => { const cambioPagina = location.hash.split('?')[0] !== ultimo.split('?')[0]; ultimo = location.hash; seguiPagina(); disegna(); if (cambioPagina) scrollTo({ top: 0 }) })
 seguiPagina()
+// 3-12-2026, Marco: da telefono e tablet la demo si guarda da sola (../tessera/automatica.js), dal computer si prova con le mani
+const AUTOMATICA = await import('../tessera/automatica.js')
+if (AUTOMATICA.automatica()) S.guida = 0
 disegna()
+if (AUTOMATICA.automatica()) AUTOMATICA.avvia({ GUIDA, vaiGuida, puntoGuida, tastoCitato, nome: 'Mirion per le agenzie immobiliari', prenota: { url: 'https://mirionsoftware.com/prenota/immobiliare/', testo: 'Vedi i posti e prenota' }, conLista: !!PER })
