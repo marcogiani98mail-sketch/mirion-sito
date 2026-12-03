@@ -98,7 +98,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
     bb: 'Per B&amp;B, case vacanza e Airbnb: host e chi fa per loro pulizie e check-in.',
     artigiani: 'Per idraulici, elettricisti e imprese: interventi, preventivi e squadre.',
     estetica: 'Per centri estetici e parrucchieri: agenda, clienti e promemoria.',
-    palestre: 'Per palestre e centri fitness, con Mirion Fit per iscritti e trainer.',
+    palestre: 'Per palestre e centri fitness. Mirion Fit per iscritti e trainer è gratuita, sul Play Store.',
     guide: 'Per guide alpine e maestri di sci: uscite, lezioni, caparre e meteo.',
     immobiliare: 'Per le agenzie immobiliari: immobili, richieste dai portali, visite e trattative.'
   };
@@ -109,14 +109,70 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
   // Il preventivo a caselle (Marco, 3-12-2026: «prezziamo tutto in base alle caselle che sceglie»). Prezzi «Senza IA» al mese,
   // dalla demo di ogni settore: base + tutte le caselle = il pacchetto pieno. Con IA e Con agenti moltiplicano con il rapporto
   // del pacchetto del settore; l'avvio scende nella stessa proporzione. È un preventivo indicativo: lo conferma Leonardo.
+  // Mirion Fit è gratuita sul Play Store (Marco, 3-12): nelle palestre è una casella senza prezzo.
   var CASELLE = {
     bb: { base: [15, 'Oggi, prenotazioni e calendari collegati'], voci: [['ospiti', 'Ospiti e messaggi', 5, 'Messaggi nella lingua dell\'ospite'], ['burocrazia', 'Check-in e burocrazia', 6, 'Schedine, tassa di soggiorno, ISTAT'], ['pulizie', 'Pulizie', 4, 'Turni dopo ogni partenza'], ['servizi', 'Per chi pulisce', 2, 'L\'app per la squadra'], ['recensioni', 'Recensioni', 2, 'Richieste e risposte'], ['conti', 'Conti', 5, 'Incassi, ricevute, resoconto']] },
     artigiani: { base: [15, 'Oggi e richieste dei clienti'], voci: [['preventivi', 'Preventivi', 9, 'Fatti e mandati dal telefono'], ['cantieri', 'Cantieri', 9, 'Lavori, squadre e materiali'], ['fatture', 'Fatture e pagamenti', 9, 'Chi ha pagato e chi no'], ['manutenzioni', 'Manutenzioni', 7, 'Scadenze e richiami']] },
     estetica: { base: [19, 'Oggi e prenotazioni online'], voci: [['promemoria', 'Promemoria e disdette', 7, 'Meno buchi in agenda'], ['clienti', 'Clienti', 8, 'Schede, trattamenti, tessera punti'], ['magazzino', 'Prodotti e magazzino', 7, 'Scorte e ordini'], ['social', 'Recensioni e social', 8, 'Post e richieste di recensione']] },
-    palestre: { base: [79, 'Oggi, iscritti e abbonamenti'], voci: [['corsi', 'Corsi e sala', 30, 'Orari, posti e liste d\'attesa'], ['fit', 'Mirion Fit', 50, 'L\'app per iscritti e trainer'], ['promozione', 'Promozione Fit', 15, 'Per trovare nuovi iscritti'], ['conti', 'Conti', 25, 'Incassi e rinnovi']] },
+    palestre: { base: [79, 'Oggi, iscritti e abbonamenti'], voci: [['corsi', 'Corsi e sala', 30, 'Orari, posti e liste d\'attesa'], ['fit', 'Mirion Fit', 0, 'Gratis per iscritti e trainer, sul Play Store'], ['promozione', 'Promozione Fit', 15, 'Per trovare nuovi iscritti'], ['conti', 'Conti', 25, 'Incassi e rinnovi']] },
     guide: { base: [15, 'Oggi, uscite e lezioni'], voci: [['clienti', 'Clienti e caparre', 8, 'Iscrizioni, caparre, liberatorie'], ['meteo', 'Meteo e annullamenti', 6, 'Avvisi e spostamenti'], ['conti', 'Conti', 6, 'Incassi e ricevute']] },
-    immobiliare: { base: [59, 'Oggi, richieste, immobili, agenda e clienti'], voci: [['trattative', 'Trattative', 15, 'Fino al rogito'], ['brevi', 'Affitti brevi', 15, 'Arrivi, pulizie, ospiti'], ['social', 'Social e video', 20, 'Contenuti per ogni immobile'], ['portali', 'Portali', 20, 'Tutti i portali in uno'], ['squadra', 'Squadra', 10, 'Agenti e incarichi'], ['conti', 'Conti', 10, 'Provvigioni e spese']] }
+    immobiliare: { base: [59, 'Oggi, richieste, immobili, agenda e clienti'], voci: [['trattative', 'Trattative', 15, 'Fino al rogito'], ['brevi', 'Affitti brevi', 15, 'Arrivi, pulizie, ospiti'], ['social', 'Social', 20, 'Un post per ogni immobile'], ['portali', 'Portali', 20, 'Tutti i portali in uno'], ['squadra', 'Squadra', 10, 'Agenti e incarichi'], ['conti', 'Conti', 10, 'Provvigioni e spese']] }
   };
+  // Cosa fa ogni casella nei tre pacchetti (Marco, 3-12: «mettere nel preventivo cosa si può fare senza IA, con IA e con agenti»).
+  // Restano solo le caselle che funzionano in tutte e tre le versioni: senza IA ognuna fa già il suo lavoro.
+  // testi preparati dal thread degli agenti (3-12): gli agenti fanno da soli solo le cose dentro Mirion;
+  // tutto quello che arriva a clienti, ospiti o squadra aspetta il tuo «Approva». null = «Come senza IA».
+  var COSA = {
+    bb: {
+      base: ['Un calendario solo con Airbnb, Booking e gli altri, avviso delle doppie prenotazioni', 'La giornata in breve: cosa fare prima', 'Rilegge i calendari ogni ora e ti avvisa subito di una prenotazione nuova, cambiata o doppia'],
+      ospiti: ['Testi pronti in 5 lingue, al momento giusto: li mandi con un tocco', 'Scrive la risposta alla domanda di un ospite, nella sua lingua', 'Ogni mattina ti prepara i messaggi del giorno: li approvi e li mandi con un tocco'],
+      burocrazia: ['Modulo online per l\'ospite, file per Alloggiati Web, tassa di soggiorno, ISTAT', null, 'Ti avvisa delle schedine da caricare entro 24 ore e prepara il promemoria per chi non ha compilato'],
+      pulizie: ['Un turno dopo ogni partenza: il calendario di chi pulisce si aggiorna da solo', null, 'Se una partenza cambia nei prossimi giorni prepara l\'avviso per chi pulisce, da approvare'],
+      servizi: ['L\'app per la squadra: il giro, le foto, le scorte', null, 'Quando una scorta sta finendo prepara la lista della spesa'],
+      recensioni: ['La richiesta di recensione pronta il giorno dopo la partenza', 'Scrive la risposta a una recensione', 'Prepara richieste e risposte, tu approvi'],
+      conti: ['Incassi, ricevute, resoconto per il commercialista', 'Il mese in breve e cosa ti conviene', 'A fine mese prepara il resoconto e ti ricorda chi deve ancora pagare']
+    },
+    artigiani: {
+      base: ['Le richieste dei clienti in una lista', 'Riassume una richiesta lunga e propone la risposta', 'Legge la posta, mette in lista le richieste nuove e prepara le risposte da approvare'],
+      preventivi: ['Preventivo dal tuo listino, in PDF, mandato dal telefono', 'Scrive la bozza da due righe di richiesta', 'Per ogni richiesta nuova prepara la bozza: la controlli e la mandi'],
+      cantieri: ['Lavori, squadre, materiali e ore', null, 'La sera prepara il giro di domani; la squadra lo riceve dopo il tuo ok'],
+      fatture: ['Chi ha pagato e chi no, con le scadenze', 'Scrive i solleciti gentili', 'Ogni lunedì prepara i solleciti dei ritardi: li mandi tu con un tocco'],
+      manutenzioni: ['Scadenze e richiami (caldaie, impianti)', null, 'Un mese prima prepara il messaggio al cliente con una data proposta']
+    },
+    estetica: {
+      base: ['Agenda e pagina per prenotare online', 'La giornata in breve', 'Legge i messaggi e prepara le risposte per prenotare o spostare, da approvare'],
+      promemoria: ['Promemoria il giorno prima, disdetta con un link', null, 'Quando qualcuno disdice propone il posto a chi era in lista d\'attesa, dopo il tuo ok'],
+      clienti: ['Scheda, trattamenti, tessera punti', 'Riassume la storia della cliente prima dell\'appuntamento', 'Ti segnala chi non torna da due mesi e prepara il messaggio'],
+      magazzino: ['Scorte e ordini', null, 'Quando un prodotto scende sotto la soglia prepara l\'ordine, da approvare'],
+      social: ['Richiesta di recensione dopo l\'appuntamento, calendario dei post', 'Scrive i post e le risposte alle recensioni', 'Prepara i post della settimana: tu approvi']
+    },
+    palestre: {
+      base: ['Iscritti, abbonamenti, scadenze e ingressi', 'La giornata in breve', 'Ogni mattina prepara i rinnovi in scadenza con i messaggi, da approvare'],
+      corsi: ['Orari, posti e lista d\'attesa', null, 'Quando si libera un posto lo propone al primo in lista, dopo il tuo ok'],
+      fit: ['L\'app per iscritti e trainer, con le schede', 'Il percorso suggerito, da mandare al trainer', 'Avvisa il trainer di chi non si allena da due settimane'],
+      promozione: ['Pagina della prova e codice per i nuovi', 'Scrive i post per farsi conoscere', 'Prepara il messaggio per chi ha fatto la prova e non si è iscritto'],
+      conti: ['Incassi e rinnovi', 'Il mese in breve', 'Prepara i solleciti dei rinnovi scaduti: li mandi tu']
+    },
+    guide: {
+      base: ['Uscite e lezioni in un calendario', 'La giornata in breve', 'La sera prepara il programma di domani e i messaggi per i clienti'],
+      clienti: ['Iscrizioni, caparre, liberatorie da firmare', 'Risponde alle richieste nella lingua del cliente', 'Prepara il promemoria per chi non ha versato la caparra entro 48 ore'],
+      meteo: ['Previsioni per ogni uscita e messaggio pronto per spostare', null, 'Se il meteo peggiora ti avvisa e prepara il messaggio di spostamento'],
+      conti: ['Incassi e ricevute', 'Il mese in breve', 'A fine mese ti ricorda chi deve ancora pagare']
+    },
+    immobiliare: {
+      base: ['Richieste dai portali, immobili, agenda e clienti, con l\'abbinamento casa-cliente', 'Riassume la richiesta e propone la risposta', 'Prepara la risposta a ogni richiesta nuova con gli orari liberi per la visita, da approvare'],
+      trattative: ['Le fasi fino al rogito, con documenti e scadenze', null, 'Ti ricorda le scadenze (proposta, compromesso) e prepara i messaggi'],
+      brevi: ['Arrivi, pulizie, ospiti degli affitti brevi', 'Scrive la risposta a un ospite nella sua lingua', 'Ogni mattina prepara i messaggi agli ospiti e sposta le pulizie se cambia una prenotazione'],
+      social: ['Il post di ogni immobile dalla sua scheda, con un modello', 'Scrive il testo dell\'annuncio e del post', 'Per ogni immobile nuovo prepara il post: tu approvi'],
+      portali: ['Gli annunci su tutti i portali da un posto solo', null, 'Segnala gli annunci da sistemare: foto mancanti, prezzo vecchio'],
+      squadra: ['Gli agenti dell\'agenzia e i loro incarichi', null, null],
+      conti: ['Provvigioni e spese', 'Il mese in breve', 'Ti ricorda le provvigioni da incassare']
+    }
+  };
+  var LIVELLO = { base: 0, ia: 1, agenti: 2 };
+  function livelli (id) { var c = COSA[settore][id], l = LIVELLO[pacchetto];
+    if (c[0] === c[1] && c[1] === c[2]) return '<ul class="livelli"><li class="ora"><em>In tutti i pacchetti</em> ' + esc(c[0]) + '</li></ul>';
+    return '<ul class="livelli">' + ['Senza IA', 'Con IA', 'Con agenti'].map(function (n, i) { return '<li' + (i === l ? ' class="ora"' : '') + '><em>' + n + '</em> ' + esc(c[i] == null ? 'Come senza IA' : c[i]) + '</li>'; }).join('') + '</ul>'; }
   var scelte = {}; // per settore: le caselle spuntate (all'inizio tutte)
   function spuntate () { if (!scelte[settore]) scelte[settore] = CASELLE[settore].voci.map(function (v) { return v[0]; }); return scelte[settore]; }
   function sommaBase () { var c = CASELLE[settore], sp = spuntate(); return c.base[0] + c.voci.reduce(function (t, v) { return t + (sp.indexOf(v[0]) >= 0 ? v[2] : 0); }, 0); }
@@ -174,8 +230,8 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
     var s = dati[settore];
     if (!s) { $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">I posti di questo settore si aprono a breve. Intanto puoi prenotare chiamando Leonardo al <a href="tel:+393452893673">345 289 3673</a>.</p></div>'; $('pacchetti').innerHTML = $('chiaro').innerHTML = ''; return; }
     var sp = spuntate(), c = CASELLE[settore], molt = s.prezzi[pacchetto].canone / s.prezzi.base.canone;
-    $('caselle').innerHTML = '<div class="casella" role="checkbox" aria-checked="true" aria-disabled="true"><span class="spunta"></span><span><b>La base</b><small>' + esc(c.base[1]) + '</small></span><span class="euro">' + euro(Math.round(c.base[0] * molt)) + '</span></div>' +
-      c.voci.map(function (v) { return '<button type="button" class="casella" role="checkbox" data-c="' + v[0] + '" aria-checked="' + (sp.indexOf(v[0]) >= 0) + '"><span class="spunta"></span><span><b>' + esc(v[1]) + '</b><small>' + esc(v[3]) + '</small></span><span class="euro">+' + euro(Math.round(v[2] * molt)) + '</span></button>'; }).join('');
+    $('caselle').innerHTML = '<div class="casella" role="checkbox" aria-checked="true" aria-disabled="true"><span class="spunta"></span><span><b>La base</b><small>' + esc(c.base[1]) + '</small>' + livelli('base') + '</span><span class="euro">' + euro(Math.round(c.base[0] * molt)) + '</span></div>' +
+      c.voci.map(function (v) { return '<button type="button" class="casella" role="checkbox" data-c="' + v[0] + '" aria-checked="' + (sp.indexOf(v[0]) >= 0) + '"><span class="spunta"></span><span><b>' + esc(v[1]) + '</b><small>' + esc(v[3]) + '</small>' + livelli(v[0]) + '</span><span class="euro">' + (v[2] ? '+' + euro(Math.round(v[2] * molt)) : 'Gratis') + '</span></button>'; }).join('');
     $('nota-caselle').textContent = (sp.length === c.voci.length ? 'Tutte le funzioni: è il pacchetto completo. ' : sp.length + ' funzioni su ' + c.voci.length + ': il prezzo scende con quelle che togli. ') + 'Prezzi al mese per il pacchetto ' + s.prezzi[pacchetto].nome + '. È un preventivo indicativo: Leonardo te lo conferma quando ti chiama.';
     var f = fase(s), p = suMisura(s.prezzi), sconto = p.ia.beta.scontoAvvio;
     $('contatore').innerHTML =
@@ -198,7 +254,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
         '<span class="dopo">Il primo mese di prova è gratis, poi <b>' + euro(x.canone) + '/mese</b>.</span>';
       else h = '<span class="per-te">' + euro(x.canone) + ' <small>/mese</small></span><span class="valore">Avvio ' + euro(x.avvio) + '</span>' +
         '<span class="dopo">I posti di questo giro sono finiti: entri in <b>lista d\'attesa</b> e ti chiamiamo appena si libera un posto.</span>';
-      return '<button type="button" class="pacchetto vetro" data-p="' + k + '" aria-pressed="' + (k === pacchetto) + '"><span class="nome">' + esc(x.nome) + '</span><span class="descr">' + DESCR[k] + (settore === 'palestre' ? ' Con Mirion Fit per iscritti e trainer.' : '') + '</span>' + h + '</button>';
+      return '<button type="button" class="pacchetto vetro" data-p="' + k + '" aria-pressed="' + (k === pacchetto) + '"><span class="nome">' + esc(x.nome) + '</span><span class="descr">' + DESCR[k] + (settore === 'palestre' ? ' Mirion Fit per iscritti e trainer è gratuita, sul Play Store.' : '') + '</span>' + h + '</button>';
     }).join('');
 
     var x = p[pacchetto];
