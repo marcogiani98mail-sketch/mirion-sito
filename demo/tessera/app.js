@@ -56,8 +56,8 @@ const CLIENTE = {
 }
 if (N && CLIENTE[N.k] && !N.pagine.some(p => p.id === 'cliente')) {
   const C = CLIENTE[N.k]
-  N.pagine = [...N.pagine, { id: 'cliente', nome: 'App dei clienti', icona: 'device-mobile', titolo: C.nome, sotto: `Con il vostro nome e i vostri colori. Quello che fanno ${C.chi} arriva da solo in Mirion.`,
-    spiega: [`L'app che usano ${C.chi}: si installa dal browser, senza store, con il nome e i colori di ${N.attivita}. Provatela nel telefono qui sotto.`, 'Ogni cosa che fanno arriva nel vostro Mirion, nella pagina giusta: niente da ricopiare.'],
+  N.pagine = [...N.pagine, { id: 'cliente', nome: 'App dei clienti', icona: 'device-mobile', titolo: C.nome, sotto: `Con il vostro nome, nello stile di Mirion. Quello che fanno ${C.chi} arriva da solo in Mirion.`,
+    spiega: [`L'app che usano ${C.chi}: si installa dal browser, senza store, con il nome di ${N.attivita}. Provatela nel telefono qui sotto.`, 'Ogni cosa che fanno arriva nel vostro Mirion, nella pagina giusta: niente da ricopiare.'],
     blocchi: [{ tipo: 'appcliente', ...C }] }]
   N.guida = [...N.guida, { pagina: 'cliente', sel: '#app-cliente', t: C.nome, d: `L'app che usano ${C.chi}, con il nome di ${N.attivita}. Quello che fanno arriva da solo nel vostro Mirion.`, fai: 'Toccate un tasto nel telefono: in «Cosa arriva a voi» vedete subito quello che arriva nel vostro Mirion.', come: 'Si installa dal browser, senza store.' }]
 }
