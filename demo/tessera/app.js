@@ -48,7 +48,7 @@ const N = tessera ? perVisita(NICCHIE[tessera.nicchia]) : null
 // una pagina «App dei clienti» con l'app vera del cliente (../cliente/, dentro un telefono) e accanto quello che arriva all'attività
 // quando il cliente tocca qualcosa (l'app lo manda con postMessage). La guida ci passa prima della lista.
 const CLIENTE = {
-  bb: { chi: 'gli ospiti', nome: 'L\'app dei vostri ospiti', punti: ['Check-in online prima di arrivare, con la schedina pronta per voi', 'Il codice della cassetta il giorno dell\'arrivo', 'La guida della casa e i vostri consigli', 'Richieste in più e tassa di soggiorno', 'I messaggi, nella lingua dell\'ospite'] },
+  bb: { chi: 'gli ospiti', nome: 'L\'app dei vostri ospiti', punti: ['Per il B&B e per le case su Airbnb, senza reception', 'Check-in online prima di arrivare, con la schedina pronta per voi', 'Il codice della cassetta il giorno dell\'arrivo', 'La guida della casa e i vostri consigli', 'Richieste in più e tassa di soggiorno', 'I messaggi, nella lingua dell\'ospite'] },
   ar: { chi: 'i clienti', nome: 'L\'app dei vostri clienti', punti: ['Chiedono un intervento con foto e urgenza', 'Accettano il preventivo con un tocco', 'Seguono lo stato del lavoro e quando arriva il tecnico', 'Il libretto dell\'impianto e la manutenzione da prenotare'] },
   be: { chi: 'le clienti', nome: 'L\'app delle vostre clienti', punti: ['Prenotano da sole, a qualunque ora', 'Spostano o annullano senza telefonare', 'Il promemoria il giorno prima', 'La tessera punti e le promozioni'] },
   pa: { chi: 'gli iscritti', nome: 'L\'app dei vostri iscritti', punti: ['Prenotano i corsi e la lista d\'attesa', 'Entrano con il codice sul telefono', 'Rinnovano l\'abbonamento prima che scada', 'Aprono la scheda del trainer su Mirion Fit'] },
@@ -56,8 +56,8 @@ const CLIENTE = {
 }
 if (N && CLIENTE[N.k] && !N.pagine.some(p => p.id === 'cliente')) {
   const C = CLIENTE[N.k]
-  N.pagine = [...N.pagine, { id: 'cliente', nome: 'App dei clienti', icona: 'device-mobile', titolo: C.nome, sotto: `Con il vostro nome e i vostri colori. Quello che fanno ${C.chi} arriva da solo in Mirion.`,
-    spiega: [`L'app che usano ${C.chi}: si installa dal browser, senza store, con il nome e i colori di ${N.attivita}. Provatela nel telefono qui sotto.`, 'Ogni cosa che fanno arriva nel vostro Mirion, nella pagina giusta: niente da ricopiare.'],
+  N.pagine = [...N.pagine, { id: 'cliente', nome: 'App dei clienti', icona: 'device-mobile', titolo: C.nome, sotto: `Con il vostro nome, nello stile di Mirion. Quello che fanno ${C.chi} arriva da solo in Mirion.`,
+    spiega: [`L'app che usano ${C.chi}: si installa dal browser, senza store, con il nome di ${N.attivita}. Provatela nel telefono qui sotto.`, 'Ogni cosa che fanno arriva nel vostro Mirion, nella pagina giusta: niente da ricopiare.'],
     blocchi: [{ tipo: 'appcliente', ...C }] }]
   N.guida = [...N.guida, { pagina: 'cliente', sel: '#app-cliente', t: C.nome, d: `L'app che usano ${C.chi}, con il nome di ${N.attivita}. Quello che fanno arriva da solo nel vostro Mirion.`, fai: 'Toccate un tasto nel telefono: in «Cosa arriva a voi» vedete subito quello che arriva nel vostro Mirion.', come: 'Si installa dal browser, senza store.' }]
 }
@@ -191,9 +191,13 @@ const BLOCCHI = {
       ia ? h('div', { class: 'azioni', style: { justifyContent: 'flex-start', marginTop: '10px' } }, ia[0]) : null, ia?.[1]) },
   // l'app del cliente vera, in un telefono, e accanto quello che arriva all'attività (3-12-2026)
   appcliente: b => {
-    const src = `../cliente/?n=${N.k}&dentro=1${VISITA ? '&a=' + encodeURIComponent(VISITA.a) : ''}`
+    // nella demo B&B si sceglie l'ospite del B&B o quello di una casa su Airbnb (Marco, 3-12: «non ci sono gli airbnb»)
+    const k = N.k === 'bb' && APP_SCELTA === 'ab' ? 'ab' : N.k
+    const src = `../cliente/?n=${k}&dentro=1${VISITA && k === 'bb' ? '&a=' + encodeURIComponent(VISITA.a) : ''}`
+    const scelta = N.k === 'bb' ? h('div', { class: 'chips', style: { marginBottom: '8px' } }, [['bb', 'Ospite del B&B'], ['ab', 'Ospite su Airbnb']].map(([id, t]) =>
+      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(k === id), onclick: () => { APP_SCELTA = id; disegna() } }, t))) : null
     return h('div', { class: 'due-col app-cliente' },
-      h('div', {}, h('div', { class: 'blocco', id: 'app-cliente' }, h('h2', {}, ic('device-mobile'), 'Il telefono del cliente'),
+      h('div', {}, h('div', { class: 'blocco', id: 'app-cliente' }, h('h2', {}, ic('device-mobile'), 'Il telefono del cliente'), scelta,
         h('div', { class: 'tel-vero' }, h('iframe', { src, title: b.nome, loading: 'lazy' })),
         h('div', { class: 'azioni', style: { justifyContent: 'center', marginTop: '10px' } }, h('a', { class: 'quieto', href: src.replace('&dentro=1', ''), target: '_blank', rel: 'noopener' }, ic('arrow-square-out'), 'Apri a tutto schermo')))),
       h('div', {}, h('div', { class: 'blocco', id: 'arriva' }, h('div', { class: 'riga-t' }, h('h2', {}, ic('bell'), 'Cosa arriva a voi'), pill('ok', 'Dal vivo')),
@@ -454,6 +458,7 @@ function ingressoErrore (t) { const e = document.getElementById('errore-tessera'
 
 // ---------- quello che arriva dall'app del cliente (../cliente/, dentro la pagina «App dei clienti») ----------
 const ARRIVI = []
+let APP_SCELTA = 'bb'
 const vocearrivo = a => h('div', { class: 'voce' }, h('span', { class: 'tondo' }, ic('bell')), h('div', { class: 't' }, h('b', {}, a.testo), h('small', {}, [a.quando, a.dove ? 'in ' + a.dove : null].filter(Boolean).join(' · '))))
 addEventListener('message', e => {
   const d = e.data; if (!d?.mirionCliente || typeof d.testo !== 'string' || e.origin !== location.origin) return
