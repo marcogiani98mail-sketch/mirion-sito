@@ -15,7 +15,7 @@ const SITO = 'https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/alp
 const PROVA = 'https://mirionsoftware.com/demo/alpha/'
 // «Mirion Alpha · la vostra» (Marco, 28-11 sera: «la parte su di me la fai a parte … mettilo sotto Mirion Fit»): solo «La vostra»,
 // con i dati veri di Marco e Sava nel browser, separata dalle anteprime; si apre dalla voce sotto Mirion Fit (prodotto.js)
-const NOI = 'https://mirionsoftware.com/demo/alpha-noi/'
+const NOI = 'https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/alpha-noi/'
 const leggi = k => { try { return localStorage.getItem('mirion-alpha:' + k) } catch { return null } }
 const tieni = (k, v) => { try { v == null ? localStorage.removeItem('mirion-alpha:' + k) : localStorage.setItem('mirion-alpha:' + k, v) } catch {} }
 const euro = usd => usd > 0 && usd * 0.92 < 0.01 ? 'meno di 1 cent' : new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: usd * 0.92 < 1 ? 3 : 2 }).format(usd * 0.92)
