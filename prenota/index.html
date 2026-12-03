@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/posti.css">
 <style>[hidden]{display:none!important}
 /* /prenota/ senza settore: prima si sceglie la sezione, poi si vedono posti e prezzi */
-body.scegli .titoletto, body.scegli #pacchetti, body.scegli #chiaro, body.scegli .promesse-prenota, body.scegli #modulo { display: none; }
+body.scegli .titoletto, body.scegli #caselle, body.scegli #nota-caselle, body.scegli #pacchetti, body.scegli #chiaro, body.scegli .promesse-prenota, body.scegli #modulo { display: none; }
 body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
 <!-- Marco, 2-12-2026: prezzo e canone si vedono qui e alla fine delle demo, non in home né su Instagram. Posti contati per settore:
      ALPHA 2 posti (0 € fino al 31-3-2027, poi -20% per 12 mesi, il canone parte da solo salvo disdetta),
@@ -40,6 +40,10 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
   <div class="settori" id="settori" role="group" aria-labelledby="et-settore"></div>
 
   <div class="contatore" id="contatore" aria-live="polite"></div>
+
+  <h2 class="titoletto">Scegli le funzioni</h2>
+  <div class="caselle" id="caselle" role="group" aria-label="Funzioni"></div>
+  <p class="nota-caselle" id="nota-caselle"></p>
 
   <h2 class="titoletto">Scegli il pacchetto</h2>
   <div class="pacchetti" id="pacchetti" role="group" aria-label="Pacchetti"></div>
@@ -101,6 +105,39 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
     bb: 'Colleghiamo i calendari, scriviamo con te i messaggi per gli ospiti, proviamo insieme la prima schedina.',
     immobiliare: 'Portiamo dentro i tuoi immobili, colleghiamo i portali che usi e proviamo insieme la prima giornata dell\'agenzia.'
   };
+  // Il preventivo a caselle (Marco, 3-12-2026: «prezziamo tutto in base alle caselle che sceglie»). Prezzi «Senza IA» al mese,
+  // dalla demo di ogni settore: base + tutte le caselle = il pacchetto pieno. Con IA e Con agenti moltiplicano con il rapporto
+  // del pacchetto del settore; l'avvio scende nella stessa proporzione. È un preventivo indicativo: lo conferma Leonardo.
+  var CASELLE = {
+    bb: { base: [15, 'Oggi, prenotazioni e calendari collegati'], voci: [['ospiti', 'Ospiti e messaggi', 5, 'Messaggi nella lingua dell\'ospite'], ['burocrazia', 'Check-in e burocrazia', 6, 'Schedine, tassa di soggiorno, ISTAT'], ['pulizie', 'Pulizie', 4, 'Turni dopo ogni partenza'], ['servizi', 'Per chi pulisce', 2, 'L\'app per la squadra'], ['recensioni', 'Recensioni', 2, 'Richieste e risposte'], ['conti', 'Conti', 5, 'Incassi, ricevute, resoconto']] },
+    artigiani: { base: [15, 'Oggi e richieste dei clienti'], voci: [['preventivi', 'Preventivi', 9, 'Fatti e mandati dal telefono'], ['cantieri', 'Cantieri', 9, 'Lavori, squadre e materiali'], ['fatture', 'Fatture e pagamenti', 9, 'Chi ha pagato e chi no'], ['manutenzioni', 'Manutenzioni', 7, 'Scadenze e richiami']] },
+    estetica: { base: [19, 'Oggi e prenotazioni online'], voci: [['promemoria', 'Promemoria e disdette', 7, 'Meno buchi in agenda'], ['clienti', 'Clienti', 8, 'Schede, trattamenti, tessera punti'], ['magazzino', 'Prodotti e magazzino', 7, 'Scorte e ordini'], ['social', 'Recensioni e social', 8, 'Post e richieste di recensione']] },
+    palestre: { base: [79, 'Oggi, iscritti e abbonamenti'], voci: [['corsi', 'Corsi e sala', 30, 'Orari, posti e liste d\'attesa'], ['fit', 'Mirion Fit', 50, 'L\'app per iscritti e trainer'], ['promozione', 'Promozione Fit', 15, 'Per trovare nuovi iscritti'], ['conti', 'Conti', 25, 'Incassi e rinnovi']] },
+    guide: { base: [15, 'Oggi, uscite e lezioni'], voci: [['clienti', 'Clienti e caparre', 8, 'Iscrizioni, caparre, liberatorie'], ['meteo', 'Meteo e annullamenti', 6, 'Avvisi e spostamenti'], ['conti', 'Conti', 6, 'Incassi e ricevute']] },
+    immobiliare: { base: [59, 'Oggi, richieste, immobili, agenda e clienti'], voci: [['trattative', 'Trattative', 15, 'Fino al rogito'], ['brevi', 'Affitti brevi', 15, 'Arrivi, pulizie, ospiti'], ['social', 'Social e video', 20, 'Contenuti per ogni immobile'], ['portali', 'Portali', 20, 'Tutti i portali in uno'], ['squadra', 'Squadra', 10, 'Agenti e incarichi'], ['conti', 'Conti', 10, 'Provvigioni e spese']] }
+  };
+  var scelte = {}; // per settore: le caselle spuntate (all'inizio tutte)
+  function spuntate () { if (!scelte[settore]) scelte[settore] = CASELLE[settore].voci.map(function (v) { return v[0]; }); return scelte[settore]; }
+  function sommaBase () { var c = CASELLE[settore], sp = spuntate(); return c.base[0] + c.voci.reduce(function (t, v) { return t + (sp.indexOf(v[0]) >= 0 ? v[2] : 0); }, 0); }
+  var dieci = function (n) { return Math.round(n / 10) * 10; };
+  // i prezzi del pacchetto, riportati alle caselle scelte
+  function suMisura (p) {
+    var quota = sommaBase() / p.base.canone, out = {};
+    ['base', 'ia', 'agenti'].forEach(function (k) {
+      var x = p[k], canone = Math.round(sommaBase() * x.canone / p.base.canone);
+      out[k] = { nome: x.nome, canone: canone, avvio: dieci(x.avvio * quota),
+        alpha: { canoneDopo: Math.round(canone * 0.8) },
+        beta: { avvio: dieci(x.beta.avvio * quota), scontoAvvio: x.beta.scontoAvvio, scontoFinoAl: x.beta.scontoFinoAl } };
+    });
+    return out;
+  }
+  function testoPreventivo (x) {
+    var c = CASELLE[settore], sp = spuntate();
+    return 'PREVENTIVO INDICATIVO dal sito · ' + NOMI[settore] + ' · pacchetto ' + x.nome + '\n' +
+      '· ' + c.base[1] + ' (base)\n' + c.voci.filter(function (v) { return sp.indexOf(v[0]) >= 0; }).map(function (v) { return '· ' + v[1]; }).join('\n') +
+      (sp.length < c.voci.length ? '\nNon scelte: ' + c.voci.filter(function (v) { return sp.indexOf(v[0]) < 0; }).map(function (v) { return v[1]; }).join(', ') : '') +
+      '\nCanone ' + euro(x.canone) + '/mese · avvio ' + euro(x.avvio) + ' (Beta entro il 31-12: ' + euro(x.beta.avvio) + ') · Alpha dopo il 31-3-2027: ' + euro(x.alpha.canoneDopo) + '/mese';
+  }
   var DESCR = {
     base: 'Il gestionale fatto attorno al tuo lavoro: clienti, agenda, conti, promemoria.',
     ia: 'In più l\'intelligenza artificiale quando la chiedi: risposte, preventivi, riassunti.',
@@ -135,7 +172,11 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
     if (!dati) { $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">Sto contando i posti…</p></div>'; return; }
     var s = dati[settore];
     if (!s) { $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">I posti di questo settore si aprono a breve. Intanto puoi prenotare chiamando Leonardo al <a href="tel:+393452893673">345 289 3673</a>.</p></div>'; $('pacchetti').innerHTML = $('chiaro').innerHTML = ''; return; }
-    var f = fase(s), p = s.prezzi, sconto = p.ia.beta.scontoAvvio;
+    var sp = spuntate(), c = CASELLE[settore], molt = s.prezzi[pacchetto].canone / s.prezzi.base.canone;
+    $('caselle').innerHTML = '<div class="casella" role="checkbox" aria-checked="true" aria-disabled="true"><span class="spunta"></span><span><b>La base</b><small>' + esc(c.base[1]) + '</small></span><span class="euro">' + euro(Math.round(c.base[0] * molt)) + '</span></div>' +
+      c.voci.map(function (v) { return '<button type="button" class="casella" role="checkbox" data-c="' + v[0] + '" aria-checked="' + (sp.indexOf(v[0]) >= 0) + '"><span class="spunta"></span><span><b>' + esc(v[1]) + '</b><small>' + esc(v[3]) + '</small></span><span class="euro">+' + euro(Math.round(v[2] * molt)) + '</span></button>'; }).join('');
+    $('nota-caselle').textContent = (sp.length === c.voci.length ? 'Tutte le funzioni: è il pacchetto completo. ' : sp.length + ' funzioni su ' + c.voci.length + ': il prezzo scende con quelle che togli. ') + 'Prezzi al mese per il pacchetto ' + s.prezzi[pacchetto].nome + '. È un preventivo indicativo: Leonardo te lo conferma quando ti chiama.';
+    var f = fase(s), p = suMisura(s.prezzi), sconto = p.ia.beta.scontoAvvio;
     $('contatore').innerHTML =
       '<div class="fase vetro ' + (f === 'alpha' ? 'attiva' : 'chiusa') + '"><span class="tag">Alpha · ' + esc(NOMI[settore]) + '</span><h2>' + (s.alpha.liberi ? 'I primi ' + s.alpha.posti : 'Alpha al completo') + '</h2>' +
         '<p class="cosa"><b>Parte l\'8 gennaio 2027.</b> Niente avvio e niente canone fino al 31 marzo 2027. In cambio ci dici cosa funziona e cosa no.</p>' +
@@ -171,6 +212,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
       (f === 'alpha' ? '<dt>Fino al 31-3-2027</dt><dd>0 €</dd><dt>Poi</dt><dd>' + euro(x.alpha.canoneDopo) + '/mese per 12 mesi</dd>'
         : f === 'beta' ? '<dt>Avvio</dt><dd>' + euro(x.beta.avvio) + '</dd><dt>Dopo un mese di prova</dt><dd>' + euro(x.canone) + '/mese</dd>'
           : '<dt>Prezzo</dt><dd>' + euro(x.canone) + '/mese + ' + euro(x.avvio) + ' di avvio</dd>') +
+      '<dt>Funzioni</dt><dd>' + (spuntate().length === CASELLE[settore].voci.length ? 'Tutte' : spuntate().length + ' su ' + CASELLE[settore].voci.length) + '</dd>' +
       (tessera ? '<dt>Tessera</dt><dd>' + esc(tessera) + '</dd>' : '');
   }
 
@@ -186,7 +228,8 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-s]');
     if (b && !e.metaKey && !e.ctrlKey) { e.preventDefault(); settore = b.getAttribute('data-s'); if (PREFISSI[tessera.slice(0, 2)] !== settore) tessera = ''; history.replaceState(null, '', '/prenota/' + settore + '/' + (tessera ? '?t=' + encodeURIComponent(tessera) : '')); disegna(); return; }
-    var c = e.target.closest('[data-p]'); if (c) { pacchetto = c.getAttribute('data-p'); disegna(); }
+    var c = e.target.closest('[data-p]'); if (c) { pacchetto = c.getAttribute('data-p'); disegna(); return; }
+    var k = e.target.closest('[data-c]'); if (k) { var sp = spuntate(), id = k.getAttribute('data-c'), i = sp.indexOf(id); if (i >= 0) sp.splice(i, 1); else sp.push(id); disegna(); }
   });
 
   $('form').addEventListener('submit', function (e) {
@@ -201,6 +244,10 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.d.errore || 'Non sono riuscito a prenotare.');
+        // le caselle scelte arrivano a Marco insieme alla prenotazione, come «lista» (il server dei posti resta com'è)
+        if (dati && dati[settore]) fetch(SERVER + '/lista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+          nome: corpo.nome, attivita: corpo.struttura, comune: corpo.comune, recapito: corpo.telefono + ' · ' + corpo.mail, tessera: tessera, settore: settore,
+          testo: testoPreventivo(suMisura(dati[settore].prezzi)[pacchetto]) }) }).catch(function () {});
         var d = x.d, cosa = d.fase === 'alpha' ? 'Alpha n. ' + d.numero : d.fase === 'beta' ? 'Beta n. ' + d.numero : 'n. ' + d.numero + ' in lista d\'attesa';
         $('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Posto prenotato <span class="sfuma">✦</span></b>' +
           '<p>Sei il posto <strong>' + esc(cosa) + '</strong> per ' + esc(d.settore) + ', pacchetto ' + esc(d.pacchetto) + '.</p>' +
