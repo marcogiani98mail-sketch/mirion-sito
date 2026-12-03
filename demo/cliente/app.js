@@ -11,8 +11,9 @@ import AR from './ar.js'
 import BE from './be.js'
 import PA from './pa.js'
 import GA from './ga.js'
+import AB from './ab.js'
 
-const SETTORI = { bb: BB, ar: AR, be: BE, pa: PA, ga: GA }
+const SETTORI = { bb: BB, ab: AB, ar: AR, be: BE, pa: PA, ga: GA }
 const Q = new URLSearchParams(location.search)
 const K = SETTORI[Q.get('n')] ? Q.get('n') : 'bb'
 const SET = SETTORI[K]
@@ -154,7 +155,9 @@ const API = { h, ic, A, S: () => S, cambia, salva, disegna: () => disegna(), avv
 // ---------- la guida passo passo (3-12-2026 sera, Marco: «devono essere delle demo … apli la guida») ----------
 // Fuori dalla demo del gestionale (che ha già la sua guida) ogni app è una demo a sé: la guida segue le schede, in ogni passo dice
 // cosa provare, alla fine porta al sito per prenotare il posto o chiedere l'invito.
-const SITO = { bb: 'bb', ar: 'artigiani', be: 'estetica', pa: 'palestre' }
+// le pagine Prenota per settore del sito (3-12 sera, con il thread della ricerca B&B): /prenota/<settore>/
+const SITO = { bb: 'bb', ab: 'bb', ar: 'artigiani', be: 'estetica', pa: 'palestre', ga: 'guide' }
+const PRENOTA = `https://mirionsoftware.com/prenota/${SITO[K]}/`
 const GUIDA = DENTRO ? [] : [...SET.guida, { t: 'Un\'app così per i vostri clienti', d: `Con il nome della vostra attività e collegata al vostro Mirion: quello che fanno i clienti arriva da solo, senza ricopiare niente. Si installa dal browser, senza store.`, fine: true }]
 function vaiPasso (n) {
   S.guida = Math.max(0, Math.min(GUIDA.length - 1, n)); S.guidaChiusa = false
@@ -165,8 +168,7 @@ function cartaGuida () {
   if (!GUIDA.length) return null
   const n = S.guida ?? 0; const p = GUIDA[n]
   if (S.guidaChiusa) return h('button', { class: 'guida-apri', type: 'button', onclick: () => { S.guidaChiusa = false; salva(); disegna() } }, ic('book-open-text'), 'Guida')
-  const fine = p.fine ? (SITO[K] ? h('a', { class: 'bot pieno', href: `https://mirionsoftware.com/prenota/?n=${SITO[K]}`, target: '_top' }, ic('check'), 'Prenotate il vostro posto')
-    : h('a', { class: 'bot pieno', href: 'https://mirionsoftware.com/invito/', target: '_top' }, ic('paper-plane-right'), 'Chiedete l\'invito')) : null
+  const fine = p.fine ? h('a', { class: 'bot pieno', href: PRENOTA, target: '_top' }, ic('check'), 'Prenota il tuo posto') : null
   return h('aside', { class: 'guida-c', 'aria-label': 'Guida' },
     h('div', { class: 'riga spazio' }, h('span', { class: 'pill-g' }, `Guida · ${n + 1} di ${GUIDA.length}`),
       h('button', { class: 'chiudi-g', type: 'button', 'aria-label': 'Riduci la guida', onclick: () => { S.guidaChiusa = true; salva(); disegna() } }, ic('x'))),
@@ -214,10 +216,11 @@ function disegna () {
   const nuovo = document.querySelector('.corpo'); if (nuovo && corpo) nuovo.scrollTop = su
 }
 function didascalia () {
-  const nomi = { bb: 'B&B', ar: 'Idraulici ed elettricisti', be: 'Estetica e parrucchieri', pa: 'Palestre', ga: 'Guide alpine' }
+  const nomi = { bb: 'B&B', ab: 'Airbnb', ar: 'Idraulici ed elettricisti', be: 'Estetica e parrucchieri', pa: 'Palestre', ga: 'Guide alpine' }
   return h('div', { class: 'didascalia' }, h('p', { class: 'sopra' }, 'L\'app dei vostri clienti'),
     h('h1', {}, SET.titolo), h('p', {}, SET.spiega),
     h('p', { style: { fontSize: '13px' } }, 'Con il nome della vostra attività, nello stile di Mirion. Si installa dal browser, senza store. Dati inventati: si può toccare tutto.'),
+    h('a', { class: 'bot', href: PRENOTA, style: { justifySelf: 'start', textDecoration: 'none' } }, ic('check'), 'Prenota il tuo posto'),
     h('div', { id: 'posto-guida' }),
     h('div', { class: 'settori' }, Object.keys(SETTORI).map(k => h('a', { href: '?n=' + k, 'aria-current': k === K ? 'page' : null }, nomi[k]))))
 }
