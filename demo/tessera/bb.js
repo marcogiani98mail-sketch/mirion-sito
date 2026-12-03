@@ -125,6 +125,30 @@ export default {
           ] }
         ] }
       ] },
+    { id: 'proprietari', nome: 'Per i proprietari', icona: 'euro', titolo: 'Gestite alloggi di altri? Il resoconto si fa da solo', sotto: 'Pulito Canavese gestisce anche due case per conto dei proprietari: a inizio mese ognuno riceve il suo conto.',
+      spiega: ['Per ogni alloggio Mirion mette insieme quello che hanno pagato gli ospiti, le commissioni dei portali, le pulizie, le spese e la vostra quota, e calcola quanto va al proprietario. La tassa di soggiorno resta a parte: è del Comune.', 'Il resoconto è una pagina chiara da mandare con un link o da salvare in PDF. Se manca un dato, Mirion lo dice invece di inventarlo. Con gli agenti, il 1° del mese i resoconti sono già pronti: li approvate e partono.'],
+      blocchi: [
+        { tipo: 'numeri', voci: [['2', 'Proprietari'], ['1.660 €', 'Pagato dagli ospiti a novembre'], ['290 €', 'La vostra quota', true], ['1 su 2', 'Resoconti pronti']] },
+        { tipo: 'due', a: [
+          { tipo: 'lista', id: 'resoconti', titolo: 'Resoconti di novembre', icona: 'documento', voci: [
+            { id: 'r1', i: 'documento', t: 'Luca B. · Attico via Arduino', s: '4 soggiorni, 13 notti · pagato 1.270 € · per Luca 708,30 €', apri: ['Vedi', 'resoconto-esempio.html'], az: ['Manda', 'Resoconto mandato a Luca su WhatsApp, con il link.', 'paper-plane-right', 'Mandato'] },
+            { i: 'warning', t: 'Elena M. · Casa Borgofranco', s: 'Manca la percentuale di Booking: scrivetela e il conto si chiude', pill: 'Da completare', pc: 'att' }
+          ] },
+          { tipo: 'agente', id: 'agente-proprietari', titolo: 'Il 1° del mese, da solo', stato: 'Pronti il 1° dicembre', fa: 'L\'agente prepara i resoconti di tutti i proprietari e vi avvisa di quelli a cui manca un dato. Parte solo quello che approvate.', voci: [
+            { id: 'rp1', t: 'Resoconto di novembre a Luca B.: 708,30 €', s: 'Messaggio e link pronti' },
+            { t: 'Resoconto di Elena M. fermo', s: 'Manca la commissione di Booking', pill: 'Da completare', pc: 'att' }
+          ] }
+        ], b: [
+          { tipo: 'lista', titolo: 'Il conto di Luca, a novembre', icona: 'euro', voci: [
+            { i: 'arrow-right', t: 'Pagato dagli ospiti', s: 'Booking, Airbnb e una diretta', pill: '1.270,00 €', pc: 't' },
+            { i: 'arrow-left', t: 'Commissioni dei portali', s: 'Booking 17%, Airbnb 15,5%', pill: '−169,00 €' },
+            { i: 'arrow-left', t: 'La vostra quota', s: '20% di quello che resta dopo i portali', pill: '−220,20 €' },
+            { i: 'scopa', t: 'Pulizie', s: '4 × 40 €', pill: '−160,00 €' },
+            { i: 'arrow-left', t: 'Spese', s: 'Lampadina e batterie', pill: '−12,50 €' },
+            { i: 'check-circle', t: 'Per Luca', s: 'La tassa di soggiorno (40,50 €) la versate voi al Comune', pill: '708,30 €', pc: 'ok' }
+          ] }
+        ] }
+      ] },
     { id: 'recensioni', nome: 'Recensioni', icona: 'stella', titolo: 'Le recensioni di tutti i portali', sotto: 'Booking, Airbnb e Google insieme, con la risposta già scritta.',
       spiega: ['Le recensioni di tutti i portali in un posto, con il voto medio e la risposta preparata dall\'IA nella lingua di chi ha scritto.', 'Le risposte le pubblicate voi.'],
       blocchi: [

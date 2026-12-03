@@ -144,7 +144,8 @@ function voce (v) {
   return h('div', { class: 'voce' + (fatta ? ' fatta' : '') },
     h('span', { class: 'tondo' }, ic(fatta ? 'check' : v.i ?? 'check-circle')),
     h('div', { class: 't' }, h('b', {}, conDate(v.t)), v.s ? h('small', {}, conDate(v.s)) : null),
-    v.az && !fatta ? h('div', { class: 'azioni' }, h('button', { class: 'quieto', type: 'button', onclick: () => { cambia(s => { if (k) s.fatte[k] = true }); avviso(v.az[1]) } }, ic(v.az[2] ?? 'check'), v.az[0]))
+    // v.apri: un esempio da aprire accanto al bottone (es. il resoconto per il proprietario)
+    v.az && !fatta ? h('div', { class: 'azioni' }, v.apri ? h('a', { class: 'quieto', href: v.apri[1], target: '_blank', rel: 'noopener' }, ic('arrow-square-out'), v.apri[0]) : null, h('button', { class: 'quieto', type: 'button', onclick: () => { cambia(s => { if (k) s.fatte[k] = true }); avviso(v.az[1]) } }, ic(v.az[2] ?? 'check'), v.az[0]))
       : fatta ? pill('ok', v.az?.[3] ?? 'Fatto') : pill(v.pc, v.pill))
 }
 const BLOCCHI = {
