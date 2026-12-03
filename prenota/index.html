@@ -115,61 +115,63 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
     estetica: { base: [19, 'Oggi e prenotazioni online'], voci: [['promemoria', 'Promemoria e disdette', 7, 'Meno buchi in agenda'], ['clienti', 'Clienti', 8, 'Schede, trattamenti, tessera punti'], ['magazzino', 'Prodotti e magazzino', 7, 'Scorte e ordini'], ['social', 'Recensioni e social', 8, 'Post e richieste di recensione']] },
     palestre: { base: [79, 'Oggi, iscritti e abbonamenti'], voci: [['corsi', 'Corsi e sala', 30, 'Orari, posti e liste d\'attesa'], ['fit', 'Mirion Fit', 0, 'Gratis per iscritti e trainer, sul Play Store'], ['promozione', 'Promozione Fit', 15, 'Per trovare nuovi iscritti'], ['conti', 'Conti', 25, 'Incassi e rinnovi']] },
     guide: { base: [15, 'Oggi, uscite e lezioni'], voci: [['clienti', 'Clienti e caparre', 8, 'Iscrizioni, caparre, liberatorie'], ['meteo', 'Meteo e annullamenti', 6, 'Avvisi e spostamenti'], ['conti', 'Conti', 6, 'Incassi e ricevute']] },
-    immobiliare: { base: [59, 'Oggi, richieste, immobili, agenda e clienti'], voci: [['trattative', 'Trattative', 15, 'Fino al rogito'], ['brevi', 'Affitti brevi', 15, 'Arrivi, pulizie, ospiti'], ['social', 'Social e video', 20, 'Contenuti per ogni immobile'], ['portali', 'Portali', 20, 'Tutti i portali in uno'], ['squadra', 'Squadra', 10, 'Agenti e incarichi'], ['conti', 'Conti', 10, 'Provvigioni e spese']] }
+    immobiliare: { base: [59, 'Oggi, richieste, immobili, agenda e clienti'], voci: [['trattative', 'Trattative', 15, 'Fino al rogito'], ['brevi', 'Affitti brevi', 15, 'Arrivi, pulizie, ospiti'], ['social', 'Social', 20, 'Un post per ogni immobile'], ['portali', 'Portali', 20, 'Tutti i portali in uno'], ['squadra', 'Squadra', 10, 'Agenti e incarichi'], ['conti', 'Conti', 10, 'Provvigioni e spese']] }
   };
   // Cosa fa ogni casella nei tre pacchetti (Marco, 3-12: «mettere nel preventivo cosa si può fare senza IA, con IA e con agenti»).
   // Restano solo le caselle che funzionano in tutte e tre le versioni: senza IA ognuna fa già il suo lavoro.
+  // testi preparati dal thread degli agenti (3-12): gli agenti fanno da soli solo le cose dentro Mirion;
+  // tutto quello che arriva a clienti, ospiti o squadra aspetta il tuo «Approva». null = «Come senza IA».
   var COSA = {
     bb: {
-      base: ['Calendari di Airbnb e Booking uniti, avviso delle doppie', 'In più ti dice cosa fare prima, ogni mattina', 'In più tiene allineati i calendari da solo e chiude le date doppie'],
-      ospiti: ['Messaggi pronti in 5 lingue, li mandi con un tocco', 'In più scrive la risposta a ogni domanda dell\'ospite', 'In più risponde da solo, anche di notte; i casi dubbi li lascia a te'],
-      burocrazia: ['Schedine online, file Alloggiati, ISTAT e tassa pronti', 'In più ti spiega cosa manca e perché', 'In più controlla e ti ricorda le scadenze da solo'],
-      pulizie: ['Turni dopo ogni partenza', 'In più riassume la settimana delle pulizie', 'In più sposta il turno e avvisa chi pulisce quando cambia una prenotazione'],
-      servizi: ['L\'app per chi pulisce, con il suo link', 'In più gli scrive le istruzioni della casa', 'In più gli manda i turni nuovi da solo'],
-      recensioni: ['Messaggio pronto per chiedere la recensione', 'In più scrive la risposta a ogni recensione', 'In più chiede la recensione da solo il giorno dopo la partenza'],
-      conti: ['Incassi, ricevute e resoconto per il commercialista', 'In più il riassunto del mese', 'In più prepara le ricevute da solo, da approvare']
+      base: ['Un calendario solo con Airbnb, Booking e gli altri, avviso delle doppie prenotazioni', 'La giornata in breve: cosa fare prima', 'Rilegge i calendari ogni ora e ti avvisa subito di una prenotazione nuova, cambiata o doppia'],
+      ospiti: ['Testi pronti in 5 lingue, al momento giusto: li mandi con un tocco', 'Scrive la risposta alla domanda di un ospite, nella sua lingua', 'Ogni mattina ti prepara i messaggi del giorno: li approvi e li mandi con un tocco'],
+      burocrazia: ['Modulo online per l\'ospite, file per Alloggiati Web, tassa di soggiorno, ISTAT', null, 'Ti avvisa delle schedine da caricare entro 24 ore e prepara il promemoria per chi non ha compilato'],
+      pulizie: ['Un turno dopo ogni partenza, nel calendario di chi pulisce', null, 'Se una prenotazione cambia sposta il turno da solo e prepara l\'avviso per chi pulisce'],
+      servizi: ['L\'app per la squadra: il giro, le foto, le scorte', null, 'Quando una scorta sta finendo prepara la lista della spesa'],
+      recensioni: ['La richiesta di recensione pronta il giorno dopo la partenza', 'Scrive la risposta a una recensione', 'Prepara richieste e risposte, tu approvi'],
+      conti: ['Incassi, ricevute, resoconto per il commercialista', 'Il mese in breve e cosa ti conviene', 'A fine mese prepara il resoconto e ti ricorda chi deve ancora pagare']
     },
     artigiani: {
-      base: ['Le richieste dei clienti in una lista, con l\'agenda', 'In più ti dice cosa fare prima e prepara le risposte', 'In più risponde da solo alle richieste semplici'],
-      preventivi: ['Preventivi fatti e mandati dal telefono', 'In più scrive il preventivo dalla tua descrizione', 'In più ricorda al cliente il preventivo dopo 7 giorni, da approvare'],
-      cantieri: ['Lavori, squadre e materiali per cantiere', 'In più riassume a che punto è ogni cantiere', 'In più prepara l\'ordine del materiale prima che parta'],
-      fatture: ['Chi ha pagato e chi no', 'In più scrive il sollecito gentile', 'In più manda il sollecito da solo, da approvare'],
-      manutenzioni: ['Scadenze delle manutenzioni e richiami', 'In più prepara il messaggio al cliente', 'In più fissa l\'appuntamento nel primo buco libero, da confermare']
+      base: ['Le richieste dei clienti in una lista', 'Riassume una richiesta lunga e propone la risposta', 'Legge la posta, mette in lista le richieste nuove e prepara le risposte da approvare'],
+      preventivi: ['Preventivo dal tuo listino, in PDF, mandato dal telefono', 'Scrive la bozza da due righe di richiesta', 'Per ogni richiesta nuova prepara la bozza: la controlli e la mandi'],
+      cantieri: ['Lavori, squadre, materiali e ore', null, 'La sera prepara il giro di domani; la squadra lo riceve dopo il tuo ok'],
+      fatture: ['Chi ha pagato e chi no, con le scadenze', 'Scrive i solleciti gentili', 'Ogni lunedì prepara i solleciti dei ritardi: li mandi tu con un tocco'],
+      manutenzioni: ['Scadenze e richiami (caldaie, impianti)', null, 'Un mese prima prepara il messaggio al cliente con una data proposta']
     },
     estetica: {
-      base: ['Agenda e prenotazioni online delle clienti', 'In più ti dice cosa fare prima', 'In più risponde ai messaggi e prenota da solo'],
-      promemoria: ['Promemoria prima dell\'appuntamento', 'In più scrive il messaggio per chi disdice', 'In più riempie i buchi proponendo il posto a chi aspetta'],
-      clienti: ['Schede, trattamenti e tessera punti', 'In più riassume la storia della cliente', 'In più prepara il messaggio a chi non torna da tempo'],
-      magazzino: ['Scorte e ordini dei prodotti', 'In più ti dice cosa si vende di più', 'In più prepara l\'ordine quando un prodotto sta per finire'],
-      social: ['Calendario dei post e richieste di recensione', 'In più scrive i testi dei post e le risposte', 'In più chiede la recensione da sola dopo l\'appuntamento']
+      base: ['Agenda e pagina per prenotare online', 'La giornata in breve', 'Legge i messaggi e prepara le risposte per prenotare o spostare, da approvare'],
+      promemoria: ['Promemoria il giorno prima, disdetta con un link', null, 'Quando qualcuno disdice propone il posto a chi era in lista d\'attesa, dopo il tuo ok'],
+      clienti: ['Scheda, trattamenti, tessera punti', 'Riassume la storia della cliente prima dell\'appuntamento', 'Ti segnala chi non torna da due mesi e prepara il messaggio'],
+      magazzino: ['Scorte e ordini', null, 'Quando un prodotto scende sotto la soglia prepara l\'ordine, da approvare'],
+      social: ['Richiesta di recensione dopo l\'appuntamento, calendario dei post', 'Scrive i post e le risposte alle recensioni', 'Prepara i post della settimana: tu approvi']
     },
     palestre: {
-      base: ['Iscritti, abbonamenti e scadenze', 'In più ti dice cosa fare prima', 'In più risponde ai messaggi e prenota le prove da solo'],
-      corsi: ['Orari, posti e liste d\'attesa', 'In più riassume chi frequenta e chi no', 'In più propone il posto libero a chi è in lista d\'attesa'],
-      fit: ['L\'app gratuita per iscritti e trainer', 'L\'app gratuita per iscritti e trainer', 'L\'app gratuita per iscritti e trainer'],
-      promozione: ['Inviti e codici per portare nuovi iscritti con Mirion Fit', 'In più scrive i messaggi per gli inviti', 'In più segue da solo chi ha provato e non si è iscritto'],
-      conti: ['Incassi, quote e rinnovi', 'In più il riassunto del mese', 'In più manda il promemoria delle quote da solo']
+      base: ['Iscritti, abbonamenti, scadenze e ingressi', 'La giornata in breve', 'Ogni mattina prepara i rinnovi in scadenza con i messaggi, da approvare'],
+      corsi: ['Orari, posti e lista d\'attesa', null, 'Quando si libera un posto lo propone al primo in lista, dopo il tuo ok'],
+      fit: ['L\'app per iscritti e trainer, con le schede', 'Il percorso suggerito, da mandare al trainer', 'Avvisa il trainer di chi non si allena da due settimane'],
+      promozione: ['Pagina della prova e codice per i nuovi', 'Scrive i post per farsi conoscere', 'Prepara il messaggio per chi ha fatto la prova e non si è iscritto'],
+      conti: ['Incassi e rinnovi', 'Il mese in breve', 'Prepara i solleciti dei rinnovi scaduti: li mandi tu']
     },
     guide: {
-      base: ['Uscite e lezioni con i posti liberi', 'In più ti dice cosa fare prima', 'In più risponde alle richieste e propone le date libere da solo'],
-      clienti: ['Iscrizioni, caparre e liberatorie', 'In più risponde nella lingua del cliente', 'In più manda il link della caparra e il promemoria da solo'],
-      meteo: ['Uscite da confermare o spostare, con l\'avviso ai clienti', 'In più scrive il messaggio di annullamento', 'In più ti avvisa quando il bollettino peggiora e prepara i messaggi'],
-      conti: ['Incassi e ricevute', 'In più il riassunto del mese', 'In più prepara le ricevute da solo, da approvare']
+      base: ['Uscite e lezioni in un calendario', 'La giornata in breve', 'La sera prepara il programma di domani e i messaggi per i clienti'],
+      clienti: ['Iscrizioni, caparre, liberatorie da firmare', 'Risponde alle richieste nella lingua del cliente', 'Prepara il promemoria per chi non ha versato la caparra entro 48 ore'],
+      meteo: ['Previsioni per ogni uscita e messaggio pronto per spostare', null, 'Se il meteo peggiora ti avvisa e prepara il messaggio di spostamento'],
+      conti: ['Incassi e ricevute', 'Il mese in breve', 'A fine mese ti ricorda chi deve ancora pagare']
     },
     immobiliare: {
-      base: ['Richieste, immobili, agenda e clienti in un posto', 'In più ti dice cosa fare prima e chi richiamare', 'In più risponde alle richieste semplici e fissa le visite da solo'],
-      trattative: ['Ogni trattativa passo per passo, fino al rogito', 'In più riassume a che punto è', 'In più ricorda a cliente e notaio cosa manca'],
-      brevi: ['Arrivi, partenze, pulizie e ospiti', 'In più messaggi nella lingua dell\'ospite', 'In più risponde agli ospiti da solo'],
-      social: ['Calendario dei post e foto per ogni immobile', 'In più scrive i testi degli annunci e dei post', 'In più prepara i post dei nuovi immobili da approvare'],
-      portali: ['Annunci preparati per ogni portale, richieste in una lista', 'In più adatta il testo a ogni portale', 'In più segnala gli annunci che non rendono'],
-      squadra: ['Agenti dell\'agenzia, ruoli e incarichi', 'In più riassume il lavoro di ognuno', 'In più assegna le richieste nuove all\'agente libero'],
-      conti: ['Provvigioni e spese', 'In più il riassunto del mese', 'In più ricorda le provvigioni da incassare']
+      base: ['Richieste dai portali, immobili, agenda e clienti, con l\'abbinamento casa-cliente', 'Riassume la richiesta e propone la risposta', 'Prepara la risposta a ogni richiesta nuova con gli orari liberi per la visita, da approvare'],
+      trattative: ['Le fasi fino al rogito, con documenti e scadenze', null, 'Ti ricorda le scadenze (proposta, compromesso) e prepara i messaggi'],
+      brevi: ['Arrivi, pulizie, ospiti degli affitti brevi', 'Scrive la risposta a un ospite nella sua lingua', 'Ogni mattina prepara i messaggi agli ospiti e sposta le pulizie se cambia una prenotazione'],
+      social: ['Il post di ogni immobile dalla sua scheda, con un modello', 'Scrive il testo dell\'annuncio e del post', 'Per ogni immobile nuovo prepara il post: tu approvi'],
+      portali: ['Gli annunci su tutti i portali da un posto solo', null, 'Segnala gli annunci da sistemare: foto mancanti, prezzo vecchio'],
+      squadra: ['Gli agenti dell\'agenzia e i loro incarichi', null, null],
+      conti: ['Provvigioni e spese', 'Il mese in breve', 'Ti ricorda le provvigioni da incassare']
     }
   };
   var LIVELLO = { base: 0, ia: 1, agenti: 2 };
   function livelli (id) { var c = COSA[settore][id], l = LIVELLO[pacchetto];
     if (c[0] === c[1] && c[1] === c[2]) return '<ul class="livelli"><li class="ora"><em>In tutti i pacchetti</em> ' + esc(c[0]) + '</li></ul>';
-    return '<ul class="livelli">' + ['Senza IA', 'Con IA', 'Con agenti'].map(function (n, i) { return '<li' + (i === l ? ' class="ora"' : '') + '><em>' + n + '</em> ' + esc(c[i]) + '</li>'; }).join('') + '</ul>'; }
+    return '<ul class="livelli">' + ['Senza IA', 'Con IA', 'Con agenti'].map(function (n, i) { return '<li' + (i === l ? ' class="ora"' : '') + '><em>' + n + '</em> ' + esc(c[i] == null ? 'Come senza IA' : c[i]) + '</li>'; }).join('') + '</ul>'; }
   var scelte = {}; // per settore: le caselle spuntate (all'inizio tutte)
   function spuntate () { if (!scelte[settore]) scelte[settore] = CASELLE[settore].voci.map(function (v) { return v[0]; }); return scelte[settore]; }
   function sommaBase () { var c = CASELLE[settore], sp = spuntate(); return c.base[0] + c.voci.reduce(function (t, v) { return t + (sp.indexOf(v[0]) >= 0 ? v[2] : 0); }, 0); }
