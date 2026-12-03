@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mirion · per B&amp;B, case vacanza e Airbnb</title>
-<meta name="description" content="Il tuo B&amp;B, tutto in un posto. Mirion si mette sopra quello che usi già: Airbnb, Booking, Smoobu, Alloggiati Web. Arrivi, pulizie, ospiti e conti in una schermata, con l'IA dentro. Alpha su invito.">
+<title>Mirion · software su misura per chi lavora davvero</title>
+<meta name="description" content="Mirion è una piccola software house: gestionali, app e siti su misura per piccole attività. Dieci posti diventano uno, fatti attorno a come lavori, con l'intelligenza artificiale dentro quando serve.">
 <meta name="theme-color" content="#0f0a11">
 <link rel="canonical" href="https://mirionsoftware.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Mirion">
-<meta property="og:title" content="Mirion · per B&amp;B, case vacanza e Airbnb">
-<meta property="og:description" content="Il tuo B&amp;B, tutto in un posto. Mirion si mette sopra quello che usi già: Airbnb, Booking, Smoobu, Alloggiati Web. Arrivi, pulizie, ospiti e conti in una schermata, con l'IA dentro. Alpha su invito.">
+<meta property="og:title" content="Mirion · software su misura per chi lavora davvero">
+<meta property="og:description" content="Mirion è una piccola software house: gestionali, app e siti su misura per piccole attività. Dieci posti diventano uno, fatti attorno a come lavori, con l'intelligenza artificiale dentro quando serve.">
 <meta property="og:url" content="https://mirionsoftware.com/">
 <meta property="og:image" content="https://mirionsoftware.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -76,7 +76,7 @@ p { margin: 0; }
 @media (max-width: 760px) { .cima nav a:not(.tasto) { display: none; } .cima .badge { display: none; } }
 
 /* l'apertura */
-.apertura { padding: 72px 0 90px; }
+.apertura { padding: 72px 0 90px; overflow-x: clip; }
 .apertura .contenitore { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
 .apertura h1 { font-size: clamp(2.6rem, 6.4vw, 4.9rem); font-weight: 800; letter-spacing: -.045em; margin-top: 22px; }
 .apertura .risposta { display: inline-block; font: 700 clamp(1.7rem, 3.8vw, 2.7rem)/1.1 var(--titoli); letter-spacing: -.03em; margin-top: 12px; }
@@ -86,35 +86,30 @@ p { margin: 0; }
 .chips span.ia { color: var(--lilla); border-color: color-mix(in srgb, var(--viola) 70%, transparent); }
 .azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-/* il pass che fluttua: è il biglietto vero */
-.scena { perspective: 1200px; display: grid; place-items: center; }
-.pass { width: min(440px, 100%); aspect-ratio: 85 / 55; border-radius: 18px; position: relative; overflow: hidden; padding: 6% 7%;
-  display: flex; flex-direction: column; background: var(--fondo); border: 1px solid color-mix(in srgb, var(--lilla) 30%, transparent);
-  box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,255,255,.04), 0 30px 80px -40px var(--viola);
-  transform: rotateX(10deg) rotateY(-16deg) rotateZ(2deg); transition: transform .25s ease-out; animation: galleggia 6s ease-in-out infinite; }
-@keyframes galleggia { 50% { translate: 0 -10px; } }
-.pass::before { content: ""; position: absolute; inset: 0; background:
-  radial-gradient(60% 55% at 90% 4%, color-mix(in srgb, var(--viola) 55%, transparent), transparent 70%),
-  radial-gradient(40% 40% at 104% 46%, color-mix(in srgb, var(--arancio) 22%, transparent), transparent 70%),
-  radial-gradient(60% 55% at 0% 108%, color-mix(in srgb, var(--blu) 24%, transparent), transparent 70%); }
-.pass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.09) 48%, transparent 60%);
-  background-size: 250% 100%; animation: luccica 5s ease-in-out infinite; }
-@keyframes luccica { 0% { background-position: 120% 0; } 60%, 100% { background-position: -60% 0; } }
-.pass > * { position: relative; z-index: 1; }
-.pass .riga { display: flex; align-items: center; gap: 3%; }
-.pass .riga svg { width: 11%; aspect-ratio: 1; }
-.pass .riga b { font: 800 clamp(1rem, 2.6vw, 1.45rem)/1 var(--titoli); letter-spacing: -.03em; }
-.pass .riga .badge { margin-left: auto; font-size: clamp(.45rem, 1.1vw, .58rem); }
-.pass .d { font: 800 clamp(1.05rem, 3vw, 1.65rem)/1.02 var(--titoli); letter-spacing: -.035em; margin-top: 7%; }
-.pass .r { font: 700 clamp(.85rem, 2.3vw, 1.3rem)/1.1 var(--titoli); letter-spacing: -.02em; margin-top: 2%; align-self: flex-start; }
-.pass .piede { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font: 500 clamp(.5rem, 1.3vw, .7rem)/1.3 var(--corpo); color: var(--testo-2); }
-.pass .piede b { color: var(--testo); }
-.pass .num { font: 700 clamp(.55rem, 1.4vw, .75rem)/1 var(--corpo); letter-spacing: .2em; color: var(--lilla); }
+/* 3-12-2026, Marco: «togli la cosa della card, al posto della card metti Mirion». Al posto della tessera che fluttuava,
+   il marchio di Mirion al centro e attorno i dieci posti che usi oggi, che girano piano: dieci posti diventano uno. */
+.scena { display: grid; place-items: center; }
+.orbita { position: relative; width: min(460px, 100%); aspect-ratio: 1; container-type: inline-size; }
+.orbita::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--lilla) 28%, transparent); }
+.orbita::after { content: ""; position: absolute; inset: 27%; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--lilla) 14%, transparent); }
+.cuore { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; z-index: 2; }
+.cuore svg { width: clamp(96px, 30%, 150px); aspect-ratio: 1; filter: drop-shadow(0 24px 50px color-mix(in srgb, var(--viola) 60%, transparent)); animation: respira 6s ease-in-out infinite; }
+.cuore b { font: 800 clamp(1.5rem, 4vw, 2.2rem)/1 var(--titoli); letter-spacing: -.04em; }
+.cuore small { font: 700 clamp(.52rem, 1.6vw, .66rem)/1 var(--corpo); letter-spacing: .24em; text-transform: uppercase; color: var(--lilla); }
+.alone { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--viola) 45%, transparent), transparent 68%); filter: blur(10px); animation: respira 6s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.06); } }
+.giro { position: absolute; inset: 0; animation: gira 60s linear infinite; }
+.giro span { position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform: rotate(var(--a)) translateY(-41cqw) rotate(calc(var(--a) * -1)); }
+.giro span i { position: absolute; left: 0; top: 0; translate: -50% -50%; }
+.giro span i { display: block; font: 600 clamp(.68rem, 1.8vw, .8rem)/1 var(--corpo); font-style: normal; white-space: nowrap; padding: .55em .9em; border-radius: 99px;
+  color: var(--testo-2); background: color-mix(in srgb, var(--carta) 85%, transparent); border: 1px solid var(--linea-forte); animation: gira 60s linear infinite reverse; }
+@keyframes gira { to { transform: rotate(360deg); } }
 
 @media (max-width: 900px) {
   .apertura { padding: 40px 0 64px; }
   .apertura .contenitore { grid-template-columns: 1fr; gap: 44px; }
-  .scena { order: -1; } .pass { width: min(380px, 92%); }
+  .scena { order: -1; } .orbita { width: min(330px, 92%); }
 }
 
 /* le sezioni */
@@ -205,6 +200,18 @@ form .piccolo { font-size: .82rem; color: var(--tenue); text-align: center; }
 @media (max-width: 900px) { .attiva { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { form .due { grid-template-columns: 1fr; } form, .attiva .spiega { padding: 22px; } }
 
+/* esempi di lavori */
+.lavori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.lavoro { padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+a.lavoro:hover { border-color: color-mix(in srgb, var(--viola) 70%, transparent); transform: translateY(-3px); }
+.lavoro .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--viola) 22%, var(--carta-2)); border: 1px solid color-mix(in srgb, var(--viola) 45%, transparent); }
+.lavoro .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lavoro h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+.lavoro p { color: var(--testo-2); font-size: .95rem; }
+.lavoro .vai { margin-top: auto; padding-top: 6px; font: 700 .72rem/1 var(--corpo); letter-spacing: .16em; text-transform: uppercase; color: var(--lilla); }
+@media (max-width: 900px) { .lavori { grid-template-columns: 1fr; } }
+
 /* chi siamo */
 .squadra { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .persona { padding: 26px; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; }
@@ -254,18 +261,22 @@ footer .privacy { max-width: 44rem; }
   <symbol id="i-gestionale" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M9 9v11M12 13h5.5M12 16.5h3.5"/></symbol>
   <symbol id="i-operativo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/></symbol>
   <symbol id="i-task" viewBox="0 0 24 24"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h6"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-sito" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-peso" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol>
   <symbol id="i-idea" viewBox="0 0 24 24"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1z"/><path d="M19 3v3M17.5 4.5h3"/></symbol>
 </svg>
 
 <header class="cima">
   <div class="contenitore">
     <a class="marchio" href="#inizio" aria-label="Mirion, torna in cima"><svg aria-hidden="true"><use href="#marchio"/></svg>Mirion</a>
-    <span class="badge">Alpha · su invito</span>
     <nav aria-label="Sezioni">
-      <a href="#su-misura">Su misura</a>
-      <a href="#come-funziona">Come funziona</a>
+      <a href="#cosa-facciamo">Cosa facciamo</a>
+      <a href="#alpha">Programma Alpha</a>
+      <a href="#come-lavoriamo">Come lavoriamo</a>
       <a href="#chi-siamo">Chi siamo</a>
-      <a class="tasto primario" href="#attiva">Apri la tua demo</a>
+      <a class="tasto primario" href="#parliamone">Parliamone</a>
     </nav>
   </div>
 </header>
@@ -275,117 +286,148 @@ footer .privacy { max-width: 44rem; }
   <section class="apertura">
     <div class="contenitore">
       <div>
-        <!-- 2-12-2026, Marco: «facciamo una cosa pulita, solo proposta B&B». La home parla solo a B&B, case vacanza e Airbnb
-             (host e chi fa per loro pulizie e check-in). Gli altri settori restano nel codice, nascosti: la sezione Mirion Fit ha hidden. -->
-        <span class="badge">Alpha · B&amp;B, case vacanza e Airbnb</span>
-        <h1>Il tuo B&amp;B, tutto in un posto.</h1>
-        <span class="risposta sfuma">Sopra quello che usi già.</span>
-        <p class="lead">Airbnb, Booking, Smoobu, Alloggiati Web, la tassa di soggiorno: non ti chiediamo di cambiare niente. Mirion si mette sopra quello che usi già e ti mette in ordine la giornata, con l'intelligenza artificiale dentro. Si entra con la tessera, che apre la demo.</p>
-        <div class="chips"><span>Arrivi e partenze</span><span>Pulizie e check-in</span><span>Schedine</span><span>Tassa di soggiorno</span><span class="ia">con l'IA dentro</span></div>
+        <!-- 3-12-2026, Marco: «fai il sito più generico». Niente target unico: Mirion si presenta come software house per piccole attività.
+             B&B, Fit e gli altri settori restano come esempi più sotto, non al centro. Stesse parole del carosello di Instagram. -->
+        <span class="badge">Programma Alpha · posti contati</span>
+        <h1>Software su misura per chi lavora davvero.</h1>
+        <span class="risposta sfuma">Dieci posti diventano uno.</span>
+        <p class="lead">Fogli, chat, agende, quaderni, programmi che non si parlano. Mirion costruisce gestionali, app e siti attorno a come lavori, sopra quello che usi già, con l'intelligenza artificiale dentro quando serve.</p>
+        <div class="chips"><span>Gestionali</span><span>App</span><span>Siti</span><span>Collegamenti</span><span class="ia">con l'IA dentro</span></div>
         <div class="azioni">
-          <a class="tasto primario" href="#attiva">Ho una tessera: apri la demo</a>
-          <a class="tasto" href="/prenota/?n=bb">Prenota il tuo posto per gennaio</a>
+          <a class="tasto primario" href="#parliamone">Raccontaci cosa ti fa perdere tempo</a>
+          <a class="tasto" href="#alpha">Il programma Alpha</a>
         </div>
-        <p class="piccolo" style="margin-top:14px;color:var(--testo-2)">Hai un'idea per il tuo gestionale? <a href="/idea/">Raccontacela</a>.</p>
       </div>
       <div class="scena" aria-hidden="true">
-        <div class="pass" id="pass">
-          <div class="riga"><svg><use href="#marchio"/></svg><b>Mirion</b><span class="badge">Alpha · su invito</span></div>
-          <div class="d">Il tuo B&amp;B, tutto in un posto.</div>
-          <div class="r sfuma">Sopra quello che usi già.</div>
-          <div class="piede"><span>Sei fra i primi invitati.<br><b>La tua tessera</b></span><span class="num">N° ●●●</span></div>
+        <div class="orbita">
+          <div class="alone"></div>
+          <div class="giro">
+            <span style="--a:0deg"><i>Fogli Excel</i></span>
+            <span style="--a:36deg"><i>WhatsApp</i></span>
+            <span style="--a:72deg"><i>Agenda</i></span>
+            <span style="--a:108deg"><i>Mail</i></span>
+            <span style="--a:144deg"><i>Fatture</i></span>
+            <span style="--a:180deg"><i>Quaderno</i></span>
+            <span style="--a:216deg"><i>Clienti</i></span>
+            <span style="--a:252deg"><i>Turni</i></span>
+            <span style="--a:288deg"><i>Calendari</i></span>
+            <span style="--a:324deg"><i>Promemoria</i></span>
+          </div>
+          <div class="cuore"><svg><use href="#marchio"/></svg><b>Mirion</b><small>Alpha · tutto in un posto</small></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="blocco" id="su-misura">
+  <section class="blocco" id="cosa-facciamo">
     <div class="contenitore cento">
       <div class="appare">
-        <p class="occhiello">Fatto sopra quello che hai</p>
+        <p class="occhiello">Cosa facciamo</p>
         <div class="numero sfuma">100<small>%</small></div>
-        <h2>personalizzabile. Sopra il tuo gestionale.</h2>
-        <p class="sotto">Non devi cambiare programma: i calendari di Airbnb e Booking, il channel manager, le schedine restano dove sono. Mirion li legge e ti fa vedere tutto in una schermata, fatta attorno a come lavorate tu e chi ti aiuta.</p>
+        <h2>su misura. Attorno al tuo lavoro.</h2>
+        <p class="sotto">Non ti vendiamo un programma uguale per tutti. Partiamo da come lavori tu e da quello che usi già, e costruiamo lo strumento che ti manca.</p>
       </div>
       <div class="appare">
         <div class="esempi">
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-operativo"/></svg></div><div><b>Arrivi e partenze</b><small>Airbnb, Booking e il channel manager in un calendario solo</small></div><span class="su">sopra</span></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-task"/></svg></div><div><b>Pulizie e check-in</b><small>chi pulisce, a che ora, con le foto. Anche per chi lavora per più host</small></div><span class="su">sopra</span></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Schedine e tassa</b><small>Alloggiati Web, tassa di soggiorno, ISTAT, CIN: promemoria e conti pronti</small></div><span class="su">sopra</span></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>Messaggi agli ospiti</b><small>istruzioni, codici, recensioni: l'IA prepara, tu approvi</small></div><span class="su">sopra</span></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Gestionali</b><small>clienti, appuntamenti, lavori, conti: tutto in una schermata</small></div><span class="su">su misura</span></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-app"/></svg></div><div><b>App</b><small>per te, per chi lavora con te e per i tuoi clienti, sul telefono</small></div><span class="su">su misura</span></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-sito"/></svg></div><div><b>Siti</b><small>chiari, veloci, collegati a quello che fai davvero</small></div><span class="su">su misura</span></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>Collegamenti e IA</b><small>i programmi che usi già si parlano; l'IA prepara, tu approvi</small></div><span class="su">su misura</span></div>
         </div>
-        <p class="decidi"><b>Campi, schermate, nomi, colori, logo:</b> decidete voi. E con l'intelligenza artificiale dentro, una parte del lavoro la fa lei.</p>
+        <p class="decidi"><b>Campi, schermate, nomi, colori, logo:</b> decidi tu. Si può usare anche senza IA: lei aiuta, non è indispensabile.</p>
       </div>
     </div>
   </section>
 
-  <section class="blocco" id="sotto-chiave">
+  <section class="blocco" id="esempi">
     <div class="contenitore">
       <div class="titolo-blocco appare">
-        <p class="occhiello">Cosa stiamo costruendo</p>
-        <h2>Alcune cose <span class="sfuma">non possiamo ancora dirle.</span></h2>
-        <p>Mirion è in alpha: funziona, lo usiamo ogni giorno e cresce ogni settimana. Una parte di quello che arriva la vedrà solo chi ha il pass.</p>
+        <p class="occhiello">Qualche esempio</p>
+        <h2>Ogni lavoro ha <span class="sfuma">i suoi dieci posti.</span></h2>
+        <p>Alcune cose che abbiamo già costruito con Mirion. Il tuo lavoro non c'è? Meglio: è quello che ci piace.</p>
       </div>
-      <div class="chiave-griglia">
-        <div class="segreto vetro appare"><div class="lucchetto"><svg><use href="#i-lucchetto"/></svg></div><b>Per chi gestisce clienti</b><div class="oscurato"><i style="width:90%"></i><i style="width:60%"></i></div></div>
-        <div class="segreto vetro appare"><div class="lucchetto"><svg><use href="#i-lucchetto"/></svg></div><b>Per chi lavora a turni</b><div class="oscurato"><i style="width:75%"></i><i style="width:45%"></i></div></div>
-        <div class="segreto vetro appare"><div class="lucchetto"><svg><use href="#i-lucchetto"/></svg></div><b>Per chi ha una squadra</b><div class="oscurato"><i style="width:85%"></i><i style="width:55%"></i></div></div>
-        <div class="segreto vetro appare"><div class="lucchetto"><svg><use href="#i-lucchetto"/></svg></div><b>Per il tuo lavoro</b><div class="oscurato"><i style="width:65%"></i><i style="width:80%"></i></div></div>
+      <div class="lavori">
+        <a class="lavoro vetro appare" href="/prenota/?n=bb"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi e partenze da Airbnb e Booking in un calendario, pulizie, schedine e messaggi agli ospiti.</p><span class="vai">Scopri di più</span></a>
+        <a class="lavoro vetro appare" href="/fit/"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Personal trainer e palestre</h3><p>Mirion Fit: le schede e il diario per i clienti, e per il trainer chi ha bisogno di lui ogni mattina.</p><span class="vai">Scopri Mirion Fit</span></a>
+        <div class="lavoro vetro appare"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Squadre, turni e clienti</h3><p>Chi fa cosa, quando e per chi: giri, appuntamenti e promemoria che arrivano alla persona giusta.</p><span class="vai">Su misura</span></div>
       </div>
-      <p class="chiave-nota appare">Il prossimo software di Mirion <span class="sfuma">potrebbe essere il tuo.</span></p>
     </div>
   </section>
 
-  <section class="blocco" id="mirion-fit" hidden style="padding-top:20px;padding-bottom:20px">
-    <div class="contenitore">
-      <a class="vetro appare" href="/fit/" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:26px 28px;text-decoration:none;color:inherit">
-        <img src="/fit/img/mirion-fit.svg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:18px;flex:none">
-        <div style="flex:1;min-width:220px">
-          <p class="occhiello" style="margin-bottom:8px">Fatto con Mirion</p>
-          <h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800">Mirion Fit e Mirion Trainer</h2>
-          <p style="color:var(--testo-2);margin-top:8px">Le app per personal trainer e palestre: il diario e le schede per i clienti, e chi ha bisogno di te ogni mattina.</p>
+  <section class="blocco" id="alpha">
+    <div class="contenitore attiva">
+      <div class="spiega vetro appare">
+        <p class="occhiello">Il programma Alpha</p>
+        <h2>Entra fra i primi. <span class="sfuma">Mirion Alpha, fatta per te.</span></h2>
+        <p>Mirion Alpha è il gestionale che apri dal browser, sul computer e sul telefono, e si installa come un'app. Lo mettiamo a posto attorno al tuo lavoro e lo seguiamo da vicino insieme a te.</p>
+        <p>I posti sono pochi, in ordine di prenotazione. Prenotare non ti impegna: Leonardo ti chiama, ti spiega le condizioni e decidi tu.</p>
+        <div class="azioni" style="margin-top:auto;padding-top:26px"><a class="tasto primario" href="/prenota/">Prenota il tuo posto</a><a class="tasto" href="/idea/">Raccontaci il tuo lavoro</a></div>
+      </div>
+      <div class="vetro appare" style="padding:30px">
+        <p class="occhiello">Cosa trovi dentro</p>
+        <div class="esempi">
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-task"/></svg></div><div><b>Oggi e Task</b><small>cosa fare prima, appena apri</small></div></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-operativo"/></svg></div><div><b>Calendario e Clienti</b><small>appuntamenti, schede, storico</small></div></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Conti, Note e File</b><small>entrate, uscite, da incassare, documenti</small></div></div>
+          <div class="esempio vetro"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>L'IA dove serve</b><small>prepara e propone, tu confermi</small></div></div>
         </div>
-        <span class="tasto primario">Scopri Mirion Fit</span>
-      </a>
+        <p class="decidi"><b>Più il pezzo del tuo settore:</b> per i B&amp;B, per esempio, arrivi, pulizie, schedine e messaggi agli ospiti. I tuoi dati restano solo tuoi.</p>
+      </div>
     </div>
   </section>
 
-  <section class="blocco" id="come-funziona">
+  <section class="blocco" id="come-lavoriamo">
     <div class="contenitore">
       <div class="titolo-blocco appare">
-        <p class="occhiello">Come funziona l'alpha</p>
-        <h2>Dal biglietto al tuo software, in quattro passi.</h2>
+        <p class="occhiello">Come lavoriamo</p>
+        <h2>Dal tuo problema al tuo software, in quattro passi.</h2>
       </div>
       <div class="passi">
-        <div class="passo vetro appare"><div class="n">1</div><h3>Apri la tua demo</h3><p>Inquadri il QR della tessera o scrivi il codice qui sotto: si apre la demo guidata del tuo settore.</p></div>
-        <div class="passo vetro appare"><div class="n">2</div><h3>Ci racconti il tuo lavoro</h3><p>Un incontro o una videochiamata: cosa fai, cosa ti fa perdere tempo, cosa vorresti avere sotto mano.</p></div>
-        <div class="passo vetro appare"><div class="n">3</div><h3>Lo costruiamo insieme</h3><p>Ti mostriamo una prima versione presto, la provi sul lavoro vero e decidiamo insieme cosa cambiare.</p></div>
+        <div class="passo vetro appare"><div class="n">1</div><h3>Ci racconti il tuo lavoro</h3><p>Un incontro o una videochiamata: cosa fai, cosa ti fa perdere tempo, cosa vorresti avere sotto mano.</p></div>
+        <div class="passo vetro appare"><div class="n">2</div><h3>Ti mostriamo una prima versione</h3><p>Presto, sul tuo lavoro: niente promesse sulla carta, la vedi funzionare.</p></div>
+        <div class="passo vetro appare"><div class="n">3</div><h3>La provi sul lavoro vero</h3><p>La usi con chi lavora con te e decidiamo insieme cosa cambiare, togliere o aggiungere.</p></div>
         <div class="passo vetro appare"><div class="n">4</div><h3>Cresce con te</h3><p>Gli aggiornamenti arrivano da soli. Ogni tua idea può diventare la prossima funzione.</p></div>
       </div>
       <div class="vantaggi vetro appare">
-        <h3>Cosa ottiene<br>chi entra adesso</h3>
+        <h3>Perché<br>con noi</h3>
         <ul>
-          <li>Una demo del tuo settore, prima di decidere</li>
           <li>Parli direttamente con chi lo costruisce</li>
-          <li>Vedi le novità prima di tutti, anche quelle sotto chiave</li>
+          <li>Non cambi quello che usi già: ci mettiamo sopra</li>
+          <li>Telefono e computer, sempre tutti e due</li>
           <li>Il tuo modo di lavorare entra nel prodotto</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="blocco" id="attiva">
+  <section class="blocco" id="parliamone">
     <div class="contenitore attiva">
       <div class="spiega vetro appare">
+        <p class="occhiello">Parliamone</p>
+        <h2>Raccontaci cosa ti fa <span class="sfuma">perdere tempo.</span></h2>
+        <p>Scrivici due righe sul tuo lavoro, o chiamaci. Ti diciamo con sincerità se e come possiamo aiutarti.</p>
+        <p class="chiave-nota" style="margin-top:auto;padding-top:26px">Il prossimo software di Mirion <span class="sfuma">potrebbe essere il tuo.</span></p>
+      </div>
+      <div class="vetro appare" style="padding:30px;display:grid;gap:12px;align-content:center">
+        <a class="tasto primario" href="/idea/" style="width:100%;height:52px">Racconta la tua idea</a>
+        <a class="tasto" href="mailto:mirion.exe.mail@gmail.com" style="width:100%">Scrivi a mirion.exe.mail@gmail.com</a>
+        <a class="tasto" href="tel:+393926980523" style="width:100%">Chiama Marco · 392 698 0523</a>
+        <a class="tasto" href="tel:+393452893673" style="width:100%">Chiama Leonardo · 345 289 3673</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-12-2026, Marco: «togli la cosa della card per ora». La tessera non si vede più in home, ma le tessere e i biglietti già stampati
+       portano qui (/alpha/?t=… e ?pass=…): la casella del codice compare solo per chi arriva con un codice o con #attiva. -->
+  <section class="blocco" id="attiva" hidden>
+    <div class="contenitore attiva">
+      <div class="spiega vetro">
         <p class="occhiello">La tua tessera</p>
         <h2>La tessera è <span class="sfuma">la tua chiave.</span></h2>
         <p>Se hai ricevuto la tessera Mirion, scrivi qui il codice: si apre la demo guidata del tuo settore, con una guida che ti spiega ogni schermata.</p>
-        <p>Alla fine scegli cosa ti serve e cosa no, e ce lo mandi con un tocco. Oppure ci chiami. Non è obbligatorio.</p>
-        <div class="numero-invito" style="padding-top:0"><small>Il codice è sul retro della tessera, sotto il QR.</small></div>
+        <div class="numero-invito"><small>Il codice è sul retro della tessera, sotto il QR.</small></div>
       </div>
-      <div class="vetro appare" id="modulo">
-        <!-- 1-12-2026, Marco: «la prima è quella che teniamo, la seconda toglila e adattala alla prima». La pagina /alpha non c'è più:
-             il codice nuovo della tessera (XX-XXXX-XXXX) apre la demo del settore; i vecchi biglietti MA00 si controllano ancora sul server di Alpha. -->
+      <div class="vetro" id="modulo">
         <form id="form-pass" novalidate>
           <label class="campo"><span>Il codice della tua tessera</span><input class="num-invito" id="num-invito" type="text" name="invito" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XX-XXXX-XXXX" required></label>
           <p class="piccolo" id="stato-modulo" aria-live="polite" style="text-align:left">Il codice è sul retro della tessera, sotto il QR. Se hai inquadrato il QR, entri già da solo.</p>
@@ -402,7 +444,7 @@ footer .privacy { max-width: 44rem; }
       <div class="titolo-blocco appare">
         <p class="occhiello">Chi siamo</p>
         <h2>Una piccola software house, <span class="sfuma">due persone vere.</span></h2>
-        <p>Mirion è il programma con cui lavoriamo noi, ogni giorno. Marco costruisce i programmi, Leonardo li porta a chi lavora. Con l'alpha lo apriamo ai primi invitati.</p>
+        <p>Mirion è il programma con cui lavoriamo noi, ogni giorno. Marco costruisce i programmi, Leonardo li porta a chi lavora e ti segue dal primo incontro.</p>
       </div>
       <div class="squadra">
         <div class="persona vetro appare"><div class="faccia">MG</div><div><b>Marco Giani</b><div class="ruolo">Sviluppo</div><p>Costruisce i programmi. <a href="tel:+393926980523">+39 392 698 0523</a></p></div></div>
@@ -416,8 +458,8 @@ footer .privacy { max-width: 44rem; }
 <footer>
   <div class="contenitore">
     <a class="marchio" href="#inizio" style="font-size:1.05rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#marchio"/></svg>Mirion</a>
-    <span>© 2026 Marco Giani · Mirion alpha · <a href="/fit/">Mirion Fit</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
-    <span class="privacy" id="privacy">Il codice della tessera serve solo ad aprirti la demo; i dati che ci mandi, se vuoi, servono solo a ricontattarti; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
+    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+    <span class="privacy" id="privacy">I dati che ci mandi, se vuoi, servono solo a ricontattarti; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
   </div>
 </footer>
 
@@ -430,16 +472,6 @@ footer .privacy { max-width: 44rem; }
     voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add('visto'); o.unobserve(v.target); } });
   }, { threshold: .12 });
   el.forEach(function (e) { o.observe(e); });
-})();
-
-// il pass segue il mouse
-(function () {
-  var p = document.getElementById('pass');
-  if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
-  document.addEventListener('mousemove', function (e) {
-    var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    p.style.transform = 'rotateX(' + (10 - y * 14) + 'deg) rotateY(' + (-16 + x * 22) + 'deg) rotateZ(2deg)';
-  });
 })();
 
 // la tessera: il codice nuovo (XX-XXXX-XXXX, le due lettere dicono il settore) apre la demo guidata del settore.
@@ -459,6 +491,7 @@ footer .privacy { max-width: 44rem; }
   }
   function apriDemo(c) { stato.textContent = 'Ti apro la tua demo…'; location.href = DEMO + encodeURIComponent(c); }
   var q = new URLSearchParams(location.search), daLink = sistema(q.get('t') || q.get('pass'));
+  if (daLink || location.hash === '#attiva') document.getElementById('attiva').hidden = false;
   if (daLink) { campo.value = daLink; if (NUOVO.test(daLink)) { apriDemo(daLink); return; } }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
