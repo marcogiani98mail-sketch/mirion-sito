@@ -127,3 +127,8 @@ footer .largo { display: grid; gap: 10px; }
 .casella small { display: block; color: var(--tenue); font-size: .82rem; margin-top: 3px; }
 .casella .euro { margin-left: auto; color: var(--lilla); font: 700 .9rem/1.3 var(--corpo); white-space: nowrap; }
 .nota-caselle { color: var(--tenue); font-size: .85rem; margin: 4px 0 26px; }
+.casella .livelli { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: .8rem; color: var(--tenue); }
+.casella .livelli em { font-style: normal; font-weight: 700; color: var(--testo-2); margin-right: 2px; }
+.casella .livelli li.ora { color: var(--testo); }
+.casella .livelli li.ora em { color: var(--lilla); }
+.caselle { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
