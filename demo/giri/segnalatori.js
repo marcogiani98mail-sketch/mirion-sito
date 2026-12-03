@@ -53,7 +53,7 @@ const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: n % 1 ? 2 :
 export const PACCHETTI = { base: ['Base', 39, 190], ia: ['Con IA', 59, 290], agenti: ['Con agenti', 99, 490] }
 const AVVIO = [['pieno', 'Avvio pagato: 20% (30% dal livello 2)'], ['entro31', 'Prenotato entro il 31-12: 30 €'], ['alpha', 'Alpha, senza avvio']]
 const STATI = [['contatto', 'Link girato'], ['demo', 'Ha visto la demo'], ['prenotato', 'Ha prenotato'], ['pagante', 'Paga'], ['perso', 'Non interessa']]
-const SETTORI = ['B&B', 'Case vacanza e Airbnb', 'Pulizie e check-in', 'Agenzie e gestori per conto terzi', 'Altro']
+const SETTORI = ['B&B e affitti brevi', 'Negozi', 'Artigiani e imprese', 'Estetica e parrucchieri', 'Palestre e sport', 'Studi e professionisti', 'Altro']
 export const LIVELLI = [
   { n: 1, nome: 'Segnalatore', fa: 'Gira il suo link a chi conosce.', sblocca: ['Il codice e la sua pagina (richiesta, poi codice da Sava)', 'Sava che lo segue', '20% dell\'avvio + 10% del canone per 12 mesi'], serve: 'l\'accordo firmato.' },
   { n: 2, nome: 'Venditore', fa: 'Fa vedere lui la demo e accompagna il cliente fino alla prenotazione.', sblocca: ['La demo sul tablet con le schede dei giri', 'Le persone da chiamare per la demo, dalla sua zona', '30% dell\'avvio + 15% del canone per 12 mesi'], serve: '3 clienti paganti e una giornata di demo con Sava.' },
