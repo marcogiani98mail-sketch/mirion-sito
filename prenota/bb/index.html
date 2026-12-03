@@ -48,7 +48,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
   <div class="chiaro vetro promesse-prenota" aria-label="Le nostre promesse">
     <span><b>Rispondiamo noi.</b> Ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui.</span>
     <span><b>Prezzo bloccato 12 mesi.</b> Il prezzo che firmi resta quello per un anno intero, senza aumenti al rinnovo.</span>
-    <span><b>Installiamo noi, in un giorno.</b> <span id="installa">Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro.</span></span>
+    <span><b>Installiamo noi, <span id="giorni">in pochi giorni</span>.</b> <span id="installa">Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro.</span></span>
   </div>
 
   <section class="modulo" id="modulo">
@@ -128,6 +128,9 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
     if (!settore) { $('contatore').innerHTML = ''; return; }
     $('et-struttura').textContent = ATTIVITA[settore];
     $('per-chi').innerHTML = PER_CHI[settore];
+    // 3-12-2026, Marco: l'installazione dura tre giorni per l'Alpha, uno per la Beta
+    var fs = dati && dati[settore] ? fase(dati[settore]) : null;
+    $('giorni').textContent = fs === 'alpha' ? 'in tre giorni' : fs ? 'in un giorno' : 'in pochi giorni';
     $('installa').textContent = INSTALLA[settore] || 'Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro.';
     document.title = 'Prenota il tuo posto · ' + CORTI[settore] + ' · Mirion';
     if (!dati) { $('contatore').innerHTML = '<div class="fase vetro"><p class="cosa">Sto contando i posti…</p></div>'; return; }
