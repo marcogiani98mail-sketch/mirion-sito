@@ -364,12 +364,12 @@ footer .privacy { max-width: 44rem; }
         <p>Demo guidate con dati di esempio: scegli il lavoro più vicino al tuo e tocca le schermate come se fossero tue.</p>
       </div>
       <div class="lavori">
-        <a class="lavoro vetro appare" href="https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/tessera/?n=bb" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi, pulizie, schedine e messaggi agli ospiti.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/tessera/?n=ar" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Artigiani e imprese</h3><p>Richieste, preventivi, cantieri e fatture.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/tessera/?n=be" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-idea"/></svg></div><h3>Estetica e parrucchieri</h3><p>Prenotazioni online, promemoria, clienti e magazzino.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/tessera/?n=pa" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Palestre e centri fitness</h3><p>Iscritti, abbonamenti, corsi e Mirion Fit.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/tessera/?n=ga" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-sito"/></svg></div><h3>Guide alpine e maestri di sci</h3><p>Uscite e lezioni, caparre, meteo e annullamenti.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/immobiliare/" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><h3>Agenzie immobiliari</h3><p>Il gestionale dell'agenzia e l'area dei suoi clienti.</p><span class="vai">Apri la demo</span></a>
+        <a class="lavoro vetro appare" href="/demo/tessera/?n=bb"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi, pulizie, schedine e messaggi agli ospiti.</p><span class="vai">Apri la demo</span></a>
+        <a class="lavoro vetro appare" href="/demo/tessera/?n=ar"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Artigiani e imprese</h3><p>Richieste, preventivi, cantieri e fatture.</p><span class="vai">Apri la demo</span></a>
+        <a class="lavoro vetro appare" href="/demo/tessera/?n=be"><div class="ic"><svg><use href="#i-idea"/></svg></div><h3>Estetica e parrucchieri</h3><p>Prenotazioni online, promemoria, clienti e magazzino.</p><span class="vai">Apri la demo</span></a>
+        <a class="lavoro vetro appare" href="/demo/tessera/?n=pa"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Palestre e centri fitness</h3><p>Iscritti, abbonamenti, corsi e Mirion Fit.</p><span class="vai">Apri la demo</span></a>
+        <a class="lavoro vetro appare" href="/demo/tessera/?n=ga"><div class="ic"><svg><use href="#i-sito"/></svg></div><h3>Guide alpine e maestri di sci</h3><p>Uscite e lezioni, caparre, meteo e annullamenti.</p><span class="vai">Apri la demo</span></a>
+        <a class="lavoro vetro appare" href="/demo/immobiliare/"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><h3>Agenzie immobiliari</h3><p>Il gestionale dell'agenzia e l'area dei suoi clienti.</p><span class="vai">Apri la demo</span></a>
       </div>
     </div>
   </section>
@@ -497,7 +497,7 @@ footer .privacy { max-width: 44rem; }
 // la tessera: il codice nuovo (XX-XXXX-XXXX, le due lettere dicono il settore) apre la demo guidata del settore.
 // I vecchi biglietti dell'alpha (MA00-XXXXXXXX) si controllano ancora sul server di Mirion Alpha: chi li ha non resta fuori.
 (function () {
-  var DEMO = 'https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/demo/tessera/?t=';
+  var DEMO = '/demo/tessera/?t=';
   var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha', CHIAVE = 'mirion-alpha:pass';
   var NUOVO = /^[A-Z]{2}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
   var f = document.getElementById('form-pass'), campo = document.getElementById('num-invito'), stato = document.getElementById('stato-modulo');
