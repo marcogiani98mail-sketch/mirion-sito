@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porta Mirion a chi conosci · Mirion</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0a11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/posti.css">
+<!-- Il kit dei segnalatori (Marco, 3-12-2026: «sì» al passaparola con gli amici di Sava; «il progetto è ampliare un'area commerciale»).
+     Una pagina sola per chi porta clienti: il suo codice personale (?c=SG-XXXX-XXXC, fatto da segnalatori.mjs in mirion-codice),
+     come funziona, quanto prende, i livelli per crescere e i messaggi pronti col suo link. Il codice viaggia da solo: il link apre la
+     demo B&B e Pulizie (/demo/tessera/?t=…) e da lì Prenota lo porta nella prenotazione, così si sa chi ha portato chi.
+     Non è collegata dalla home e non va sui motori di ricerca: la si manda a mano. Le regole stanno nel cervello, «Segnalatori». -->
+<style>
+section.blocco { padding: 24px 26px; margin-top: 16px; }
+section.blocco h2 { font-size: 1.45rem; }
+section.blocco > p { color: var(--testo-2); margin-top: 8px; max-width: 44rem; }
+.passi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.passi3 div { padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.passi3 b { display: flex; gap: 10px; align-items: baseline; font: 700 1.05rem/1.25 var(--titoli); }
+.passi3 b i { font: 700 .72rem/1 var(--corpo); font-style: normal; letter-spacing: .2em; color: var(--lilla); }
+.passi3 span { display: block; color: var(--testo-2); font-size: .93rem; margin-top: 6px; }
+.tuo { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+.qr { width: 156px; height: 156px; padding: 10px; border-radius: 16px; background: #fff; display: grid; place-items: center; }
+.qr img, .qr svg { width: 100%; height: 100%; image-rendering: pixelated; }
+.codice { font: 800 clamp(1.6rem, 5vw, 2.2rem)/1 var(--titoli); letter-spacing: .06em; margin-top: 10px; }
+.link { margin-top: 10px; font-size: .9rem; color: var(--tenue); word-break: break-all; }
+.tasti { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tasti a, .tasti button { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 1.05rem; border-radius: 12px; cursor: pointer; text-decoration: none;
+  font: 600 .9rem var(--corpo); color: var(--testo); background: color-mix(in srgb, var(--carta-2) 90%, transparent); border: 1px solid var(--linea-forte); }
+.tasti .forte { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.tasti svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.premi { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: .95rem; }
+.premi th, .premi td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.premi th { font: 700 .74rem/1.2 var(--corpo); letter-spacing: .14em; text-transform: uppercase; color: var(--tenue); }
+.premi td b { font-family: var(--titoli); font-size: 1.05rem; }
+.premi td small { display: block; color: var(--tenue); }
+.premi .tot { color: var(--lilla); font-weight: 700; }
+.nota { margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: .92rem; color: var(--testo-2); border: 1px dashed color-mix(in srgb, var(--viola) 60%, transparent); }
+.livelli3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.livello { padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
+.livello .n { font: 700 .72rem/1 var(--corpo); letter-spacing: .24em; text-transform: uppercase; color: var(--lilla); }
+.livello h3 { font-size: 1.2rem; }
+.livello p { color: var(--testo-2); font-size: .92rem; }
+.livello ul { margin: 0; padding-left: 1.1em; color: var(--testo-2); font-size: .92rem; display: grid; gap: 4px; }
+.livello .serve { font-size: .85rem; color: var(--tenue); border-top: 1px solid var(--linea); padding-top: 8px; margin-top: 2px; }
+.livello.ora { border-color: var(--viola); background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 22%, var(--carta)), var(--carta)); }
+.messaggi { display: grid; gap: 12px; margin-top: 16px; }
+.msg { padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.msg b { font: 700 1rem/1.25 var(--titoli); }
+.msg p { white-space: pre-line; color: var(--testo-2); margin-top: 8px; font-size: .95rem; }
+.regole { margin: 14px 0 0; padding-left: 1.2em; color: var(--testo-2); display: grid; gap: 6px; }
+.regole b { color: var(--testo); }
+footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenue); font-size: .85rem; padding: 22px 0 calc(28px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 820px) { .passi3, .livelli3 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  section.blocco { padding: 20px 18px; }
+  .tuo { grid-template-columns: 1fr; justify-items: start; }
+  .premi th:nth-child(3), .premi td:nth-child(3) { display: none; }
+  .premi th, .premi td { padding: 9px 6px; }
+}
+</style>
+</head>
+<body>
+<header class="cima"><div class="largo">
+  <a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a>
+  <a class="torna" href="/">Il sito</a>
+</div></header>
+
+<main class="largo">
+  <section class="testa">
+    <p class="occhiello">Per chi ci porta clienti</p>
+    <h1>Porta Mirion <span class="sfuma">a chi conosci.</span></h1>
+    <p class="lead">Conosci qualcuno che ha un B&amp;B, una casa vacanza su Airbnb o che fa pulizie e check-in per chi affitta? Passagli il tuo link. Se diventa cliente, una parte di quello che paga è tua, per un anno intero.</p>
+  </section>
+
+  <section class="blocco vetro" id="tuo">
+    <h2>Il tuo codice</h2>
+    <p id="tuo-vuoto">Il codice è personale: te lo danno Marco o Sava quando entri. Con il codice questa pagina ti mostra il tuo link e il QR da far inquadrare.</p>
+    <div class="tuo" id="tuo-pieno" hidden>
+      <div class="qr" id="qr" aria-label="QR del tuo link"></div>
+      <div>
+        <p class="occhiello" id="tuo-nome">Il tuo link</p>
+        <div class="codice" id="codice"></div>
+        <p class="link" id="link"></p>
+        <div class="tasti">
+          <button type="button" class="forte" data-copia="link"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia il link</button>
+          <a id="apri" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg>Guarda la demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blocco vetro">
+    <h2>Come funziona</h2>
+    <div class="passi3">
+      <div><b><i>1</i> Gira il link</b><span>A chi conosci, con uno dei messaggi qui sotto o facendo inquadrare il QR. Niente telefonate a freddo: solo persone che conosci.</span></div>
+      <div><b><i>2</i> Guardano la demo</b><span>Dal telefono parte da sola e spiega tutto in due minuti. Se vogliono, prenotano il loro posto: il tuo codice va con loro.</span></div>
+      <div><b><i>3</i> Pagano, e tu prendi</b><span>Il premio matura quando il cliente paga davvero. Ti teniamo il conto e te lo mandiamo ogni mese.</span></div>
+    </div>
+  </section>
+
+  <section class="blocco vetro">
+    <h2>Quanto prendi</h2>
+    <p><b>Il 20% dell'avvio e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. Ecco i conti sui tre pacchetti per B&amp;B e case vacanza:</p>
+    <table class="premi">
+      <thead><tr><th>Pacchetto</th><th>Dall'avvio</th><th>Dal canone</th><th>In un anno</th></tr></thead>
+      <tbody id="premi"></tbody>
+    </table>
+    <p class="nota" id="nota-31"><b>Chi prenota entro il 31 dicembre</b> non paga l'avvio: al posto del 20% ti diamo un premio fisso di 30 €, più il 10% del canone per 12 mesi come sempre.</p>
+    <p class="nota"><b>Oppure Mirion per la tua attività.</b> Se hai un'attività tua, dopo 2 o 3 clienti paganti puoi scegliere Mirion base senza canone al posto dei soldi, con le funzioni che esistono già (le cose su misura dopo gennaio).</p>
+  </section>
+
+  <section class="blocco vetro">
+    <h2>Quando e come si paga</h2>
+    <ul class="regole">
+      <li><b>Il premio matura da subito</b>, ma si paga da gennaio 2027, quando apriamo la partita IVA.</li>
+      <li><b>Ti paghiamo con una ricevuta</b> per prestazione occasionale, ogni mese per i premi maturati.</li>
+      <li><b>Prima firmiamo un accordo semplice</b>, una pagina: chi sei, il tuo codice, queste regole.</li>
+      <li><b>Per i primi clienti in prova</b> (i posti Alpha, che non pagano fino a marzo) il premio parte quando cominciano a pagare.</li>
+    </ul>
+  </section>
+
+  <section class="blocco vetro">
+    <h2>Puoi crescere con noi</h2>
+    <p>Stiamo costruendo la squadra che vende Mirion. Chi lavora bene e che impariamo a conoscere sale di livello: più cose da fare, più strumenti, un premio più alto. Le cifre dei livelli sopra il primo le decidiamo insieme, a voce.</p>
+    <div class="livelli3">
+      <div class="livello ora"><span class="n">Livello 1</span><h3>Segnalatore</h3><p>Giri il tuo link a chi conosci.</p>
+        <ul><li>Il tuo codice e la tua pagina</li><li>I messaggi pronti</li><li>Il 20% dell'avvio e il 10% del canone per un anno</li></ul>
+        <span class="serve">Per partire: l'accordo firmato.</span></div>
+      <div class="livello"><span class="n">Livello 2</span><h3>Venditore</h3><p>Fai vedere tu la demo e accompagni il cliente fino alla prenotazione.</p>
+        <ul><li>La demo sul tablet con le schede delle strutture</li><li>Le tessere stampate col tuo codice</li><li>Un premio più alto</li></ul>
+        <span class="serve">Ci si arriva con 3 clienti paganti e una giornata di demo insieme a Sava.</span></div>
+      <div class="livello"><span class="n">Livello 3</span><h3>Responsabile di zona</h3><p>Segui una zona e i venditori che ci lavorano.</p>
+        <ul><li>La tua zona</li><li>Un premio anche sui clienti della zona</li><li>Le riunioni con Marco sulle novità</li></ul>
+        <span class="serve">Ci si arriva con 10 clienti paganti e almeno 2 venditori nella zona.</span></div>
+    </div>
+  </section>
+
+  <section class="blocco vetro">
+    <h2>I messaggi pronti</h2>
+    <p>Copiali così o cambiali con parole tue. Il tuo link c'è già dentro.</p>
+    <div class="messaggi" id="messaggi"></div>
+  </section>
+
+  <section class="blocco vetro">
+    <h2>Le regole, in breve</h2>
+    <ul class="regole">
+      <li><b>Solo persone che conosci</b> e che sono d'accordo a ricevere il messaggio. Niente gruppi a caso, niente spam.</li>
+      <li><b>Non ci passi i dati degli altri</b>: è il cliente che entra dal tuo link o ci chiama lui. Se si dimentica il codice, basta che dica il tuo nome.</li>
+      <li><b>Un cliente vale per chi l'ha portato per primo</b>, cioè il primo codice che risulta nella sua prenotazione.</li>
+      <li><b>Niente promesse</b> che non stanno nella demo, niente sconti inventati: i prezzi li dà Mirion.</li>
+      <li><b>Il cliente decide da solo.</b> Se dice no, va bene così.</li>
+      <li>Puoi smettere quando vuoi. I premi già maturati restano tuoi.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Mirion · Marco Giani. Per domande scrivi o chiama Marco al <a href="tel:+393926980523">392 698 0523</a>. Il tuo codice serve solo a sapere chi ha portato chi; nella prenotazione il cliente dà i suoi dati a Mirion, non a te. <a href="/privacy.html">Informativa</a>.
+  </footer>
+</main>
+
+<script src="/segnalatori/qrcode.js"></script><!-- qrcode-generator 1.4.4 di Kazuhiko Arase, licenza MIT (nel file) -->
+<script type="module">
+import { leggiCodice, codiceVero } from '/demo/tessera/codice.js'
+const $ = id => document.getElementById(id)
+const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'
+// I pacchetti B&B del listino (Cervello, «Listino»): canone al mese e avvio
+const PACCHETTI = [['Base', 39, 190], ['Con IA', 59, 290], ['Con agenti', 99, 490]]
+const ENTRO = new Date().toISOString().slice(0, 10) <= '2026-12-31'
+$('premi').innerHTML = PACCHETTI.map(([nome, canone, avvio]) => {
+  const a = avvio * 0.2, c = canone * 0.1, anno = a + c * 12
+  return `<tr><td><b>${nome}</b><small>${canone} €/mese, avvio ${avvio} €</small></td><td>${euro(a)}${ENTRO ? '<small>entro il 31-12: 30 €</small>' : ''}</td><td>${euro(c)} al mese</td><td class="tot">${euro(anno)}${ENTRO ? `<small>entro il 31-12: ${euro(30 + c * 12)}</small>` : ''}</td></tr>`
+}).join('')
+if (!ENTRO) $('nota-31').hidden = true
+
+const q = new URLSearchParams(location.search)
+const c = leggiCodice(q.get('c'))
+const vero = c && c.codice.startsWith('SG-') && await codiceVero(c)
+const link = vero ? 'https://mirionsoftware.com/demo/tessera/?t=' + c.codice : 'https://mirionsoftware.com/demo/tessera/'
+if (vero) {
+  $('tuo-vuoto').hidden = true; $('tuo-pieno').hidden = false
+  $('codice').textContent = c.codice; $('link').textContent = link; $('apri').href = link
+  try { const qr = qrcode(0, 'M'); qr.addData(link); qr.make(); $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) } catch { $('qr').hidden = true }
+} else if (q.get('c')) {
+  $('tuo-vuoto').textContent = 'Questo codice non risulta. Controllalo, oppure chiedi a Marco o a Sava il tuo.'
+}
+
+const MSG = [
+  ['A chi ha un B&B o una casa vacanza', `Ciao! Ti giro una cosa che fanno degli amici: Mirion, un programma per chi affitta B&B e case vacanza. Mette insieme le prenotazioni di Booking e Airbnb, scrive agli ospiti nella loro lingua e prepara schedine e tassa di soggiorno. Non cambia quello che usi già, ci si mette sopra.\nDal telefono la demo parte da sola, sono due minuti: ${link}`],
+  ['A chi fa pulizie e check-in per gli host', `Ciao! Tu che segui le pulizie e i check-in per più case: guarda Mirion, ti fa vedere in una pagina sola arrivi e partenze di tutti gli alloggi e ti prepara il giro della giornata. A fine mese il conto per ogni host è già fatto.\nLa demo dal telefono dura due minuti: ${link}`],
+  ['Corto, se vi siete già parlati', `Ecco il link di cui ti parlavo, è la demo di Mirion per B&B e case vacanza. Se ti interessa, da lì prenoti il posto per gennaio: ${link}`]
+]
+$('messaggi').innerHTML = MSG.map(([t, m], i) => `<div class="msg"><b>${t}</b><p>${m.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>
+  <div class="tasti"><button type="button" data-copia="${i}">Copia</button><a href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join('')
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copia]'); if (!b) return
+  const k = b.getAttribute('data-copia'), testo = k === 'link' ? link : MSG[+k][1]
+  navigator.clipboard?.writeText(testo).then(() => { const t = b.lastChild.textContent; b.lastChild.textContent = 'Copiato'; setTimeout(() => { b.lastChild.textContent = t }, 1600) }, () => {})
+})
+</script>
+</body>
+</html>

@@ -7,3 +7,4 @@ Sitemap: https://mirionsoftware.com/sitemap.xml
 Disallow: /demo/giri/
 Disallow: /demo/monterosa/
 Disallow: /demo/uno-case/
+Disallow: /segnalatori/
