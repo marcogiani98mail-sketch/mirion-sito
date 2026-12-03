@@ -125,6 +125,30 @@ export default {
           ] }
         ] }
       ] },
+    { id: 'proprietari', nome: 'Per i proprietari', icona: 'euro', titolo: 'Gestite alloggi di altri? Il resoconto si fa da solo', sotto: 'Pulito Canavese gestisce anche due case per conto dei proprietari: a inizio mese ognuno riceve il suo conto.',
+      spiega: ['Per ogni alloggio Mirion mette insieme quello che hanno pagato gli ospiti, le commissioni dei portali, le pulizie, le spese e la vostra quota, e calcola quanto va al proprietario. La tassa di soggiorno resta a parte: è del Comune.', 'Il resoconto è una pagina chiara da mandare con un link o da salvare in PDF. Se manca un dato, Mirion lo dice invece di inventarlo. Con gli agenti, il 1° del mese i resoconti sono già pronti: li approvate e partono.'],
+      blocchi: [
+        { tipo: 'numeri', voci: [['2', 'Proprietari'], ['1.660 €', 'Pagato dagli ospiti a novembre'], ['290 €', 'La vostra quota', true], ['1 su 2', 'Resoconti pronti']] },
+        { tipo: 'due', a: [
+          { tipo: 'lista', id: 'resoconti', titolo: 'Resoconti di novembre', icona: 'documento', voci: [
+            { id: 'r1', i: 'documento', t: 'Luca B. · Attico via Arduino', s: '4 soggiorni, 13 notti · pagato 1.270 € · per Luca 708,30 €', apri: ['Vedi', 'resoconto-esempio.html'], az: ['Manda', 'Resoconto mandato a Luca su WhatsApp, con il link.', 'paper-plane-right', 'Mandato'] },
+            { i: 'warning', t: 'Elena M. · Casa Borgofranco', s: 'Manca la percentuale di Booking: scrivetela e il conto si chiude', pill: 'Da completare', pc: 'att' }
+          ] },
+          { tipo: 'agente', id: 'agente-proprietari', titolo: 'Il 1° del mese, da solo', stato: 'Pronti il 1° dicembre', fa: 'L\'agente prepara i resoconti di tutti i proprietari e vi avvisa di quelli a cui manca un dato. Parte solo quello che approvate.', voci: [
+            { id: 'rp1', t: 'Resoconto di novembre a Luca B.: 708,30 €', s: 'Messaggio e link pronti' },
+            { t: 'Resoconto di Elena M. fermo', s: 'Manca la commissione di Booking', pill: 'Da completare', pc: 'att' }
+          ] }
+        ], b: [
+          { tipo: 'lista', titolo: 'Il conto di Luca, a novembre', icona: 'euro', voci: [
+            { i: 'arrow-right', t: 'Pagato dagli ospiti', s: 'Booking, Airbnb e una diretta', pill: '1.270,00 €', pc: 't' },
+            { i: 'arrow-left', t: 'Commissioni dei portali', s: 'Booking 17%, Airbnb 15,5%', pill: '−169,00 €' },
+            { i: 'arrow-left', t: 'La vostra quota', s: '20% di quello che resta dopo i portali', pill: '−220,20 €' },
+            { i: 'scopa', t: 'Pulizie', s: '4 × 40 €', pill: '−160,00 €' },
+            { i: 'arrow-left', t: 'Spese', s: 'Lampadina e batterie', pill: '−12,50 €' },
+            { i: 'check-circle', t: 'Per Luca', s: 'La tassa di soggiorno (40,50 €) la versate voi al Comune', pill: '708,30 €', pc: 'ok' }
+          ] }
+        ] }
+      ] },
     { id: 'recensioni', nome: 'Recensioni', icona: 'stella', titolo: 'Le recensioni di tutti i portali', sotto: 'Booking, Airbnb e Google insieme, con la risposta già scritta.',
       spiega: ['Le recensioni di tutti i portali in un posto, con il voto medio e la risposta preparata dall\'IA nella lingua di chi ha scritto.', 'Le risposte le pubblicate voi.'],
       blocchi: [
@@ -183,6 +207,8 @@ export default {
     { pagina: 'pulizie', t: 'Pulizie e biancheria', d: 'I turni si fanno dagli arrivi e dalle partenze, e chi pulisce li vede sul telefono.', fai: 'Toccate «Ordina».', come: 'Ognuno vede solo il suo lavoro.' },
     { pagina: 'servizi', t: 'Per chi pulisce per più host', d: 'Tutti gli alloggi seguiti in una pagina, il giro di oggi fatto dai calendari degli host.', fai: 'Toccate «Rifai il giro».', come: 'Se un host cambia una prenotazione, la pulizia si sposta da sola.' },
     { pagina: 'servizi', sel: '#conti-host', t: 'Un conto per ogni host', d: 'Pulizie e check-in del mese contati da soli, host per host.', fai: 'Toccate «Prepara i conti».', come: 'Ogni host vede solo i suoi alloggi.' },
+    { pagina: 'proprietari', sel: '#resoconti', t: 'Il resoconto per ogni proprietario', d: 'Per chi gestisce case di altri: pagato dagli ospiti, commissioni, pulizie, la vostra quota e il netto, alloggio per alloggio.', fai: 'Toccate «Manda».', come: 'La tassa di soggiorno resta a parte. Se manca un dato, Mirion ve lo dice.' },
+    { pagina: 'proprietari', sel: '#agente-proprietari', t: 'Pronti il 1° del mese', d: 'L\'agente prepara i resoconti di tutti i proprietari e vi avvisa di quelli incompleti.', fai: 'Toccate «Approva».', come: 'Parte solo quello che approvate.' },
     { pagina: 'recensioni', t: 'Le recensioni, tutte insieme', d: 'Voto medio, cosa piace e cosa no, e la risposta già scritta.', fai: 'Toccate «Scrivi le risposte».', come: 'Le pubblicate voi.' },
     { pagina: 'conti', t: 'Quanto rende ogni portale', d: 'Incassi e commissioni per canale, dalla banca in sola lettura.', fai: 'Toccate «Cosa mi conviene?».', come: 'Mirion non può spostare soldi.' },
     { pagina: 'agenti', t: 'Il portiere di notte', d: 'Un agente che di notte prepara il lavoro: le risposte agli ospiti partono solo quando approvate voi.', fai: 'Toccate «Approva».', come: 'Ai clienti parte solo quello che approvate.' },

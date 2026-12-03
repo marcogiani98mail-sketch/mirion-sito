@@ -1,0 +1,48 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resoconto novembre 2026 · Attico via Arduino</title>
+<style>
+:root{--t:#5b3e8a;--fondo:#faf8fc;--testo:#221a2b;--piano:#6c6475;--linea:#e6e0ec;--ok:#1f7a4d}
+@media (prefers-color-scheme:dark){:root{--t:#c9a6ff;--fondo:#151020;--testo:#efe9f5;--piano:#a69db0;--linea:#2f2640;--ok:#7fd6a6}}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--testo);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px;color:var(--t)}
+.sopra{color:var(--piano);margin:0}.grande{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.box{border:1px solid var(--linea);border-radius:14px;padding:12px 14px}.box b{display:block;font-size:22px}.box span{color:var(--piano);font-size:13px}
+.box.caldo{border-color:var(--t)}.box.caldo b{color:var(--t)}table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--piano);font-weight:600;text-transform:uppercase;letter-spacing:.03em}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--testo)}tr.meno td:last-child{color:var(--piano)}.nota{color:var(--piano);font-size:13px;margin-top:10px}
+.manca{border:1px solid #d9a441;border-radius:12px;padding:10px 12px;margin-top:16px;font-size:14px}.scroll{overflow-x:auto}
+button{margin-top:22px;font:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--t);background:transparent;color:var(--t);cursor:pointer}
+@media print{button{display:none}body{background:#fff;color:#000}main{padding:0}}
+</style></head><body><main>
+<p class="sopra">Pulito Canavese · resoconto per il proprietario</p>
+<h1>Attico via Arduino · novembre 2026</h1>
+<p class="sopra">Per Luca B. · Ivrea</p>
+<div class="grande">
+<div class="box caldo"><b>708,30 €</b><span>Per il proprietario</span></div>
+<div class="box"><b>1.270,00 €</b><span>Pagato dagli ospiti</span></div>
+<div class="box"><b>13</b><span>Notti · occupazione 43%</span></div>
+<div class="box"><b>4</b><span>Soggiorni</span></div>
+</div>
+<h2>Il conto</h2>
+<table>
+<tr class=""><td>Pagato dagli ospiti</td><td class="n">1.270,00 €</td></tr>
+<tr class="meno"><td>Commissioni dei portali</td><td class="n">−169,00 €</td></tr>
+<tr class=""><td>Dopo i portali</td><td class="n">1.101,00 €</td></tr>
+<tr class="meno"><td>Quota di gestione (20% del dopo i portali)</td><td class="n">−220,20 €</td></tr>
+<tr class="meno"><td>Pulizie (4 × 40,00 €)</td><td class="n">−160,00 €</td></tr>
+<tr class="meno"><td>Spese del mese</td><td class="n">−12,50 €</td></tr>
+<tr class="tot"><td>Per il proprietario</td><td class="n">708,30 €</td></tr>
+</table>
+<p class="nota">Tassa di soggiorno riscossa dagli ospiti: 40,50 €. Non è del proprietario: la versa il gestore al Comune.</p>
+<p class="nota">Ancora da incassare dagli ospiti: 80,00 €.</p>
+<h2>I soggiorni</h2>
+<div class="scroll"><table><tr><th>Ospite</th><th>Date</th><th>Canale</th><th class="n">Pagato</th><th class="n">Commissione</th></tr>
+<tr><td>Jan Novak</td><td>3 nov → 6 nov · 3 n.</td><td>Booking</td><td class="n">270,00 €</td><td class="n">−45,90 €</td></tr>
+<tr><td>Famiglia Bauer</td><td>12 nov → 16 nov · 4 n.</td><td>Airbnb</td><td class="n">420,00 €</td><td class="n">−65,10 €</td></tr>
+<tr><td>Marta Ferrero</td><td>21 nov → 23 nov · 2 n.</td><td>Diretta</td><td class="n">180,00 €</td><td class="n">—</td></tr>
+<tr><td>Sophie Laurent</td><td>27 nov → 1 dic · 4 n.</td><td>Airbnb</td><td class="n">400,00 €</td><td class="n">−58,00 €</td></tr>
+</table></div>
+<h2>Le spese</h2><table><tr class=""><td>18 nov · Lampadina e batterie telecomando</td><td class="n">12,50 €</td></tr></table>
+
+<button type="button" onclick="print()">Salva in PDF o stampa</button>
+</main></body></html>
