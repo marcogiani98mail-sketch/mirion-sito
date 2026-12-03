@@ -36,9 +36,9 @@ p { margin: 0; }
 
 /* i settori */
 .settori { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 22px; }
-.settori button { font: 600 .92rem/1 var(--corpo); color: var(--testo-2); padding: .8em 1.1em; border-radius: 99px; cursor: pointer;
+.settori button, .settori a { text-decoration: none; display: inline-block; font: 600 .92rem/1 var(--corpo); color: var(--testo-2); padding: .8em 1.1em; border-radius: 99px; cursor: pointer;
   background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
-.settori button[aria-pressed="true"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.settori button[aria-pressed="true"], .settori a[aria-current="page"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
 
 /* il contatore */
 .contatore { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
