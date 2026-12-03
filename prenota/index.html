@@ -38,6 +38,11 @@
   <h2 class="titoletto">Scegli il pacchetto</h2>
   <div class="pacchetti" id="pacchetti" role="group" aria-label="Pacchetti"></div>
   <div class="chiaro vetro" id="chiaro"></div>
+  <div class="chiaro vetro promesse-prenota" aria-label="Le nostre promesse">
+    <span><b>Rispondiamo noi.</b> Ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui.</span>
+    <span><b>Prezzo bloccato 12 mesi.</b> Il prezzo che firmi resta quello per un anno intero, senza aumenti al rinnovo.</span>
+    <span><b>Installiamo noi, in un giorno.</b> Colleghiamo i calendari, scriviamo con te i messaggi per gli ospiti, proviamo insieme la prima schedina.</span>
+  </div>
 
   <section class="modulo" id="modulo">
     <div class="riepilogo vetro">
@@ -89,6 +94,7 @@
   var settore = q.get('n') && NOMI[q.get('n')] ? q.get('n') : (PREFISSI[tessera.slice(0, 2)] || 'bb');
   var pacchetto = ['base', 'ia', 'agenti'].indexOf(q.get('p')) >= 0 ? q.get('p') : 'ia';
   var dati = null;
+  var ENTRO = new Date().toISOString().slice(0, 10) <= '2026-12-31';
   var $ = function (id) { return document.getElementById(id); };
   var euro = function (n) { return n.toLocaleString('it-IT') + ' €'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -110,7 +116,7 @@
         '<div class="posti" aria-hidden="true">' + quadratini(s.alpha.posti, s.alpha.presi) + '</div>' +
         '<p class="conto"><b>' + s.alpha.liberi + '</b> ' + (s.alpha.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + s.alpha.posti + '</p></div>' +
       '<div class="fase vetro ' + (f === 'beta' ? 'attiva' : 'chiusa') + '"><span class="tag">Beta · ' + esc(NOMI[settore]) + '</span><h2>' + (s.beta.aperta ? (s.beta.liberi ? 'Aperta' : 'Beta al completo') : 'Si apre quando l\'Alpha è piena') + '</h2>' +
-        '<p class="cosa"><b>Parte dal 18 gennaio 2027.</b> Avvio scontato, il primo mese di prova gratis, poi il canone.</p>' +
+        '<p class="cosa"><b>Parte dal 18 gennaio 2027.</b> ' + (ENTRO ? 'Nessun costo di avvio se prenoti entro il 31 dicembre' : 'Paghi l\'avvio quando installiamo') + ', il primo mese di prova gratis, poi il canone.</p>' +
         '<div class="posti" aria-hidden="true">' + quadratini(s.beta.posti, s.beta.presi) + '</div>' +
         '<p class="conto"><b>' + s.beta.liberi + '</b> ' + (s.beta.liberi === 1 ? 'posto' : 'posti') + ' su ' + s.beta.posti + (s.beta.aperta ? '' : ', ancora chiusi') + '</p></div>';
 
@@ -119,7 +125,7 @@
       if (f === 'alpha') h = '<span class="valore">Valore <s>' + euro(x.canone) + '/mese + ' + euro(x.avvio) + ' di avvio</s></span>' +
         '<span class="per-te">0 € <small>fino al 31 marzo 2027</small></span>' +
         '<span class="dopo">Dal 1° aprile 2027: <b>' + euro(x.alpha.canoneDopo) + '/mese</b> per 12 mesi, poi ' + euro(x.canone) + '/mese. Puoi disdire prima, senza costi.</span>';
-      else if (f === 'beta') h = '<span class="valore">Avvio <s>' + euro(x.avvio) + '</s> · ' + Math.round(x.beta.scontoAvvio * 100) + '% di sconto' + (x.beta.scontoFinoAl ? ' fino al 31 dicembre' : '') + '</span>' +
+      else if (f === 'beta') h = (x.beta.scontoAvvio ? '<span class="valore">Avvio <s>' + euro(x.avvio) + '</s>' + (x.beta.scontoFinoAl ? ' · se prenoti entro il 31 dicembre' : '') + '</span>' : '') +
         '<span class="per-te">' + euro(x.beta.avvio) + ' <small>di avvio</small></span>' +
         '<span class="dopo">Il primo mese di prova è gratis, poi <b>' + euro(x.canone) + '/mese</b>.</span>';
       else h = '<span class="per-te">' + euro(x.canone) + ' <small>/mese</small></span><span class="valore">Avvio ' + euro(x.avvio) + '</span>' +
@@ -131,7 +137,7 @@
     $('chiaro').innerHTML = f === 'alpha'
       ? '<span><b>Dopo l\'Alpha c\'è un canone mensile.</b> Dal 1° aprile 2027 il pacchetto ' + esc(x.nome) + ' costa ' + euro(x.alpha.canoneDopo) + '/mese per 12 mesi, poi ' + euro(x.canone) + '/mese. Il canone parte da solo, ma puoi disdire prima del 1° aprile senza costi: te lo ricordiamo a inizio marzo.</span><span>I messaggi WhatsApp e l\'IA sono inclusi fino a un tetto mensile; oltre, te lo diciamo prima.</span>'
       : f === 'beta'
-        ? '<span><b>La Beta è il prodotto vero, a pagamento.</b> Paghi l\'avvio scontato quando installiamo, il primo mese è di prova gratis, poi ' + euro(x.canone) + '/mese.</span><span>Lo sconto sull\'avvio è del 50% per chi prenota entro il 31 dicembre 2026, poi del 30%.</span>'
+        ? '<span><b>La Beta è il prodotto vero, a pagamento.</b> ' + (x.beta.avvio ? 'Paghi l\'avvio quando installiamo, ' : 'Installiamo noi senza costo di avvio, ') + 'il primo mese è di prova gratis, poi ' + euro(x.canone) + '/mese.</span><span>Chi prenota entro il 31 dicembre 2026 non paga l\'avvio; dal 1° gennaio l\'avvio è di ' + euro(x.avvio) + '.</span>'
         : '<span><b>Lista d\'attesa.</b> Prenotare non ti impegna: se si libera un posto ti chiamiamo, e decidi allora.</span>';
 
     $('riepilogo').innerHTML = '<dt>Settore</dt><dd>' + esc(NOMI[settore]) + '</dd><dt>Pacchetto</dt><dd>' + esc(x.nome) + '</dd>' +

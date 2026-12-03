@@ -168,6 +168,14 @@ section.blocco { padding: 84px 0; }
 .vantaggi ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; color: var(--testo-2); }
 .vantaggi li { display: flex; gap: 10px; }
 .vantaggi li::before { content: "✦"; color: var(--arancio); }
+/* le promesse */
+.promesse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.promessa { padding: 26px 24px; }
+.promessa .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--viola) 24%, transparent); }
+.promessa .ic svg { width: 24px; height: 24px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.promessa h3 { font-size: 1.25rem; margin: 18px 0 8px; letter-spacing: -.02em; }
+.promessa p { color: var(--testo-2); font-size: .95rem; }
+@media (max-width: 900px) { .promesse { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .passi { grid-template-columns: repeat(2, 1fr); } .vantaggi { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .passi { grid-template-columns: 1fr; } .vantaggi ul { grid-template-columns: 1fr; } }
 
@@ -261,6 +269,8 @@ footer .privacy { max-width: 44rem; }
   <symbol id="i-gestionale" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M9 9v11M12 13h5.5M12 16.5h3.5"/></symbol>
   <symbol id="i-operativo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/></symbol>
   <symbol id="i-task" viewBox="0 0 24 24"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h6"/></symbol>
+  <symbol id="i-voce" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-8l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-giorno" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-app" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
   <symbol id="i-sito" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></symbol>
   <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
@@ -336,6 +346,20 @@ footer .privacy { max-width: 44rem; }
           <div class="esempio vetro"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>Collegamenti e IA</b><small>i programmi che usi già si parlano; l'IA prepara, tu approvi</small></div><span class="su">su misura</span></div>
         </div>
         <p class="decidi"><b>Campi, schermate, nomi, colori, logo:</b> decidi tu. Si può usare anche senza IA: lei aiuta, non è indispensabile.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blocco" id="promesse">
+    <div class="contenitore">
+      <div class="appare">
+        <p class="occhiello">Le nostre promesse</p>
+        <h2>Tre cose che <span class="sfuma">ti promettiamo.</span></h2>
+      </div>
+      <div class="promesse">
+        <div class="promessa vetro appare"><div class="ic"><svg><use href="#i-voce"/></svg></div><h3>Rispondiamo noi</h3><p>Niente centralini e niente risposte automatiche: ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui, e se serve passiamo.</p></div>
+        <div class="promessa vetro appare"><div class="ic"><svg><use href="#i-lucchetto"/></svg></div><h3>Prezzo bloccato 12 mesi</h3><p>Il prezzo che firmi resta quello per un anno intero. Nessun aumento a sorpresa al rinnovo.</p></div>
+        <div class="promessa vetro appare"><div class="ic"><svg><use href="#i-giorno"/></svg></div><h3>Installiamo noi, in un giorno</h3><p>Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro. Tu non configuri niente.</p></div>
       </div>
     </div>
   </section>
