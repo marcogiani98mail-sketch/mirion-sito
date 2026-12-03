@@ -47,7 +47,8 @@ export function premio (c, liv = 1) {
   const [, canone, avvio] = PACCHETTI[c.pacchetto] ?? PACCHETTI.ia, [qa, qc] = QUOTE[liv] ?? QUOTE[1]
   const a = c.avvio === 'entro31' ? 30 : c.avvio === 'alpha' ? 0 : avvio * qa
   const m = mesi(c.pagaDal)
-  return { maturato: a + canone * qc * m, avanti: canone * qc * (12 - m), mesi: m }
+  // l'avvio matura dopo il primo mese di canone pagato (ricerca 3-12)
+  return { maturato: (m >= 1 ? a : 0) + canone * qc * m, avanti: canone * qc * (12 - m), mesi: m }
 }
 export function conti (x) {
   const p = (x.portati ?? []).map(c => premio(c, x.livello ?? 1))
@@ -153,7 +154,8 @@ function elenco (h, ic, ridisegna) {
     h('div', { class: 'come' }, h('b', {}, 'Le regole in breve'), h('ol', {},
       h('li', {}, 'Il 20% dell\'avvio e il 10% del canone per 12 mesi, solo sui clienti che pagano. Chi prenota entro il 31-12 non paga l\'avvio: 30 € fissi al posto del 20%.'),
       h('li', {}, 'Oppure, per chi ha un\'attività: dopo 2-3 clienti paganti, Mirion base senza canone (solo funzioni che esistono già).'),
-      h('li', {}, 'Si paga da gennaio 2027, con la P.IVA: ricevuta di prestazione occasionale e accordo semplice firmato prima.'),
+      h('li', {}, 'Si paga da gennaio 2027, con la P.IVA: ricevuta di prestazione occasionale e accordo semplice firmato prima. Il premio dell\'avvio matura dopo il primo mese di canone pagato; si paga quando i premi arrivano a 25 €.'),
+      h('li', {}, 'Se il lavoro diventa continuo (Venditore, Responsabile) o supera i 5.000 € l\'anno: accordo nuovo e, se serve, P.IVA del venditore (vedi «Ricerca segnalatori» e Punti legali).'),
       h('li', {}, 'Sono condizioni di lancio (Marco, 3-12): valgono fino al 31-3-2027, fine dell\'Alpha; poi possono cambiare, per tutti i livelli, con avviso. I premi già maturati restano.'),
       h('li', {}, 'Venditore e Responsabile di zona: 30% dell\'avvio + 15% del canone; il Responsabile anche il 5% del canone dei clienti della zona. Chi sale entro il 31-3-2027 tiene le sue condizioni almeno fino al 31-3-2028.'),
       h('li', {}, 'Tutti stanno sotto Sava, capo dell\'area commerciale: lui sale man mano che salgono i suoi. Premi solo su clienti che pagano, mai per aver fatto entrare qualcuno.'),
