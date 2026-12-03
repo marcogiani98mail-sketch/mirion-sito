@@ -4,3 +4,6 @@ Disallow: /grazie.html
 Disallow: /fit/grazie.html
 
 Sitemap: https://mirionsoftware.com/sitemap.xml
+Disallow: /demo/giri/
+Disallow: /demo/monterosa/
+Disallow: /demo/uno-case/
