@@ -196,6 +196,36 @@ function elenco (h, ic, ridisegna) {
     h('p', { class: 'piede' }, 'Le richieste arrivano da mirionsoftware.com/segnalatori/ (non è in home: il link si dà a voce). Col codice il segnalatore vede solo la sua scheda, senza le tue note. I premi qui sono un conto indicativo; quello che vale è l\'accordo firmato.'))
 }
 
+// i progressi di un segnalatore, come il trainer vede i suoi clienti in Mirion Fit (Marco, 3-12 21:44: «Sava può vederli tutto
+// come in Mirion Fit e Trainer, con dove fanno i progressi»): il percorso delle persone portate, gli ultimi 6 mesi (persone portate
+// e premi maturati mese per mese), quanto manca al livello dopo e l'ultima volta che si è mosso.
+const ORDINE = ['contatto', 'demo', 'prenotato', 'pagante']
+function sei () { const d = new Date(), l = []; for (let i = 5; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); l.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`) } return l }
+const NOMI_MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
+function progressi (h, x) {
+  const ps = x.portati ?? [], liv = x.livello ?? 1, [qa, qc] = QUOTE[liv] ?? QUOTE[1], mesiL = sei()
+  const passo = ORDINE.map((st, i) => ps.filter(p => ORDINE.indexOf(p.stato) >= i).length)
+  const portatiMese = mesiL.map(m => ps.filter(p => (p.dal ?? '').slice(0, 7) === m).length)
+  const premiMese = mesiL.map(m => ps.filter(p => p.stato === 'pagante' && /^\d{4}-\d{2}$/.test(p.pagaDal ?? '')).reduce((t, p) => {
+    const [, canone, avvio] = PACCHETTI[p.pacchetto] ?? PACCHETTI.ia, [a1, m1] = p.pagaDal.split('-').map(Number), [a2, m2] = m.split('-').map(Number), n = (a2 - a1) * 12 + m2 - m1
+    if (n < 0 || n > 11) return t
+    return t + canone * qc + (n === 0 ? (p.avvio === 'entro31' ? 30 : p.avvio === 'alpha' ? 0 : avvio * qa) : 0)
+  }, 0))
+  const maxP = Math.max(1, ...portatiMese), maxE = Math.max(1, ...premiMese)
+  const paganti = passo[3], serve = liv === 1 ? 3 : liv === 2 ? 10 : 0
+  const ultima = ps.map(p => p.dal ?? '').sort().pop()
+  const barre = (vals, max, fmt) => h('div', { class: 'mesi' }, vals.map((v, i) => h('div', { class: 'mese' },
+    h('small', {}, fmt(v)), h('i', { style: `height: ${Math.round(v / max * 100)}%` }), h('span', {}, NOMI_MESI[Number(mesiL[i].slice(5)) - 1]))))
+  return h('section', { class: 'blocco' }, h('h3', {}, 'I suoi progressi'),
+    h('div', { class: 'percorso' }, ['Link girato', 'Ha visto la demo', 'Ha prenotato', 'Paga'].map((t, i) => h('div', { class: 'tappa' }, h('b', {}, passo[i]), h('small', {}, t)))),
+    h('div', { class: 'due' },
+      h('div', {}, h('p', { class: 'tenue', style: 'margin: 10px 0 4px' }, 'Persone portate, mese per mese'), barre(portatiMese, maxP, v => v || '')),
+      h('div', {}, h('p', { class: 'tenue', style: 'margin: 10px 0 4px' }, 'Premi maturati, mese per mese'), barre(premiMese, maxE, v => v ? Math.round(v) + ' €' : ''))),
+    serve ? h('div', {}, h('p', { class: 'tenue', style: 'margin: 12px 0 4px' }, `Verso ${LIVELLI[liv].nome}: ${paganti} clienti paganti su ${serve}${liv === 1 ? (x.giornata ? ', giornata di demo fatta' : ', manca la giornata di demo') : ''}`),
+      h('div', { class: 'barra-liv' }, h('i', { style: `width: ${Math.min(100, paganti / serve * 100)}%` }))) : h('p', { class: 'tenue', style: 'margin: 12px 0 0' }, 'È al livello più alto.'),
+    h('p', { class: 'tenue', style: 'margin: 10px 0 0; font-size: 14px' }, ultima ? `L'ultima persona portata: il ${ultima.split('-').reverse().join('-')}.` : 'Non ha ancora portato nessuno: magari una telefonata per aiutarlo a partire.'))
+}
+
 function scheda (h, ic, k, ridisegna) {
   const x = S[k], c = conti(x), p = pronto(x), liv = x.livello ?? 1
   const set = o => metti(k, o, ridisegna)
@@ -213,6 +243,7 @@ function scheda (h, ic, k, ridisegna) {
       h('div', { class: 'contatore' }, h('b', {}, c.paganti), h('small', {}, 'clienti paganti')),
       h('div', { class: 'contatore' }, h('b', {}, euro(c.maturato)), h('small', {}, 'maturati finora')),
       h('div', { class: 'contatore' }, h('b', {}, euro(c.avanti)), h('small', {}, 'ancora da maturare'))),
+    progressi(h, x),
     x.scelta === 'mirion' ? h('p', { class: 'tenue' }, c.paganti >= 2 ? 'Ha scelto Mirion base senza canone per la sua attività: con ' + c.paganti + ' clienti paganti ci siamo (decide Marco fra 2 e 3).' : 'Ha scelto Mirion base senza canone: arriva dopo 2-3 clienti paganti.') : null,
     h('section', { class: 'blocco' }, h('h3', {}, 'Per conoscerlo'),
       h('div', { class: 'due' },
