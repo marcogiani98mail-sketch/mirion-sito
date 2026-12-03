@@ -104,6 +104,26 @@ section.blocco > p { color: var(--testo-2); margin-top: 8px; max-width: 44rem; }
 .regole b { color: var(--testo); }
 footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenue); font-size: .85rem; padding: 22px 0 calc(28px + env(safe-area-inset-bottom, 0px)); }
 [hidden] { display: none !important; }
+.consenso.mostra { margin-top: 14px; }
+.classifica { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.classifica li { display: grid; grid-template-columns: auto minmax(0, 1fr) repeat(3, auto); gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.classifica li.io { border-color: var(--viola); background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 22%, var(--carta)), var(--carta)); }
+.classifica .pos { font: 800 1.2rem var(--titoli); color: var(--lilla); min-width: 1.4em; text-align: center; }
+.classifica b { font: 700 1rem/1.2 var(--titoli); }
+.classifica small { display: block; color: var(--tenue); font-size: .8rem; }
+.classifica .n { text-align: center; min-width: 52px; }
+.classifica .soldi b { color: var(--lilla); }
+.scrivi { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 14px; padding: 0; }
+.scrivi textarea { resize: vertical; min-height: 48px; }
+.scrivi button { height: 48px; align-self: end; padding: 0 1.2rem; border-radius: 12px; border: 0; cursor: pointer; font: 700 .95rem var(--corpo); color: #1a0f1c; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.messaggi { display: grid; gap: 8px; margin-top: 12px; }
+.msg { padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.msg.mio { border-color: color-mix(in srgb, var(--viola) 60%, transparent); }
+.msg.leo { border-color: color-mix(in srgb, var(--arancio) 55%, transparent); }
+.msg .chi { display: flex; gap: 8px; align-items: baseline; }
+.msg .chi small { color: var(--tenue); font-size: .8rem; }
+.msg p { margin: 4px 0 0; color: var(--testo-2); white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .classifica li { grid-template-columns: auto minmax(0, 1fr) auto auto; } .classifica .n:nth-of-type(3) { display: none; } }
 @media (max-width: 820px) { .passi3, .livelli3 { grid-template-columns: 1fr; } .numeri { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) {
   section.blocco { padding: 20px 18px; }
@@ -158,6 +178,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
           <div class="scelte" id="conosce"><button type="button">Host di B&amp;B</button><button type="button">Case vacanza e Airbnb</button><button type="button">Chi fa pulizie e check-in</button><button type="button">Chi gestisce case per altri</button><button type="button">Altro</button></div></div>
         <label class="campo"><span>Come ci hai conosciuto <em>(se vuoi)</em></span><input type="text" name="come" maxlength="80" placeholder="Es. tramite Sava"></label>
         <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+        <label class="consenso"><input type="checkbox" name="squadra"><span>Se entro, va bene che gli altri della squadra vedano il mio nome corto, la zona, il livello e quanto guadagno (mai i nomi dei miei clienti). <i>Facoltativo, si cambia quando si vuole.</i></span></label>
         <label class="consenso"><input type="checkbox" name="consenso" required><span>Va bene che Mirion usi questi dati solo per richiamarmi e, se ci accordiamo, per il mio codice e i premi. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
         <p class="stato" id="stato" aria-live="polite"></p>
         <button class="tasto" type="submit" id="invia">Manda la richiesta</button>
@@ -184,6 +205,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
     <nav class="schede" role="tablist" id="schede">
       <button type="button" role="tab" data-v="oggi">Oggi</button>
       <button type="button" role="tab" data-v="persone">Persone</button>
+      <button type="button" role="tab" data-v="squadra">Squadra</button>
       <button type="button" role="tab" data-v="regole">Regole</button>
     </nav>
 
@@ -225,6 +247,24 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       </section>
     </div>
 
+
+    <div data-vista="squadra" hidden>
+      <section class="blocco vetro">
+        <h2>La squadra</h2>
+        <p>Tutti quelli che portano clienti a Mirion, con Leonardo. Qui vi scrivete, vi date consigli e vedete come sta andando ognuno.</p>
+        <label class="consenso mostra"><input type="checkbox" id="visibile"><span><b>Mostra i miei numeri alla squadra</b>: il mio nome corto, la zona, il livello, quante persone ho portato, quanti pagano e quanto ho maturato. Mai i nomi dei miei clienti. Puoi toglierlo quando vuoi.</span></label>
+        <div id="classifica"></div>
+      </section>
+      <section class="blocco vetro">
+        <h2>La bacheca</h2>
+        <form class="scrivi" id="scrivi" novalidate>
+          <textarea name="testo" rows="2" maxlength="500" placeholder="Scrivi alla squadra (niente dati dei clienti)" aria-label="Messaggio alla squadra"></textarea>
+          <button type="submit">Manda</button>
+        </form>
+        <p class="stato" id="stato-squadra" aria-live="polite" style="margin-top:8px"></p>
+        <div class="messaggi" id="messaggi"></div>
+      </section>
+    </div>
 
     <div data-vista="regole" hidden>
       <section class="blocco vetro">
@@ -326,7 +366,7 @@ $('form').addEventListener('submit', e => {
   if (!f.nome.value.trim() || !f.zona.value.trim() || !f.telefono.value.trim()) { stato.className = 'stato errore'; stato.textContent = 'Scrivi nome, zona e telefono.'; return }
   if (!f.consenso.checked) { stato.className = 'stato errore'; stato.textContent = 'Serve il consenso per poterti richiamare.'; return }
   $('invia').disabled = true; stato.className = 'stato'; stato.textContent = 'Mando la richiesta…'
-  chiama('/segnalatore/richiesta', { nome: f.nome.value, zona: f.zona.value, telefono: f.telefono.value, mail: f.mail.value, lavoro: f.lavoro.value, conosce, come: f.come.value, sito: f.sito.value, consenso: true })
+  chiama('/segnalatore/richiesta', { nome: f.nome.value, zona: f.zona.value, telefono: f.telefono.value, mail: f.mail.value, lavoro: f.lavoro.value, conosce, come: f.come.value, sito: f.sito.value, squadra: f.squadra.checked, consenso: true })
     .then(() => { $('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Richiesta mandata <span class="sfuma">✦</span></b><p>Ti chiama Leonardo nei prossimi giorni per conoscerci. Se ci accordiamo, ti dà il tuo codice per entrare nella tua pagina.</p></div>'; $('fatto').focus() })
     .catch(err => {
       stato.className = 'stato errore'; $('invia').disabled = false
@@ -364,10 +404,37 @@ function vai (v) {
   for (const d of document.querySelectorAll('[data-vista]')) d.hidden = d.getAttribute('data-vista') !== v
   for (const b of document.querySelectorAll('#schede button')) b.setAttribute('aria-selected', String(b.getAttribute('data-v') === v))
   history.replaceState(null, '', '#' + v)
-  if (v === 'oggi') oggi(); if (v === 'persone') persone()
+  if (v === 'oggi') oggi(); if (v === 'persone') persone(); if (v === 'squadra') squadra()
   window.scrollTo(0, 0)
 }
 $('schede').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) vai(b.getAttribute('data-v')) })
+
+// la squadra (Marco, 3-12 21:40: «qualcosa con cui possono comunicare e vedere i dati degli altri e quanto guadagnano»): la classifica
+// c'è solo per chi mostra i suoi numeri (reciproco), la bacheca per tutti; il server non manda mai i nomi dei clienti
+let SQ = null
+const quando = t => { const d = new Date(t), o = new Date(); return d.toDateString() === o.toDateString() ? 'oggi alle ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) }
+function disegnaSquadra () {
+  if (!SQ) return
+  $('visibile').checked = SQ.visibile
+  $('classifica').innerHTML = !SQ.visibile ? '<p class="vuoto">Per vedere i numeri degli altri, mostra anche i tuoi: è uno scambio alla pari.</p>'
+    : SQ.classifica.length ? '<ol class="classifica">' + SQ.classifica.map((c, i) => `<li class="${c.io ? 'io' : ''}"><span class="pos">${i + 1}</span><div><b>${esc(c.nome)}${c.io ? ' <small>(tu)</small>' : ''}</b><small>${esc(c.zona)} · ${esc(LIVELLI[c.livello - 1] ?? '')}</small></div><div class="n"><b>${c.paganti}</b><small>pagano</small></div><div class="n"><b>${c.portati}</b><small>portati</small></div><div class="n soldi"><b>${euro(c.premi)}</b><small>maturati</small></div></li>`).join('') + '</ol>'
+    : '<p class="vuoto">Ancora nessuno.</p>'
+  $('messaggi').innerHTML = SQ.messaggi.length ? SQ.messaggi.map(m => `<div class="msg${m.mio ? ' mio' : ''}${m.da === 'Leonardo' ? ' leo' : ''}"><div class="chi"><b>${esc(m.da)}</b><small>${quando(m.quando)}</small></div><p>${esc(m.testo)}</p></div>`).join('')
+    : '<p class="vuoto">Nessun messaggio. Scrivi tu il primo.</p>'
+}
+function squadra () {
+  disegnaSquadra()
+  chiama('/segnalatore/squadra').then(d => { SQ = d; disegnaSquadra() }).catch(err => { const st = $('stato-squadra'); st.className = 'stato errore'; st.textContent = spiega(err) })
+}
+$('visibile').addEventListener('change', e => {
+  const st = $('stato-squadra'); st.className = 'stato'; st.textContent = ''
+  chiama('/segnalatore/visibile', { visibile: e.target.checked }).then(d => { SQ = d; disegnaSquadra() }).catch(err => { e.target.checked = !e.target.checked; st.className = 'stato errore'; st.textContent = spiega(err) })
+})
+$('scrivi').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, st = $('stato-squadra'), t = f.testo.value.trim(); if (!t) return
+  st.className = 'stato'; st.textContent = 'Lo mando…'
+  chiama('/segnalatore/scrivi', { testo: t }).then(d => { SQ = d; f.reset(); st.textContent = ''; disegnaSquadra() }).catch(err => { st.className = 'stato errore'; st.textContent = spiega(err) })
+})
 
 // il premio di una persona che paga: avvio (20%, 30 € fissi se ha prenotato entro il 31-12, niente per l'Alpha) + 10% del canone per i mesi pagati, al massimo 12
 const mesiDa = dal => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number), d = new Date(); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }

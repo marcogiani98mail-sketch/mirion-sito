@@ -21,6 +21,29 @@ try { RIC = JSON.parse(localStorage.getItem(MEMO_R)) ?? {} } catch {}
 const scriviR = () => { try { localStorage.setItem(MEMO_R, JSON.stringify(RIC)) } catch {} }
 registra('r', { leggi: () => RIC, metti: (id, v) => { if (v == null) delete RIC[id]; else RIC[id] = v }, salva: scriviR, daCopia: d => d[MEMO_R] ?? {} })
 
+// 3-12 21:40 (Marco: «qualcosa con cui possono comunicare e vedere i dati degli altri e quanto guadagnano»): la bacheca della squadra,
+// voci «m:…» del server. Scrivono i segnalatori dalla loro pagina e Sava qui (firma «Leonardo»); Sava può togliere un messaggio.
+const MEMO_M = 'mirion-demo:segnalatori-bacheca'
+let MSG = {}
+try { MSG = JSON.parse(localStorage.getItem(MEMO_M)) ?? {} } catch {}
+const scriviM = () => { try { localStorage.setItem(MEMO_M, JSON.stringify(MSG)) } catch {} }
+registra('m', { leggi: () => MSG, metti: (id, v) => { if (v == null) delete MSG[id]; else MSG[id] = v }, salva: scriviM, daCopia: d => d[MEMO_M] ?? {} })
+let TOGLI_M = null
+function bacheca (h, ridisegna) {
+  const m = Object.entries(MSG).sort((a, b) => (b[1].quando ?? '').localeCompare(a[1].quando ?? '')).slice(0, 40)
+  return h('section', { class: 'blocco', style: 'margin-top: 16px' }, h('h3', {}, `La bacheca della squadra (${Object.keys(MSG).length})`),
+    h('p', { class: 'tenue', style: 'margin: 0 0 8px' }, 'La vedono tutti i segnalatori con il codice. Tu scrivi come «Leonardo». Togli quello che non va (dati di clienti, toni sbagliati).'),
+    h('form', { class: 'form-ig', onsubmit: e => {
+      e.preventDefault(); const t = e.target.testo.value.trim(); if (!t) return
+      MSG['m' + Date.now().toString(36)] = { da: 'Leonardo', codice: 'sava', testo: t.slice(0, 500), quando: new Date().toISOString() }
+      scriviM(); cambiato(); ridisegna()
+    } }, h('input', { name: 'testo', placeholder: 'Scrivi alla squadra come Leonardo', maxlength: 500 }), h('button', { type: 'submit', class: 'chip si' }, 'Manda')),
+    m.length ? h('div', { class: 'righe' }, m.map(([k, x]) => h('div', { class: 'riga chiamata' },
+      h('span', { class: 'testo' }, h('b', {}, `${x.da} · ${(x.quando ?? '').slice(0, 16).replace('T', ' ')}`), h('small', {}, x.testo)),
+      h('div', { class: 'azioni' }, h('button', { type: 'button', class: 'chip annulla', onclick: () => { if (TOGLI_M === k) { TOGLI_M = null; delete MSG[k]; scriviM(); cambiato(); ridisegna() } else { TOGLI_M = k; ridisegna() } } }, TOGLI_M === k ? 'Tocca ancora: togli' : 'Togli')))))
+      : h('p', { class: 'tenue' }, 'Nessun messaggio per ora.'))
+}
+
 const oggi = () => new Date().toISOString().slice(0, 10)
 const id = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
 const enc = encodeURIComponent
@@ -114,12 +137,12 @@ function richieste (h, ridisegna) {
   return h('section', { class: 'blocco', style: 'margin-top: 16px' }, h('h3', {}, `Richieste dal sito (${r.length})`),
     h('p', { class: 'tenue', style: 'margin: 0 0 8px' }, 'Chiamale, conoscile, firmate l\'accordo; poi «Accetta» con un codice SG libero (lista nel cervello, «Segnalatori»).'),
     h('div', { class: 'righe' }, r.map(([k, x]) => h('div', { class: 'riga chiamata' },
-      h('span', { class: 'testo' }, h('b', {}, `${x.nome} · ${x.zona}`), h('small', {}, [x.telefono, x.mail, x.lavoro, x.conosce?.length ? 'conosce: ' + x.conosce.join(', ') : '', x.come ? 'ci ha conosciuto: ' + x.come : '', 'il ' + (x.quando ?? '').split('-').reverse().join('-')].filter(Boolean).join(' · '))),
+      h('span', { class: 'testo' }, h('b', {}, `${x.nome} · ${x.zona}`), h('small', {}, [x.telefono, x.mail, x.lavoro, x.conosce?.length ? 'conosce: ' + x.conosce.join(', ') : '', x.come ? 'ci ha conosciuto: ' + x.come : '', x.squadra ? 'numeri visibili alla squadra: sì' : '', 'il ' + (x.quando ?? '').split('-').reverse().join('-')].filter(Boolean).join(' · '))),
       ACCETTA === k ? h('form', { class: 'azioni', onsubmit: e => {
         e.preventDefault(); const c = e.target.codice.value.trim().toUpperCase()
         if (!/^SG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c) || usati.has(c)) { e.target.codice.setCustomValidity('Un codice SG libero'); e.target.codice.reportValidity(); return }
         const id2 = id(x.nome + '-' + x.zona)
-        S[id2] = { nome: x.nome, zona: x.zona, codice: c, recapito: [x.telefono, x.mail].filter(Boolean).join(' · '), livello: 1, settori: [], note: [x.lavoro, x.come].filter(Boolean).join('. '), portati: [], dal: oggi(), quando: oggi() }
+        S[id2] = { nome: x.nome, zona: x.zona, codice: c, recapito: [x.telefono, x.mail].filter(Boolean).join(' · '), livello: 1, visibile: !!x.squadra, settori: [], note: [x.lavoro, x.come].filter(Boolean).join('. '), portati: [], dal: oggi(), quando: oggi() }
         delete RIC[k]; ACCETTA = null; scriviR(); salva(); location.hash = '#sg/' + id2
       } }, h('input', { name: 'codice', placeholder: 'SG-XXXX-XXXX', maxlength: 14, oninput: e => e.target.setCustomValidity('') }), h('button', { type: 'submit', class: 'chip si' }, 'Dai il codice'), h('button', { type: 'button', class: 'chip', onclick: () => { ACCETTA = null; ridisegna() } }, 'Lascia'))
         : h('div', { class: 'azioni' },
@@ -151,6 +174,7 @@ function elenco (h, ic, ridisegna) {
       h('div', { class: 'contatore' }, h('b', {}, tot.pg), h('small', {}, 'clienti paganti')),
       h('div', { class: 'contatore' }, h('b', {}, euro(tot.m)), h('small', {}, 'premi maturati'))),
     squadra(h),
+    bacheca(h, ridisegna),
     h('div', { class: 'come' }, h('b', {}, 'Le regole in breve'), h('ol', {},
       h('li', {}, 'Il 20% dell\'avvio e il 10% del canone per 12 mesi, solo sui clienti che pagano. Chi prenota entro il 31-12 non paga l\'avvio: 30 € fissi al posto del 20%.'),
       h('li', {}, 'Oppure, per chi ha un\'attività: dopo 2-3 clienti paganti, Mirion base senza canone (solo funzioni che esistono già).'),
@@ -204,6 +228,7 @@ function scheda (h, ic, k, ridisegna) {
       h('div', { class: 'chips', style: 'margin-top: 10px' },
         h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!x.accordo), onclick: () => set({ accordo: !x.accordo }) }, 'Accordo firmato'),
         h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!x.giornata), onclick: () => set({ giornata: !x.giornata }) }, 'Giornata di demo con Sava')),
+      h('p', { class: 'tenue', style: 'margin: 6px 0 0; font-size: 14px' }, x.visibile ? 'Mostra i suoi numeri alla squadra (lo decide lui dalla sua pagina).' : 'Non mostra i suoi numeri alla squadra (lo decide lui dalla sua pagina).'),
       livelli(h, liv)),
     h('section', { class: 'blocco' }, h('h3', {}, 'Contatti portati'),
       (x.portati ?? []).length ? h('div', { class: 'righe' }, x.portati.map((y, i) => { const pr = premio(y, x.livello ?? 1)
