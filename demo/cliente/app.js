@@ -12,8 +12,9 @@ import BE from './be.js'
 import PA from './pa.js'
 import GA from './ga.js'
 import AB from './ab.js'
+import IM from './im.js'
 
-const SETTORI = { bb: BB, ab: AB, ar: AR, be: BE, pa: PA, ga: GA }
+const SETTORI = { bb: BB, ab: AB, ar: AR, be: BE, pa: PA, ga: GA, im: IM }
 const Q = new URLSearchParams(location.search)
 const K = SETTORI[Q.get('n')] ? Q.get('n') : 'bb'
 const SET = SETTORI[K]
@@ -156,7 +157,7 @@ const API = { h, ic, A, S: () => S, cambia, salva, disegna: () => disegna(), avv
 // Fuori dalla demo del gestionale (che ha già la sua guida) ogni app è una demo a sé: la guida segue le schede, in ogni passo dice
 // cosa provare, alla fine porta al sito per prenotare il posto o chiedere l'invito.
 // le pagine Prenota per settore del sito (3-12 sera, con il thread della ricerca B&B): /prenota/<settore>/
-const SITO = { bb: 'bb', ab: 'bb', ar: 'artigiani', be: 'estetica', pa: 'palestre', ga: 'guide' }
+const SITO = { bb: 'bb', ab: 'bb', ar: 'artigiani', be: 'estetica', pa: 'palestre', ga: 'guide', im: 'immobiliare' }
 const PRENOTA = `https://mirionsoftware.com/prenota/${SITO[K]}/`
 const GUIDA = DENTRO ? [] : [...SET.guida, { t: 'Un\'app così per i vostri clienti', d: `Con il nome della vostra attività e collegata al vostro Mirion: quello che fanno i clienti arriva da solo, senza ricopiare niente. Si installa dal browser, senza store.`, fine: true }]
 function vaiPasso (n) {
@@ -216,7 +217,7 @@ function disegna () {
   const nuovo = document.querySelector('.corpo'); if (nuovo && corpo) nuovo.scrollTop = su
 }
 function didascalia () {
-  const nomi = { bb: 'B&B', ab: 'Airbnb', ar: 'Idraulici ed elettricisti', be: 'Estetica e parrucchieri', pa: 'Palestre', ga: 'Guide alpine' }
+  const nomi = { bb: 'B&B', ab: 'Airbnb', ar: 'Idraulici ed elettricisti', be: 'Estetica e parrucchieri', pa: 'Palestre', ga: 'Guide alpine', im: 'Immobiliare' }
   return h('div', { class: 'didascalia' }, h('p', { class: 'sopra' }, 'L\'app dei vostri clienti'),
     h('h1', {}, SET.titolo), h('p', {}, SET.spiega),
     h('p', { style: { fontSize: '13px' } }, 'Con il nome della vostra attività, nello stile di Mirion. Si installa dal browser, senza store. Dati inventati: si può toccare tutto.'),
