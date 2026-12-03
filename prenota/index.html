@@ -91,7 +91,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
   // i 6 settori delle demo (3-12-2026); i nomi corti stanno sui tasti della scelta
   var NOMI = { bb: 'B&B, case vacanza e Airbnb', artigiani: 'Artigiani e imprese', estetica: 'Estetica e parrucchieri', palestre: 'Palestre e centri fitness', guide: 'Guide alpine e maestri di sci', immobiliare: 'Agenzie immobiliari' };
   var CORTI = { bb: 'B&B e case vacanza', artigiani: 'Artigiani', estetica: 'Estetica e parrucchieri', palestre: 'Palestre', guide: 'Guide alpine', immobiliare: 'Agenzie immobiliari' };
-  var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', PA: 'palestre', GA: 'guide', IM: 'immobiliare' };
+  var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', PA: 'palestre', GA: 'guide', IM: 'immobiliare', SG: 'bb' }; // SG: codice di un segnalatore (3-12)
   var ATTIVITA = { bb: 'Nome della struttura (o della tua attività di pulizie e check-in)', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', palestre: 'Nome della palestra', guide: 'Nome della tua attività o della scuola', immobiliare: 'Nome dell\'agenzia' };
   var PER_CHI = {
     bb: 'Per B&amp;B, case vacanza e Airbnb: host e chi fa per loro pulizie e check-in.',
@@ -283,7 +283,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-s]');
-    if (b && !e.metaKey && !e.ctrlKey) { e.preventDefault(); settore = b.getAttribute('data-s'); if (PREFISSI[tessera.slice(0, 2)] !== settore) tessera = ''; history.replaceState(null, '', '/prenota/' + settore + '/' + (tessera ? '?t=' + encodeURIComponent(tessera) : '')); disegna(); return; }
+    if (b && !e.metaKey && !e.ctrlKey) { e.preventDefault(); settore = b.getAttribute('data-s'); if (PREFISSI[tessera.slice(0, 2)] !== settore && tessera.slice(0, 2) !== 'SG') tessera = ''; history.replaceState(null, '', '/prenota/' + settore + '/' + (tessera ? '?t=' + encodeURIComponent(tessera) : '')); disegna(); return; }
     var c = e.target.closest('[data-p]'); if (c) { pacchetto = c.getAttribute('data-p'); disegna(); return; }
     var k = e.target.closest('[data-c]'); if (k) { var sp = spuntate(), id = k.getAttribute('data-c'), i = sp.indexOf(id); if (i >= 0) sp.splice(i, 1); else sp.push(id); disegna(); }
   });

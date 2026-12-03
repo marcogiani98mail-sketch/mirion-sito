@@ -1,0 +1,10 @@
+{
+  "name": "Mirion · Segnalatori",
+  "short_name": "Segnalatori",
+  "start_url": "/segnalatori/",
+  "scope": "/segnalatori/",
+  "display": "standalone",
+  "background_color": "#0f0a11",
+  "theme_color": "#0f0a11",
+  "icons": [{ "src": "/icona-512.png", "sizes": "512x512", "type": "image/png" }]
+}

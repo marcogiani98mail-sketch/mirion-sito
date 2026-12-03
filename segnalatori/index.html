@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Segnalatori · Mirion</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0a11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/segnalatori/manifest.webmanifest">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/posti.css">
+<!-- I segnalatori (Marco, 3-12-2026: «sì» al passaparola con gli amici di Sava; «il progetto è ampliare un'area commerciale»).
+     Due facce (Marco, 3-12 21:00: «ci si può arrivare solo tramite richiesta»; «porta ad un mini gestionale personale in web app solo
+     dopo una pagina dove richiedono il tutto»):
+     1. senza codice: solo la RICHIESTA. Chi vuole portare clienti lascia i suoi dati; va al server del lavoro di Sava (sava/server in
+        mirion-codice, POST /segnalatore/richiesta) e Sava la vede nella sua demo. Lo chiamano, firmano l'accordo e Sava gli dà un codice SG.
+     2. col codice: il suo mini gestionale, una web app da mettere nella Home, che Sava controlla («gli costruiamo un gestionale dove Sava
+        gli controlla», Marco 21:02). Vede solo la sua scheda di Sava: il link e il QR, le persone portate con lo stato che segna Sava, i premi,
+        il livello, le regole. Può segnalare una persona (nome dell'attività e comune): arriva a Sava «da controllare».
+     Niente messaggi pronti e niente tessere stampate (Marco, 21:02-21:03: «togli i messaggi», «senza volantini, solo online»).
+     Il codice viaggia da solo: il link apre la demo B&B e Pulizie (/demo/tessera/?t=…) e da lì Prenota lo porta nella prenotazione.
+     Non è collegata dalla home e non va sui motori di ricerca. Le regole stanno nel cervello, «Segnalatori». -->
+<style>
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+section.blocco { padding: 24px 26px; margin-top: 16px; }
+section.blocco h2 { font-size: 1.45rem; }
+section.blocco > p { color: var(--testo-2); margin-top: 8px; max-width: 44rem; }
+.passi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.passi3 div { padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.passi3 b { display: flex; gap: 10px; align-items: baseline; font: 700 1.05rem/1.25 var(--titoli); }
+.passi3 b i { font: 700 .72rem/1 var(--corpo); font-style: normal; letter-spacing: .2em; color: var(--lilla); }
+.passi3 span { display: block; color: var(--testo-2); font-size: .93rem; margin-top: 6px; }
+.scelte { display: flex; flex-wrap: wrap; gap: 8px; }
+.scelte button, .stati button { font: 600 .88rem/1.2 var(--corpo); color: var(--testo-2); padding: .65em 1em; border-radius: 99px; cursor: pointer;
+  background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
+.scelte button[aria-pressed="true"], .stati button[aria-pressed="true"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.ho-codice { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.ho-codice input { flex: 1 1 200px; text-transform: uppercase; letter-spacing: .06em; }
+.ho-codice button { height: 48px; padding: 0 1.2rem; border-radius: 12px; border: 1px solid var(--linea-forte); background: var(--carta-2); color: var(--testo); font: 600 .95rem var(--corpo); cursor: pointer; }
+/* l'app */
+.app-testa { display: flex; align-items: center; gap: 12px; padding: 22px 0 4px; flex-wrap: wrap; }
+.app-testa h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 800; letter-spacing: -.04em; }
+.app-testa .chi { margin-left: auto; color: var(--tenue); font-size: .85rem; display: flex; gap: 10px; align-items: center; }
+.app-testa .chi button { background: none; border: 0; color: var(--lilla); font: 600 .85rem var(--corpo); cursor: pointer; padding: 0; }
+.schede { display: flex; gap: 6px; margin: 14px 0 0; flex-wrap: wrap; }
+.schede button { font: 700 .92rem var(--corpo); padding: .7em 1.1em; border-radius: 99px; border: 1px solid var(--linea-forte); background: none; color: var(--testo-2); cursor: pointer; }
+.schede button[aria-selected="true"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.tuo { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+.qr { width: 156px; height: 156px; padding: 10px; border-radius: 16px; background: #fff; display: grid; place-items: center; }
+.qr svg { width: 100%; height: 100%; }
+.codice { font: 800 clamp(1.6rem, 5vw, 2.2rem)/1 var(--titoli); letter-spacing: .06em; margin-top: 10px; }
+.link { margin-top: 10px; font-size: .9rem; color: var(--tenue); word-break: break-all; }
+.tasti { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tasti a, .tasti button { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 1.05rem; border-radius: 12px; cursor: pointer; text-decoration: none;
+  font: 600 .9rem var(--corpo); color: var(--testo); background: color-mix(in srgb, var(--carta-2) 90%, transparent); border: 1px solid var(--linea-forte); }
+.tasti .forte { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.numeri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.numeri div { padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 2px; }
+.numeri b { font: 800 1.6rem/1.1 var(--titoli); }
+.numeri small { color: var(--tenue); font-size: .82rem; }
+.barra-liv { height: 10px; border-radius: 99px; background: var(--linea); overflow: hidden; margin-top: 12px; }
+.barra-liv i { display: block; height: 100%; background: linear-gradient(90deg, var(--lilla), var(--arancio)); border-radius: 99px; }
+.persone { display: grid; gap: 10px; margin-top: 14px; }
+.persona { padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 10px; }
+.persona .riga1 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.persona b { font: 700 1.05rem/1.2 var(--titoli); }
+.persona small { color: var(--tenue); }
+.persona .euro { margin-left: auto; color: var(--lilla); font-weight: 700; }
+.persona .sotto { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.persona select { min-height: 38px; width: auto; padding-right: 34px; font-size: .88rem; }
+.persona .togli { margin-left: auto; background: none; border: 0; color: var(--tenue); font: 600 .82rem var(--corpo); cursor: pointer; }
+.nuova { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 14px; }
+.nuova button { height: 48px; padding: 0 1.2rem; border-radius: 12px; border: 0; cursor: pointer; font: 700 .95rem var(--corpo); color: #1a0f1c; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.vuoto { color: var(--tenue); margin-top: 14px; }
+.nota { margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: .92rem; color: var(--testo-2); border: 1px dashed color-mix(in srgb, var(--viola) 60%, transparent); }
+.pacchetti { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+.pacchetto { display: grid; gap: 10px; padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.pacchetto .pt { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pacchetto .pt b { font: 700 1.1rem/1.2 var(--titoli); }
+.etichetta { display: inline-flex; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid var(--linea-forte); color: var(--testo-2); white-space: nowrap; }
+.pacchetto .cifre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pacchetto .cifre div { display: grid; text-align: center; padding: 8px 4px; border-radius: 12px; background: var(--carta); border: 1px solid var(--linea); }
+.pacchetto .cifre b { font: 800 1.05rem/1.3 var(--titoli); }
+.pacchetto .cifre span, .pacchetto .sali span { font-size: 11.5px; color: var(--tenue); }
+.pacchetto .cifre .tot b { color: var(--lilla); }
+.pacchetto small { color: var(--tenue); font-size: .82rem; }
+.pacchetto .sali { display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 22%, var(--carta)), var(--carta)); border: 1px solid var(--viola); }
+.pacchetto .sali b { margin-left: auto; font: 800 1.05rem var(--titoli); color: var(--lilla); }
+.livelli3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.livello { padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
+.livello .n { font: 700 .72rem/1 var(--corpo); letter-spacing: .24em; text-transform: uppercase; color: var(--lilla); }
+.livello h3 { font-size: 1.2rem; }
+.livello p { color: var(--testo-2); font-size: .92rem; }
+.livello ul { margin: 0; padding-left: 1.1em; color: var(--testo-2); font-size: .92rem; display: grid; gap: 4px; }
+.livello .serve { font-size: .85rem; color: var(--tenue); border-top: 1px solid var(--linea); padding-top: 8px; margin-top: 2px; }
+.livello.ora { border-color: var(--viola); background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 22%, var(--carta)), var(--carta)); }
+.messaggi { display: grid; gap: 12px; margin-top: 16px; }
+.msg { padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); }
+.msg b { font: 700 1rem/1.25 var(--titoli); }
+.msg p { white-space: pre-line; color: var(--testo-2); margin-top: 8px; font-size: .95rem; }
+.regole { margin: 14px 0 0; padding-left: 1.2em; color: var(--testo-2); display: grid; gap: 6px; }
+.regole b { color: var(--testo); }
+footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenue); font-size: .85rem; padding: 22px 0 calc(28px + env(safe-area-inset-bottom, 0px)); }
+[hidden] { display: none !important; }
+@media (max-width: 820px) { .passi3, .livelli3 { grid-template-columns: 1fr; } .numeri { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  section.blocco { padding: 20px 18px; }
+  .tuo { grid-template-columns: 1fr; justify-items: start; }
+          .nuova { grid-template-columns: 1fr; }
+  /* da telefono le schede stanno in fondo, come in un'app */
+  body.in-app main { padding-bottom: 90px; }
+  body.in-app .schede { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); justify-content: space-around; flex-wrap: nowrap;
+    background: color-mix(in srgb, var(--fondo) 88%, transparent); border-top: 1px solid var(--linea); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  body.in-app .schede button { padding: .6em .75em; font-size: .82rem; }
+}
+</style>
+</head>
+<body>
+<header class="cima"><div class="largo">
+  <a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a>
+  <a class="torna" href="/">Il sito</a>
+</div></header>
+
+<main class="largo">
+
+  <!-- 1. LA RICHIESTA: è l'unica cosa che si vede senza codice -->
+  <div id="richiesta">
+    <section class="testa">
+      <p class="occhiello">Segnalatori</p>
+      <h1>Porta Mirion <span class="sfuma">a chi conosci.</span></h1>
+      <p class="lead">Conosci qualcuno che ha un B&amp;B, una casa vacanza su Airbnb o che fa pulizie e check-in per chi affitta? Diventa nostro segnalatore: per ogni cliente che porti c'è un premio, per un anno intero. Sono condizioni di lancio, per chi entra adesso. Lascia qui i tuoi dati: ti chiamiamo, ti spieghiamo tutto e ti diamo il tuo codice.</p>
+    </section>
+
+    <section class="blocco vetro">
+      <h2>Come funziona</h2>
+      <div class="passi3">
+        <div><b><i>1</i> Fai la richiesta</b><span>Qui sotto, in un minuto. Ti chiama Marco o Leonardo per conoscerti.</span></div>
+        <div><b><i>2</i> Ricevi il tuo codice</b><span>Firmiamo un accordo semplice, di una pagina, e ti diamo il codice per entrare nella tua pagina.</span></div>
+        <div><b><i>3</i> Giri il tuo link</b><span>Dalla tua pagina hai il tuo link e il QR, segnali le persone e vedi i premi. Leonardo segue tutto con te.</span></div>
+      </div>
+    </section>
+
+    <div class="vetro" id="scatola" style="margin-top:16px">
+      <form id="form" novalidate>
+        <h2 style="font-size:1.45rem">La tua richiesta</h2>
+        <div class="due">
+          <label class="campo"><span>Nome e cognome</span><input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+          <label class="campo"><span>Zona dove ti muovi</span><input type="text" name="zona" autocomplete="address-level2" maxlength="60" placeholder="Es. Ivrea e Canavese" required></label>
+        </div>
+        <div class="due">
+          <label class="campo"><span>Telefono</span><input type="tel" name="telefono" autocomplete="tel" maxlength="20" required></label>
+          <label class="campo"><span>Email <em>(se vuoi)</em></span><input type="email" name="mail" autocomplete="email" maxlength="200"></label>
+        </div>
+        <label class="campo"><span>Che lavoro fai</span><input type="text" name="lavoro" maxlength="80" placeholder="Es. faccio pulizie per alcuni host"></label>
+        <div class="campo" style="display:grid;gap:8px"><span style="font:600 .82rem/1 var(--corpo);color:var(--testo-2)">Chi conosci <em style="font-style:normal;color:var(--tenue);font-weight:500">(tocca quelli che vanno bene)</em></span>
+          <div class="scelte" id="conosce"><button type="button">Host di B&amp;B</button><button type="button">Case vacanza e Airbnb</button><button type="button">Chi fa pulizie e check-in</button><button type="button">Chi gestisce case per altri</button><button type="button">Altro</button></div></div>
+        <label class="campo"><span>Come ci hai conosciuto <em>(se vuoi)</em></span><input type="text" name="come" maxlength="80" placeholder="Es. tramite Sava"></label>
+        <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+        <label class="consenso"><input type="checkbox" name="consenso" required><span>Va bene che Mirion usi questi dati solo per richiamarmi e, se ci accordiamo, per il mio codice e i premi. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
+        <p class="stato" id="stato" aria-live="polite"></p>
+        <button class="tasto" type="submit" id="invia">Manda la richiesta</button>
+      </form>
+    </div>
+
+    <section class="blocco vetro">
+      <h2>Hai già il tuo codice?</h2>
+      <p>Te lo dà Leonardo quando vi siete sentiti. Scrivilo qui per entrare nella tua pagina; poi puoi metterla nella Home del telefono, come un'app.</p>
+      <form class="ho-codice" id="entra" novalidate style="padding:0">
+        <input type="text" name="codice" placeholder="SG-XXXX-XXXX" maxlength="14" autocomplete="off" aria-label="Il tuo codice">
+        <button type="submit">Entra</button>
+      </form>
+      <p class="stato" id="stato-codice" aria-live="polite" style="margin-top:8px"></p>
+    </section>
+  </div>
+
+  <!-- 2. IL MINI GESTIONALE: solo con un codice vero -->
+  <div id="app" hidden>
+    <div class="app-testa">
+      <h1>La tua <span class="sfuma">pagina</span></h1>
+      <span class="chi"><span id="chi-codice"></span><button type="button" id="esci">Esci</button></span>
+    </div>
+    <nav class="schede" role="tablist" id="schede">
+      <button type="button" role="tab" data-v="oggi">Oggi</button>
+      <button type="button" role="tab" data-v="persone">Persone</button>
+      <button type="button" role="tab" data-v="regole">Regole</button>
+    </nav>
+
+    <div data-vista="oggi">
+      <section class="blocco vetro">
+        <div class="tuo">
+          <div class="qr" id="qr" aria-label="QR del tuo link"></div>
+          <div>
+            <p class="occhiello">Il tuo link</p>
+            <div class="codice" id="codice"></div>
+            <p class="link" id="link"></p>
+            <div class="tasti">
+              <button type="button" class="forte" data-copia="link">Copia il link</button>
+              <a id="apri" target="_blank" rel="noopener">Guarda la demo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="blocco vetro">
+        <h2>Come stai andando</h2>
+        <div class="numeri" id="numeri"></div>
+        <p id="prossimo" style="margin-top:14px;color:var(--testo-2)"></p>
+        <div class="barra-liv"><i id="barra" style="width:0"></i></div>
+        <p class="nota">I numeri sono quelli che segna Leonardo: lo stato di ogni persona (prenotato, paga) lo aggiorna lui quando succede. Il conto che vale è quello che ti mandiamo ogni mese.</p>
+      </section>
+    </div>
+
+    <div data-vista="persone" hidden>
+      <section class="blocco vetro">
+        <h2>Le tue persone</h2>
+        <p>Chi è arrivato col tuo codice e chi hai segnalato tu. Per segnalare qualcuno basta il nome dell'attività e il comune, niente numeri di telefono: lo controlla Leonardo e ti aggiorna qui.</p>
+        <form class="nuova" id="nuova" novalidate style="padding:0">
+          <input type="text" name="nome" placeholder="Nome o attività" maxlength="60" aria-label="Nome o attività">
+          <input type="text" name="comune" placeholder="Comune" maxlength="40" aria-label="Comune">
+          <button type="submit">Segnala</button>
+        </form>
+        <p class="stato" id="stato-persone" aria-live="polite" style="margin-top:8px"></p>
+        <div class="persone" id="persone"></div>
+      </section>
+    </div>
+
+
+    <div data-vista="regole" hidden>
+      <section class="blocco vetro">
+        <h2>Quanto prendi</h2>
+        <p class="nota" style="margin-top:10px"><b>Condizioni di lancio</b>, valide per chi entra adesso e fino al 31 marzo 2027, la fine della prova Alpha. Poi possono cambiare, per tutti i livelli: te lo diciamo prima, e i premi già maturati restano tuoi.</p>
+        <p id="quota"><b>Il 20% dell'avvio e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. Ecco i conti sui tre pacchetti per B&amp;B e case vacanza:</p>
+        <div class="pacchetti" id="premi"></div>
+        <p class="nota" id="nota-31"><b>Chi prenota entro il 31 dicembre</b> non paga l'avvio: al posto del 20% ti diamo un premio fisso di 30 €, più il 10% del canone per 12 mesi come sempre.</p>
+        <p class="nota"><b>Oppure Mirion per la tua attività.</b> Se hai un'attività tua, dopo 2 o 3 clienti paganti puoi scegliere Mirion base senza canone al posto dei soldi, con le funzioni che esistono già (le cose su misura dopo gennaio).</p>
+      </section>
+      <section class="blocco vetro">
+        <h2>Quando e come si paga</h2>
+        <ul class="regole">
+          <li><b>Il premio dell'avvio matura quando il cliente ha pagato il primo mese</b>: se lascia subito, non c'è premio. Quello sul canone matura mese per mese.</li>
+          <li><b>Si paga da gennaio 2027</b>, quando apriamo la partita IVA.</li>
+          <li><b>Ti paghiamo con una ricevuta</b> per prestazione occasionale, ogni mese, quando i premi maturati arrivano almeno a 25 €; sotto, si sommano al mese dopo.</li>
+          <li><b>Vale l'accordo che abbiamo firmato</b>: una pagina con chi sei, il tuo codice e queste regole.</li>
+          <li><b>Per i primi clienti in prova</b> (i posti Alpha, che non pagano fino a marzo) il premio parte quando cominciano a pagare.</li>
+        </ul>
+      </section>
+      <section class="blocco vetro">
+        <h2>Puoi crescere con noi</h2>
+        <p>Stiamo costruendo la squadra che vende Mirion, e tutta la squadra fa capo a Leonardo. Chi lavora bene e che impariamo a conoscere sale di livello: più cose da fare, più strumenti, un premio più alto. Su un cliente «Con IA», in un anno, prendi <b>128,80 €</b> da segnalatore e <b>193,20 €</b> da venditore.</p>
+        <p class="nota"><b>Chi cresce non perde niente.</b> Se diventi Venditore o Responsabile di zona entro il 31 marzo 2027, le tue condizioni restano queste almeno fino al 31 marzo 2028, anche se nel frattempo cambiano per chi entra dopo.</p>
+        <div class="livelli3">
+          <div class="livello ora"><span class="n">Livello 1</span><h3>Segnalatore</h3><p>Giri il tuo link a chi conosci.</p>
+            <ul><li>Il tuo codice e questa pagina</li><li>Leonardo che ti segue</li><li><b>Il 20% dell'avvio e il 10% del canone</b> per un anno</li></ul>
+            <span class="serve">Per partire: l'accordo firmato.</span></div>
+          <div class="livello"><span class="n">Livello 2</span><h3>Venditore</h3><p>Fai vedere tu la demo e accompagni il cliente fino alla prenotazione.</p>
+            <ul><li>La demo sul tablet con le schede delle strutture</li><li>Le persone da chiamare per la demo, nella tua zona</li><li><b>Il 30% dell'avvio e il 15% del canone</b> per un anno</li></ul>
+            <span class="serve">Ci si arriva con 3 clienti paganti e una giornata di demo insieme a Leonardo.</span></div>
+          <div class="livello"><span class="n">Livello 3</span><h3>Responsabile di zona</h3><p>Segui una zona e i venditori che ci lavorano.</p>
+            <ul><li>La tua zona</li><li><b>Il 30% e il 15%</b> sui clienti tuoi</li><li><b>Più il 5% del canone</b> di tutti i clienti della zona, per un anno</li><li>Le riunioni con Marco sulle novità</li></ul>
+            <span class="serve">Ci si arriva con 10 clienti paganti e almeno 2 venditori nella zona.</span></div>
+        </div>
+      </section>
+      <section class="blocco vetro">
+        <h2>Le regole, in breve</h2>
+        <ul class="regole">
+          <li><b>Solo persone che conosci</b> e che sono d'accordo a ricevere il messaggio. Niente gruppi a caso, niente spam.</li>
+          <li><b>Niente dati personali degli altri</b>: per segnalare qualcuno basta il nome dell'attività e il comune. È il cliente che entra dal tuo link o ci chiama lui; se si dimentica il codice, basta che dica il tuo nome.</li>
+          <li><b>Un cliente vale per chi l'ha portato per primo</b>, cioè il primo codice che risulta nella sua prenotazione.</li>
+          <li><b>Niente promesse</b> che non stanno nella demo, niente sconti inventati: i prezzi li dà Mirion.</li>
+          <li><b>Il cliente decide da solo.</b> Se dice no, va bene così.</li>
+          <li>Puoi smettere quando vuoi. I premi già maturati restano tuoi.</li>
+          <li><b>Sono condizioni di lancio</b>, fino al 31 marzo 2027: dopo possono cambiare. Ti avvisiamo prima; quello che hai già maturato non cambia.</li>
+          <li><b>Si guadagna solo sui clienti che pagano.</b> Niente quote per entrare, niente acquisti obbligati, niente premi per aver fatto entrare altre persone.</li>
+          <li><b>Chi sale di livello entro il 31 marzo 2027</b> tiene le sue condizioni almeno fino al 31 marzo 2028.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    Mirion · Marco Giani. Per domande scrivi o chiama Marco al <a href="tel:+393926980523">392 698 0523</a>. I dati della richiesta li vedono solo Marco e Leonardo e servono a richiamarti e, se ci accordiamo, per il tuo codice e i premi; il codice serve solo a sapere chi ha portato chi. <a href="/privacy.html">Informativa</a>.
+  </footer>
+</main>
+
+<script src="/segnalatori/qrcode.js"></script><!-- qrcode-generator 1.4.4 di Kazuhiko Arase, licenza MIT (nel file) -->
+<script type="module">
+import { leggiCodice } from '/demo/tessera/codice.js'
+const $ = id => document.getElementById(id)
+// il server del lavoro di Sava: l'indirizzo lo scrive il workflow «Il lavoro di Sava» (come per la demo dei giri)
+const CONFIG = 'https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/sava/config.json'
+const MEMO = 'mirion-segnalatore'
+const leggi = () => { try { return JSON.parse(localStorage.getItem(MEMO)) ?? {} } catch { return {} } }
+const scrivi = s => { try { localStorage.setItem(MEMO, JSON.stringify(s)) } catch {} }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'
+const ENTRO = new Date().toISOString().slice(0, 10) <= '2026-12-31'
+// I pacchetti B&B del listino (Cervello, «Listino»): canone al mese e avvio
+const PACCHETTI = { base: ['Base', 39, 190], ia: ['Con IA', 59, 290], agenti: ['Con agenti', 99, 490] }
+const STATI = { contatto: 'Segnalata', demo: 'Ha visto la demo', prenotato: 'Ha prenotato', pagante: 'Paga', perso: 'Non interessa' }
+const LIVELLI = ['Segnalatore', 'Venditore', 'Responsabile di zona']
+
+let API = null
+async function api () {
+  if (API) return API
+  const r = await fetch(CONFIG + '?t=' + Date.now(), { cache: 'no-store' })
+  API = r.ok ? (await r.json()).api : null
+  if (!API) throw new Error('spento')
+  return API
+}
+async function chiama (percorso, corpo) {
+  const t = leggi().token
+  const r = await fetch((await api()) + percorso, { method: 'POST', headers: { 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) }, body: JSON.stringify(corpo ?? {}) })
+  const d = await r.json().catch(() => ({}))
+  if (!r.ok) { const e = new Error(d.errore || 'Il server non risponde.'); e.stato = r.status; throw e }
+  return d
+}
+const spiega = e => e.message === 'spento' || e.message === 'Failed to fetch' ? 'Il server non risponde in questo momento: riprova fra poco.' : e.message
+
+// ---------- 1. la richiesta: va a Sava ----------
+for (const b of document.querySelectorAll('#conosce button')) { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))) }
+$('form').addEventListener('submit', e => {
+  e.preventDefault()
+  const f = e.target, stato = $('stato')
+  const conosce = [...document.querySelectorAll('#conosce [aria-pressed="true"]')].map(b => b.textContent)
+  if (!f.nome.value.trim() || !f.zona.value.trim() || !f.telefono.value.trim()) { stato.className = 'stato errore'; stato.textContent = 'Scrivi nome, zona e telefono.'; return }
+  if (!f.consenso.checked) { stato.className = 'stato errore'; stato.textContent = 'Serve il consenso per poterti richiamare.'; return }
+  $('invia').disabled = true; stato.className = 'stato'; stato.textContent = 'Mando la richiesta…'
+  chiama('/segnalatore/richiesta', { nome: f.nome.value, zona: f.zona.value, telefono: f.telefono.value, mail: f.mail.value, lavoro: f.lavoro.value, conosce, come: f.come.value, sito: f.sito.value, consenso: true })
+    .then(() => { $('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Richiesta mandata <span class="sfuma">✦</span></b><p>Ti chiama Leonardo nei prossimi giorni per conoscerci. Se ci accordiamo, ti dà il tuo codice per entrare nella tua pagina.</p></div>'; $('fatto').focus() })
+    .catch(err => {
+      stato.className = 'stato errore'; $('invia').disabled = false
+      const wa = 'https://wa.me/393926980523?text=' + encodeURIComponent('Ciao Marco, sono ' + f.nome.value + ' (' + f.zona.value + '): vorrei fare il segnalatore per Mirion.')
+      stato.innerHTML = esc(spiega(err)) + ' Oppure scrivi a Marco <a href="' + wa + '" target="_blank" rel="noopener">su WhatsApp</a>.'
+    })
+})
+
+// ---------- 2. entrare col codice: vale solo se Sava l'ha dato ----------
+async function entra (testo) {
+  const c = leggiCodice(testo)
+  if (!c || !c.codice.startsWith('SG-')) throw new Error('Il codice è fatto così: SG-XXXX-XXXX. Controllalo.')
+  const d = await chiama('/segnalatore/entra', { codice: c.codice, dispositivo: /Mobi/.test(navigator.userAgent) ? 'telefono' : 'computer' })
+  scrivi({ token: d.token, codice: c.codice, scheda: d.scheda }); apri(d.scheda)
+}
+$('entra').addEventListener('submit', e => {
+  e.preventDefault(); $('stato-codice').className = 'stato'; $('stato-codice').textContent = 'Controllo il codice…'
+  entra(e.target.codice.value).catch(err => { $('stato-codice').className = 'stato errore'; $('stato-codice').textContent = spiega(err) })
+})
+$('esci').addEventListener('click', () => {
+  chiama('/segnalatore/esci').catch(() => {}).finally(() => { scrivi({}); history.replaceState(null, '', '/segnalatori/'); $('app').hidden = true; $('richiesta').hidden = false; document.body.classList.remove('in-app') })
+})
+
+let LINK = '', SCHEDA = null
+function apri (scheda) {
+  SCHEDA = scheda; LINK = 'https://mirionsoftware.com/demo/tessera/?t=' + scheda.codice
+  history.replaceState(null, '', '/segnalatori/' + location.hash)
+  $('richiesta').hidden = true; $('app').hidden = false; document.body.classList.add('in-app')
+  $('chi-codice').textContent = scheda.nome + ' · ' + scheda.codice; $('codice').textContent = scheda.codice; $('link').textContent = LINK; $('apri').href = LINK
+  try { const qr = qrcode(0, 'M'); qr.addData(LINK); qr.make(); $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) } catch { $('qr').hidden = true }
+  premi(); vai(location.hash.slice(1) || 'oggi')
+}
+function vai (v) {
+  if (!document.querySelector(`[data-vista="${v}"]`)) v = 'oggi'
+  for (const d of document.querySelectorAll('[data-vista]')) d.hidden = d.getAttribute('data-vista') !== v
+  for (const b of document.querySelectorAll('#schede button')) b.setAttribute('aria-selected', String(b.getAttribute('data-v') === v))
+  history.replaceState(null, '', '#' + v)
+  if (v === 'oggi') oggi(); if (v === 'persone') persone()
+  window.scrollTo(0, 0)
+}
+$('schede').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) vai(b.getAttribute('data-v')) })
+
+// il premio di una persona che paga: avvio (20%, 30 € fissi se ha prenotato entro il 31-12, niente per l'Alpha) + 10% del canone per i mesi pagati, al massimo 12
+const mesiDa = dal => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number), d = new Date(); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }
+// le quote per livello (Marco, 3-12): 1 = 20% + 10%; 2 e 3 = 30% + 15% (il 3 prende anche il 5% del canone dei clienti della zona, contato a parte)
+const QUOTE = { 1: [0.2, 0.1], 2: [0.3, 0.15], 3: [0.3, 0.15] }
+const quote = liv => QUOTE[liv] ?? QUOTE[1]
+const annoDi = ([, canone, avvio], liv) => { const [qa, qc] = quote(liv); return avvio * qa + canone * qc * 12 }
+function premio (p, liv = SCHEDA?.livello ?? 1) {
+  const [, canone, avvio] = PACCHETTI[p.pacchetto] ?? PACCHETTI.ia, [qa, qc] = quote(liv)
+  const a = p.avvio === 'entro31' ? 30 : p.avvio === 'alpha' ? 0 : avvio * qa
+  // il premio dell'avvio matura dopo il primo mese di canone pagato (ricerca 3-12, approvata da Marco)
+  if (p.stato === 'pagante') { const m = mesiDa(p.pagaDal); return { ora: (m >= 1 ? a : 0) + canone * qc * m, anno: a + canone * qc * 12 } }
+  if (p.stato === 'prenotato') return { ora: 0, anno: a + canone * qc * 12 }
+  return { ora: 0, anno: 0 }
+}
+function oggi () {
+  const ps = SCHEDA.portati ?? [], paga = ps.filter(p => p.stato === 'pagante').length, liv = SCHEDA.livello ?? 1
+  const ora = ps.reduce((s, p) => s + premio(p).ora, 0), anno = ps.reduce((s, p) => s + premio(p).anno, 0)
+  $('numeri').innerHTML = [[ps.length, 'persone'], [ps.filter(p => p.stato === 'prenotato' || p.stato === 'pagante').length, 'hanno prenotato'], [paga, 'pagano'], [euro(ora), 'premi maturati']]
+    .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')
+  const serve = liv === 1 ? 3 : 10
+  const piu = liv === 1 ? ` Da Venditore, su un cliente «Con IA», prendi ${euro(annoDi(PACCHETTI.ia, 2))} in un anno invece di ${euro(annoDi(PACCHETTI.ia, 1))}.` : liv === 2 ? ' Da Responsabile di zona prendi anche il 5% del canone di tutti i clienti della zona.' : ''
+  const annoSu = anno && liv === 1 ? ps.reduce((s, p) => s + premio(p, 2).anno, 0) : 0
+  $('prossimo').innerHTML = `<b>Livello ${liv}, ${LIVELLI[liv - 1]}.</b> ` + (liv >= 3 ? 'Sei al livello più alto.' : paga >= serve ? `Hai ${paga} clienti paganti: parlane con Leonardo per salire di livello.` : `Ti ${serve - paga === 1 ? 'manca 1 cliente pagante' : 'mancano ' + (serve - paga) + ' clienti paganti'} per diventare ${LIVELLI[liv]}.`) + piu +
+    (anno ? ` Con chi ha prenotato o paga, in un anno arrivi a circa ${euro(anno)}${annoSu > anno ? ` (da Venditore sarebbero ${euro(annoSu)})` : ''}.` : '')
+  $('barra').style.width = (liv >= 3 ? 100 : Math.min(100, paga / serve * 100)) + '%'
+}
+function persone () {
+  const ps = [...(SCHEDA.portati ?? [])].reverse()
+  $('persone').innerHTML = ps.length ? ps.map(p => {
+    const pr = premio(p)
+    return `<div class="persona"><div class="riga1"><b>${esc(p.nome)}</b><small>${esc(p.comune)}</small>${pr.ora ? `<span class="euro">${euro(pr.ora)}</span>` : pr.anno ? `<span class="euro" style="color:var(--tenue)">fino a ${euro(pr.anno)}</span>` : ''}</div>
+      <div class="sotto"><span class="stati scelte"><button type="button" aria-pressed="true" tabindex="-1">${p.controllato ? esc(STATI[p.stato] ?? p.stato) : 'Leonardo la sta controllando'}</button></span>${p.stato === 'pagante' || p.stato === 'prenotato' ? `<small>${esc(PACCHETTI[p.pacchetto]?.[0] ?? '')}</small>` : ''}</div></div>`
+  }).join('') : '<p class="vuoto">Ancora nessuno. Gira il tuo link, o segnala qui un\'attività che conosci.</p>'
+}
+$('nuova').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, st = $('stato-persone'); if (!f.nome.value.trim()) return
+  st.className = 'stato'; st.textContent = 'La mando a Leonardo…'
+  chiama('/segnalatore/segnala', { nome: f.nome.value, comune: f.comune.value })
+    .then(d => { SCHEDA = d.scheda; const s = leggi(); s.scheda = d.scheda; scrivi(s); f.reset(); st.textContent = 'Mandata: Leonardo la controlla e ti aggiorna qui.'; persone() })
+    .catch(err => { st.className = 'stato errore'; st.textContent = spiega(err) })
+})
+
+function premi () {
+  const liv = SCHEDA?.livello ?? 1, [qa, qc] = quote(liv), su = liv === 1
+  $('quota').innerHTML = `<b>Il ${qa * 100}% dell'avvio e il ${qc * 100}% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga${liv === 3 ? ', più il 5% del canone dei clienti della zona' : ''}. Ecco i conti sui tre pacchetti per B&amp;B e case vacanza:`
+  // una card di vetro per pacchetto, come le card di Mirion (Marco, 3-12 21:33: «stile Mirion»)
+  $('premi').innerHTML = Object.values(PACCHETTI).map(pk => {
+    const [nome, canone, avvio] = pk, a = avvio * qa, c = canone * qc
+    return `<div class="pacchetto"><div class="pt"><b>${nome}</b><span class="etichetta">${canone} €/mese · avvio ${avvio} €</span></div>
+      <div class="cifre"><div><b>${euro(a)}</b><span>dall'avvio</span></div><div><b>${euro(c)}</b><span>al mese</span></div><div class="tot"><b>${euro(a + c * 12)}</b><span>in un anno</span></div></div>
+      ${ENTRO ? `<small>Entro il 31-12: 30 € dall'avvio, ${euro(30 + c * 12)} in un anno.</small>` : ''}
+      ${su ? `<div class="sali"><span>Da Venditore</span><b>${euro(annoDi(pk, 2))}</b><span>in un anno</span></div>` : ''}</div>`
+  }).join('')
+  if (!ENTRO) $('nota-31').hidden = true
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copia]'); if (!b) return
+  navigator.clipboard?.writeText(LINK).then(() => { const t = b.textContent; b.textContent = 'Copiato'; setTimeout(() => { b.textContent = t }, 1600) }, () => {})
+})
+
+// all'apertura: se su questo telefono è già entrato, la sua scheda (subito quella salvata, poi quella aggiornata da Sava);
+// se arriva da un link con ?c=, il codice è già scritto e basta toccare «Entra»; altrimenti la richiesta
+const q = new URLSearchParams(location.search), io = leggi()
+if (io.token && io.scheda) {
+  apri(io.scheda)
+  chiama('/segnalatore/io').then(d => { io.scheda = d.scheda; scrivi(io); SCHEDA = d.scheda; premi(); vai(location.hash.slice(1) || 'oggi') })
+    .catch(err => { if (err.stato === 401) { scrivi({}); location.reload() } })
+} else if (q.get('c')) { document.querySelector('#entra [name=codice]').value = q.get('c'); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
+</script>
+</body>
+</html>
