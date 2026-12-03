@@ -28,26 +28,29 @@ const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: n % 1 ? 2 :
 
 // il listino B&B (cervello, «Listino»): canone al mese e avvio
 export const PACCHETTI = { base: ['Base', 39, 190], ia: ['Con IA', 59, 290], agenti: ['Con agenti', 99, 490] }
-const AVVIO = [['pieno', 'Avvio pagato: 20%'], ['entro31', 'Prenotato entro il 31-12: 30 €'], ['alpha', 'Alpha, senza avvio']]
+const AVVIO = [['pieno', 'Avvio pagato: 20% (30% dal livello 2)'], ['entro31', 'Prenotato entro il 31-12: 30 €'], ['alpha', 'Alpha, senza avvio']]
 const STATI = [['contatto', 'Link girato'], ['demo', 'Ha visto la demo'], ['prenotato', 'Ha prenotato'], ['pagante', 'Paga'], ['perso', 'Non interessa']]
 const SETTORI = ['B&B', 'Case vacanza e Airbnb', 'Pulizie e check-in', 'Agenzie e gestori per conto terzi', 'Altro']
 export const LIVELLI = [
   { n: 1, nome: 'Segnalatore', fa: 'Gira il suo link a chi conosce.', sblocca: ['Il codice e la sua pagina (richiesta, poi codice da Sava)', 'Sava che lo segue', '20% dell\'avvio + 10% del canone per 12 mesi'], serve: 'l\'accordo firmato.' },
-  { n: 2, nome: 'Venditore', fa: 'Fa vedere lui la demo e accompagna il cliente fino alla prenotazione.', sblocca: ['La demo sul tablet con le schede dei giri', 'Le persone da chiamare per la demo, dalla sua zona', 'Un premio più alto (da decidere con Marco)'], serve: '3 clienti paganti e una giornata di demo con Sava.' },
-  { n: 3, nome: 'Responsabile di zona', fa: 'Segue una zona e i venditori che ci lavorano.', sblocca: ['La sua zona', 'Un premio anche sui clienti della zona (da decidere)', 'Le riunioni con Marco'], serve: '10 clienti paganti e almeno 2 venditori nella sua zona.' }
+  { n: 2, nome: 'Venditore', fa: 'Fa vedere lui la demo e accompagna il cliente fino alla prenotazione.', sblocca: ['La demo sul tablet con le schede dei giri', 'Le persone da chiamare per la demo, dalla sua zona', '30% dell\'avvio + 15% del canone per 12 mesi'], serve: '3 clienti paganti e una giornata di demo con Sava.' },
+  { n: 3, nome: 'Responsabile di zona', fa: 'Segue una zona e i venditori che ci lavorano.', sblocca: ['La sua zona', '30% + 15% sui suoi clienti, più il 5% del canone dei clienti della zona per 12 mesi', 'Le riunioni con Marco'], serve: '10 clienti paganti e almeno 2 venditori nella sua zona.' }
 ]
 
 // mesi di canone già pagati da «paga dal» (AAAA-MM) a oggi, al massimo 12
 const mesi = dal => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number), d = new Date(); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }
-export function premio (c) {
+// quote per livello (Marco, 3-12): 1 = 20% + 10%; 2 e 3 = 30% + 15%; il 3 prende anche il 5% del canone dei clienti della zona (da contare a parte).
+// Chi sale entro il 31-3-2027 tiene queste quote almeno fino al 31-3-2028.
+const QUOTE = { 1: [0.2, 0.1], 2: [0.3, 0.15], 3: [0.3, 0.15] }
+export function premio (c, liv = 1) {
   if (c.stato !== 'pagante') return { maturato: 0, avanti: 0, mesi: 0 }
-  const [, canone, avvio] = PACCHETTI[c.pacchetto] ?? PACCHETTI.ia
-  const a = c.avvio === 'entro31' ? 30 : c.avvio === 'alpha' ? 0 : avvio * 0.2
+  const [, canone, avvio] = PACCHETTI[c.pacchetto] ?? PACCHETTI.ia, [qa, qc] = QUOTE[liv] ?? QUOTE[1]
+  const a = c.avvio === 'entro31' ? 30 : c.avvio === 'alpha' ? 0 : avvio * qa
   const m = mesi(c.pagaDal)
-  return { maturato: a + canone * 0.1 * m, avanti: canone * 0.1 * (12 - m), mesi: m }
+  return { maturato: a + canone * qc * m, avanti: canone * qc * (12 - m), mesi: m }
 }
 export function conti (x) {
-  const p = (x.portati ?? []).map(premio)
+  const p = (x.portati ?? []).map(c => premio(c, x.livello ?? 1))
   const paganti = (x.portati ?? []).filter(c => c.stato === 'pagante').length
   return { portati: (x.portati ?? []).length, paganti, maturato: p.reduce((s, y) => s + y.maturato, 0), avanti: p.reduce((s, y) => s + y.avanti, 0) }
 }
@@ -61,6 +64,31 @@ function pronto (x) {
 }
 const pagina = x => `https://mirionsoftware.com/segnalatori/?c=${x.codice}`
 const benvenuto = x => `Ciao ${x.nome.split(' ')[0]}! Ecco la tua pagina di Mirion: entra con il codice ${x.codice}. Ci trovi il tuo link, il QR, le persone che hai segnalato e quanto hai maturato. ${pagina(x)}`
+
+// Sava è il capo dell'area commerciale (Marco, 3-12): tutti stanno sotto di lui e lui sale man mano che salgono i suoi.
+// La sua quota è solo sul canone dei clienti PAGANTI portati dalla squadra, mai sull'ingresso di nuovi segnalatori (rete vendita, non piramide).
+// Cifre approvate da Marco il 3-12: 3% → 5% con 2 venditori → 7% con un responsabile di zona, per 12 mesi.
+const CAPO = [
+  { n: 1, nome: 'Capo area', quota: 0.03, serve: 'si parte da qui' },
+  { n: 2, nome: 'Capo area con venditori', quota: 0.05, serve: 'almeno 2 venditori in squadra' },
+  { n: 3, nome: 'Capo area con le zone', quota: 0.07, serve: 'almeno 1 responsabile di zona' }
+]
+function capo () {
+  const xs = Object.values(S), v = xs.filter(x => (x.livello ?? 1) >= 2).length, rz = xs.filter(x => (x.livello ?? 1) >= 3).length
+  const liv = rz >= 1 ? 3 : v >= 2 ? 2 : 1, q = CAPO[liv - 1].quota
+  const pg = xs.flatMap(x => (x.portati ?? []).filter(c => c.stato === 'pagante'))
+  const maturato = pg.reduce((t, c) => t + (PACCHETTI[c.pacchetto] ?? PACCHETTI.ia)[1] * q * mesi(c.pagaDal), 0)
+  return { liv, q, v, rz, paganti: pg.length, maturato, segnalatori: xs.filter(x => (x.livello ?? 1) === 1).length }
+}
+function squadra (h) {
+  const c = capo(), dopo = CAPO[c.liv]
+  return h('section', { class: 'blocco', style: 'margin-top: 16px' }, h('h3', {}, `La squadra di Sava · ${CAPO[c.liv - 1].nome}`),
+    h('p', { class: 'tenue', style: 'margin: 0 0 8px' }, `Sotto di te: ${c.segnalatori} segnalatori, ${c.v - c.rz} venditori, ${c.rz} responsabili di zona. Prendi il ${Math.round(c.q * 100)}% del canone dei clienti paganti della squadra per 12 mesi: ${c.paganti} clienti, ${euro(c.maturato)} maturati.` +
+      (dopo ? ` Prossimo scalino: ${dopo.serve} → ${Math.round(dopo.quota * 100)}%.` : ' Sei allo scalino più alto.')),
+    h('div', { class: 'livelli' }, CAPO.map(l => h('div', { class: 'livello' + (l.n === c.liv ? ' ora' : '') },
+      h('span', { class: 'liv-n' }, 'Scalino ' + l.n), h('b', {}, l.nome), h('small', {}, `${Math.round(l.quota * 100)}% del canone dei clienti paganti della squadra`), h('small', { class: 'liv-serve' }, l.serve)))),
+    h('p', { class: 'tenue', style: 'margin: 8px 0 0; font-size: .85rem' }, 'Cifre decise da Marco il 3-12. Si guadagna solo sui clienti che pagano, mai sull\'ingresso di nuove persone.'))
+}
 
 let NUOVO = false
 let NUOVO_C = false
@@ -121,13 +149,16 @@ function elenco (h, ic, ridisegna) {
       h('div', { class: 'contatore' }, h('b', {}, tot.p), h('small', {}, 'contatti portati')),
       h('div', { class: 'contatore' }, h('b', {}, tot.pg), h('small', {}, 'clienti paganti')),
       h('div', { class: 'contatore' }, h('b', {}, euro(tot.m)), h('small', {}, 'premi maturati'))),
+    squadra(h),
     h('div', { class: 'come' }, h('b', {}, 'Le regole in breve'), h('ol', {},
       h('li', {}, 'Il 20% dell\'avvio e il 10% del canone per 12 mesi, solo sui clienti che pagano. Chi prenota entro il 31-12 non paga l\'avvio: 30 € fissi al posto del 20%.'),
       h('li', {}, 'Oppure, per chi ha un\'attività: dopo 2-3 clienti paganti, Mirion base senza canone (solo funzioni che esistono già).'),
       h('li', {}, 'Si paga da gennaio 2027, con la P.IVA: ricevuta di prestazione occasionale e accordo semplice firmato prima.'),
       h('li', {}, 'Sono condizioni di lancio (Marco, 3-12): valgono fino al 31-3-2027, fine dell\'Alpha; poi possono cambiare, per tutti i livelli, con avviso. I premi già maturati restano.'),
+      h('li', {}, 'Venditore e Responsabile di zona: 30% dell\'avvio + 15% del canone; il Responsabile anche il 5% del canone dei clienti della zona. Chi sale entro il 31-3-2027 tiene le sue condizioni almeno fino al 31-3-2028.'),
+      h('li', {}, 'Tutti stanno sotto Sava, capo dell\'area commerciale: lui sale man mano che salgono i suoi. Premi solo su clienti che pagano, mai per aver fatto entrare qualcuno.'),
       h('li', {}, 'Ognuno ha il suo codice SG (lista nel cervello, «Segnalatori»): il link apre la demo B&B e arriva fino a Prenota, così si vede chi ha portato chi.'))),
-    h('h3', { style: 'margin-top: 20px' }, 'I livelli (proposta: le cifre dei livelli 2 e 3 le decide Marco)'),
+    h('h3', { style: 'margin-top: 20px' }, 'I livelli (cifre approvate da Marco il 3-12)'),
     livelli(h, 0),
     richieste(h, ridisegna),
     h('h3', { style: 'margin-top: 20px' }, 'Le persone'),
@@ -173,7 +204,7 @@ function scheda (h, ic, k, ridisegna) {
         h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!x.giornata), onclick: () => set({ giornata: !x.giornata }) }, 'Giornata di demo con Sava')),
       livelli(h, liv)),
     h('section', { class: 'blocco' }, h('h3', {}, 'Contatti portati'),
-      (x.portati ?? []).length ? h('div', { class: 'righe' }, x.portati.map((y, i) => { const pr = premio(y)
+      (x.portati ?? []).length ? h('div', { class: 'righe' }, x.portati.map((y, i) => { const pr = premio(y, x.livello ?? 1)
         return h('div', { class: 'riga chiamata' },
           h('span', { class: 'testo' }, h('b', {}, y.nome, y.da === 'segnalatore' && !y.controllato ? h('span', { class: 'esito att', style: 'margin-left: 8px' }, 'Segnalata da lui: da controllare') : null), h('small', {}, `${y.comune || 'comune da scrivere'} · ${PACCHETTI[y.pacchetto]?.[0] ?? 'pacchetto da scegliere'}` + (y.stato === 'pagante' ? ` · ${pr.mesi} ${pr.mesi === 1 ? 'mese pagato' : 'mesi pagati'} · ${euro(pr.maturato)} maturati` : ''))),
           h('div', { class: 'azioni' },

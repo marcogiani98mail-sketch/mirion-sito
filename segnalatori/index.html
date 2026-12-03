@@ -103,6 +103,8 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
   .tuo { grid-template-columns: 1fr; justify-items: start; }
   .premi th:nth-child(3), .premi td:nth-child(3) { display: none; }
   .premi th, .premi td { padding: 9px 6px; }
+  .premi th:nth-child(2), .premi td:nth-child(2) { display: none; }
+  .premi .tot { white-space: nowrap; } .premi .tot small { white-space: normal; }
   .nuova { grid-template-columns: 1fr; }
   /* da telefono le schede stanno in fondo, come in un'app */
   body.in-app main { padding-bottom: 90px; }
@@ -225,9 +227,9 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       <section class="blocco vetro">
         <h2>Quanto prendi</h2>
         <p class="nota" style="margin-top:10px"><b>Condizioni di lancio</b>, valide per chi entra adesso e fino al 31 marzo 2027, la fine della prova Alpha. Poi possono cambiare, per tutti i livelli: te lo diciamo prima, e i premi già maturati restano tuoi.</p>
-        <p><b>Il 20% dell'avvio e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. Ecco i conti sui tre pacchetti per B&amp;B e case vacanza:</p>
+        <p id="quota"><b>Il 20% dell'avvio e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. Ecco i conti sui tre pacchetti per B&amp;B e case vacanza:</p>
         <table class="premi">
-          <thead><tr><th>Pacchetto</th><th>Dall'avvio</th><th>Dal canone</th><th>In un anno</th></tr></thead>
+          <thead><tr id="premi-testa"><th>Pacchetto</th><th>Dall'avvio</th><th>Dal canone</th><th>In un anno</th></tr></thead>
           <tbody id="premi"></tbody>
         </table>
         <p class="nota" id="nota-31"><b>Chi prenota entro il 31 dicembre</b> non paga l'avvio: al posto del 20% ti diamo un premio fisso di 30 €, più il 10% del canone per 12 mesi come sempre.</p>
@@ -244,16 +246,17 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       </section>
       <section class="blocco vetro">
         <h2>Puoi crescere con noi</h2>
-        <p>Stiamo costruendo la squadra che vende Mirion. Chi lavora bene e che impariamo a conoscere sale di livello: più cose da fare, più strumenti, un premio più alto. Le cifre dei livelli sopra il primo le decidiamo insieme, a voce.</p>
+        <p>Stiamo costruendo la squadra che vende Mirion, e tutta la squadra fa capo a Leonardo. Chi lavora bene e che impariamo a conoscere sale di livello: più cose da fare, più strumenti, un premio più alto. Su un cliente «Con IA», in un anno, prendi <b>128,80 €</b> da segnalatore e <b>193,20 €</b> da venditore.</p>
+        <p class="nota"><b>Chi cresce non perde niente.</b> Se diventi Venditore o Responsabile di zona entro il 31 marzo 2027, le tue condizioni restano queste almeno fino al 31 marzo 2028, anche se nel frattempo cambiano per chi entra dopo.</p>
         <div class="livelli3">
           <div class="livello ora"><span class="n">Livello 1</span><h3>Segnalatore</h3><p>Giri il tuo link a chi conosci.</p>
-            <ul><li>Il tuo codice e questa pagina</li><li>Leonardo che ti segue</li><li>Il 20% dell'avvio e il 10% del canone per un anno</li></ul>
+            <ul><li>Il tuo codice e questa pagina</li><li>Leonardo che ti segue</li><li><b>Il 20% dell'avvio e il 10% del canone</b> per un anno</li></ul>
             <span class="serve">Per partire: l'accordo firmato.</span></div>
           <div class="livello"><span class="n">Livello 2</span><h3>Venditore</h3><p>Fai vedere tu la demo e accompagni il cliente fino alla prenotazione.</p>
-            <ul><li>La demo sul tablet con le schede delle strutture</li><li>Le persone da chiamare per la demo, nella tua zona</li><li>Un premio più alto</li></ul>
+            <ul><li>La demo sul tablet con le schede delle strutture</li><li>Le persone da chiamare per la demo, nella tua zona</li><li><b>Il 30% dell'avvio e il 15% del canone</b> per un anno</li></ul>
             <span class="serve">Ci si arriva con 3 clienti paganti e una giornata di demo insieme a Leonardo.</span></div>
           <div class="livello"><span class="n">Livello 3</span><h3>Responsabile di zona</h3><p>Segui una zona e i venditori che ci lavorano.</p>
-            <ul><li>La tua zona</li><li>Un premio anche sui clienti della zona</li><li>Le riunioni con Marco sulle novità</li></ul>
+            <ul><li>La tua zona</li><li><b>Il 30% e il 15%</b> sui clienti tuoi</li><li><b>Più il 5% del canone</b> di tutti i clienti della zona, per un anno</li><li>Le riunioni con Marco sulle novità</li></ul>
             <span class="serve">Ci si arriva con 10 clienti paganti e almeno 2 venditori nella zona.</span></div>
         </div>
       </section>
@@ -267,6 +270,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
           <li><b>Il cliente decide da solo.</b> Se dice no, va bene così.</li>
           <li>Puoi smettere quando vuoi. I premi già maturati restano tuoi.</li>
           <li><b>Sono condizioni di lancio</b>, fino al 31 marzo 2027: dopo possono cambiare. Ti avvisiamo prima; quello che hai già maturato non cambia.</li>
+          <li><b>Chi sale di livello entro il 31 marzo 2027</b> tiene le sue condizioni almeno fino al 31 marzo 2028.</li>
         </ul>
       </section>
     </div>
@@ -365,11 +369,15 @@ $('schede').addEventListener('click', e => { const b = e.target.closest('[data-v
 
 // il premio di una persona che paga: avvio (20%, 30 € fissi se ha prenotato entro il 31-12, niente per l'Alpha) + 10% del canone per i mesi pagati, al massimo 12
 const mesiDa = dal => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number), d = new Date(); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }
-function premio (p) {
-  const [, canone, avvio] = PACCHETTI[p.pacchetto] ?? PACCHETTI.ia
-  const a = p.avvio === 'entro31' ? 30 : p.avvio === 'alpha' ? 0 : avvio * 0.2
-  if (p.stato === 'pagante') return { ora: a + canone * 0.1 * mesiDa(p.pagaDal), anno: a + canone * 1.2 }
-  if (p.stato === 'prenotato') return { ora: 0, anno: a + canone * 1.2 }
+// le quote per livello (Marco, 3-12): 1 = 20% + 10%; 2 e 3 = 30% + 15% (il 3 prende anche il 5% del canone dei clienti della zona, contato a parte)
+const QUOTE = { 1: [0.2, 0.1], 2: [0.3, 0.15], 3: [0.3, 0.15] }
+const quote = liv => QUOTE[liv] ?? QUOTE[1]
+const annoDi = ([, canone, avvio], liv) => { const [qa, qc] = quote(liv); return avvio * qa + canone * qc * 12 }
+function premio (p, liv = SCHEDA?.livello ?? 1) {
+  const [, canone, avvio] = PACCHETTI[p.pacchetto] ?? PACCHETTI.ia, [qa, qc] = quote(liv)
+  const a = p.avvio === 'entro31' ? 30 : p.avvio === 'alpha' ? 0 : avvio * qa
+  if (p.stato === 'pagante') return { ora: a + canone * qc * mesiDa(p.pagaDal), anno: a + canone * qc * 12 }
+  if (p.stato === 'prenotato') return { ora: 0, anno: a + canone * qc * 12 }
   return { ora: 0, anno: 0 }
 }
 function oggi () {
@@ -378,8 +386,10 @@ function oggi () {
   $('numeri').innerHTML = [[ps.length, 'persone'], [ps.filter(p => p.stato === 'prenotato' || p.stato === 'pagante').length, 'hanno prenotato'], [paga, 'pagano'], [euro(ora), 'premi maturati']]
     .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')
   const serve = liv === 1 ? 3 : 10
-  $('prossimo').innerHTML = `<b>Livello ${liv}, ${LIVELLI[liv - 1]}.</b> ` + (liv >= 3 ? 'Sei al livello più alto.' : paga >= serve ? `Hai ${paga} clienti paganti: parlane con Leonardo per salire di livello.` : `Ti ${serve - paga === 1 ? 'manca 1 cliente pagante' : 'mancano ' + (serve - paga) + ' clienti paganti'} per diventare ${LIVELLI[liv]}.`) +
-    (anno ? ` Con chi ha prenotato o paga, in un anno arrivi a circa ${euro(anno)}.` : '')
+  const piu = liv === 1 ? ` Da Venditore, su un cliente «Con IA», prendi ${euro(annoDi(PACCHETTI.ia, 2))} in un anno invece di ${euro(annoDi(PACCHETTI.ia, 1))}.` : liv === 2 ? ' Da Responsabile di zona prendi anche il 5% del canone di tutti i clienti della zona.' : ''
+  const annoSu = anno && liv === 1 ? ps.reduce((s, p) => s + premio(p, 2).anno, 0) : 0
+  $('prossimo').innerHTML = `<b>Livello ${liv}, ${LIVELLI[liv - 1]}.</b> ` + (liv >= 3 ? 'Sei al livello più alto.' : paga >= serve ? `Hai ${paga} clienti paganti: parlane con Leonardo per salire di livello.` : `Ti ${serve - paga === 1 ? 'manca 1 cliente pagante' : 'mancano ' + (serve - paga) + ' clienti paganti'} per diventare ${LIVELLI[liv]}.`) + piu +
+    (anno ? ` Con chi ha prenotato o paga, in un anno arrivi a circa ${euro(anno)}${annoSu > anno ? ` (da Venditore sarebbero ${euro(annoSu)})` : ''}.` : '')
   $('barra').style.width = (liv >= 3 ? 100 : Math.min(100, paga / serve * 100)) + '%'
 }
 function persone () {
@@ -399,9 +409,12 @@ $('nuova').addEventListener('submit', e => {
 })
 
 function premi () {
-  $('premi').innerHTML = Object.values(PACCHETTI).map(([nome, canone, avvio]) => {
-    const a = avvio * 0.2, c = canone * 0.1
-    return `<tr><td><b>${nome}</b><small>${canone} €/mese, avvio ${avvio} €</small></td><td>${euro(a)}${ENTRO ? '<small>entro il 31-12: 30 €</small>' : ''}</td><td>${euro(c)} al mese</td><td class="tot">${euro(a + c * 12)}${ENTRO ? `<small>entro il 31-12: ${euro(30 + c * 12)}</small>` : ''}</td></tr>`
+  const liv = SCHEDA?.livello ?? 1, [qa, qc] = quote(liv), su = liv === 1
+  $('quota').innerHTML = `<b>Il ${qa * 100}% dell'avvio e il ${qc * 100}% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga${liv === 3 ? ', più il 5% del canone dei clienti della zona' : ''}. Ecco i conti sui tre pacchetti per B&amp;B e case vacanza:`
+  $('premi-testa').innerHTML = `<th>Pacchetto</th><th>Dall'avvio</th><th>Dal canone</th><th>In un anno</th>${su ? '<th>Da Venditore</th>' : ''}`
+  $('premi').innerHTML = Object.values(PACCHETTI).map(pk => {
+    const [nome, canone, avvio] = pk, a = avvio * qa, c = canone * qc
+    return `<tr><td><b>${nome}</b><small>${canone} €/mese, avvio ${avvio} €</small></td><td>${euro(a)}${ENTRO ? '<small>entro il 31-12: 30 €</small>' : ''}</td><td>${euro(c)} al mese</td><td class="tot">${euro(a + c * 12)}${ENTRO ? `<small>entro il 31-12: ${euro(30 + c * 12)}</small>` : ''}</td>${su ? `<td class="tot">${euro(annoDi(pk, 2))}</td>` : ''}</tr>`
   }).join('')
   if (!ENTRO) $('nota-31').hidden = true
 }
@@ -415,7 +428,7 @@ document.addEventListener('click', e => {
 const q = new URLSearchParams(location.search), io = leggi()
 if (io.token && io.scheda) {
   apri(io.scheda)
-  chiama('/segnalatore/io').then(d => { io.scheda = d.scheda; scrivi(io); SCHEDA = d.scheda; vai(location.hash.slice(1) || 'oggi') })
+  chiama('/segnalatore/io').then(d => { io.scheda = d.scheda; scrivi(io); SCHEDA = d.scheda; premi(); vai(location.hash.slice(1) || 'oggi') })
     .catch(err => { if (err.stato === 401) { scrivi({}); location.reload() } })
 } else if (q.get('c')) { document.querySelector('#entra [name=codice]').value = q.get('c'); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
 </script>
