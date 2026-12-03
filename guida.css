@@ -1,0 +1,149 @@
+/* La guida da telefono (Marco, 3-12-2026: «da telefono è troppo caotico … una guida che ci sta a schermo con le animazioni
+   che fanno vedere come si fa, tasto avanti, tornare indietro e alla home»). Solo sotto i 760px: dal computer si prova il gestionale.
+   Una schermata alla volta, tutta dentro lo schermo. */
+.guida { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; height: 100dvh;
+  color: var(--testo); background-color: var(--fondo);
+  background-image:
+    radial-gradient(500px 420px at 90% -5%, color-mix(in srgb, var(--viola) 36%, transparent), transparent 70%),
+    radial-gradient(480px 380px at -15% 85%, color-mix(in srgb, var(--blu) 14%, transparent), transparent 70%);
+  background-repeat: no-repeat; overscroll-behavior: contain; touch-action: pan-y; }
+.guida[hidden] { display: none; }
+html.con-guida, html.con-guida body { overflow: hidden; }
+
+/* la cima: casa, barra dei passi, chiudi */
+.g-cima { display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top) + 10px) 14px 8px; }
+.g-ic { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; cursor: pointer; color: var(--testo);
+  background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
+.g-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.g-barra { flex: 1; display: flex; gap: 5px; }
+.g-barra i { flex: 1; height: 5px; border-radius: 3px; background: var(--linea-forte); overflow: hidden; position: relative; }
+.g-barra i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--lilla), var(--arancio)); transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+.g-barra i.fatto::after { transform: scaleX(1); }
+
+/* le schermate */
+.g-passi { position: relative; overflow: hidden; }
+.g-passo { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto; gap: 18px; padding: 4px 22px 8px;
+  opacity: 0; transform: translateX(40px); pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+.g-passo.prima { transform: translateX(-40px); }
+.g-passo.attivo { opacity: 1; transform: none; pointer-events: auto; }
+.g-passo h2 { font: 800 clamp(1.7rem, 8vw, 2.3rem)/1.05 var(--titoli); letter-spacing: -.04em; margin: 0; }
+.g-passo p { color: var(--testo-2); font-size: 1rem; line-height: 1.5; margin: 0; }
+.g-passo .occhiello { margin: 0; }
+.g-scena { height: min(38dvh, 300px); min-height: 170px; display: grid; place-items: center; position: relative; }
+.g-scena.auto { height: auto; min-height: 0; }
+
+/* il fondo: indietro, avanti */
+.g-fondo { display: flex; gap: 10px; padding: 10px 16px calc(env(safe-area-inset-bottom) + 14px); }
+.g-fondo button { height: 54px; border-radius: 16px; font: 700 1rem var(--corpo); cursor: pointer; }
+.g-indietro { flex: none; width: 54px; color: var(--testo); background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); display: grid; place-items: center; }
+.g-indietro svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.g-indietro:disabled { opacity: .35; }
+.g-avanti { flex: 1; color: #1a0f1c; border: 0; background: linear-gradient(90deg, var(--lilla), var(--arancio)); box-shadow: 0 10px 30px -12px var(--rosa); }
+.g-fondo.nascosto .g-avanti { visibility: hidden; }
+
+/* 1. dieci posti diventano uno */
+.g-uno { position: relative; width: min(270px, 74vw); aspect-ratio: 1; }
+.g-uno .logo { position: absolute; inset: 0; margin: auto; width: 38%; height: 38%; filter: drop-shadow(0 18px 40px color-mix(in srgb, var(--viola) 65%, transparent)); }
+.g-uno span { position: absolute; left: 50%; top: 50%; font: 600 .74rem/1 var(--corpo); white-space: nowrap; padding: .55em .85em; border-radius: 99px; color: var(--testo-2);
+  background: color-mix(in srgb, var(--carta) 90%, transparent); border: 1px solid var(--linea-forte); translate: -50% -50%; }
+.attivo .g-uno span { animation: entra 3.6s cubic-bezier(.6,0,.3,1) var(--r, 0s) infinite; }
+.attivo .g-uno .logo { animation: accende 3.6s ease infinite; }
+@keyframes entra { 0% { transform: rotate(var(--a)) translateY(-118px) rotate(calc(var(--a) * -1)); opacity: 0; }
+  10%, 40% { transform: rotate(var(--a)) translateY(-118px) rotate(calc(var(--a) * -1)); opacity: 1; }
+  68%, 100% { transform: rotate(var(--a)) translateY(0) rotate(calc(var(--a) * -1)) scale(.3); opacity: 0; } }
+@keyframes accende { 0%, 50% { transform: scale(.85); } 68% { transform: scale(1.12); } 80%, 100% { transform: scale(1); } }
+
+/* 2. i settori */
+.g-settori { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-settori button { min-height: 66px; padding: 10px 12px; border-radius: 16px; text-align: left; font: 650 .95rem/1.2 var(--corpo); color: var(--testo); cursor: pointer;
+  background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); display: flex; align-items: center; gap: 10px; }
+.g-settori button svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.g-settori button[aria-pressed="true"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(120deg, var(--lilla), var(--arancio)); }
+.g-settori button[aria-pressed="true"] svg { stroke: #1a0f1c; }
+
+/* il telefono finto */
+.g-tel { width: min(230px, 64vw); height: 100%; border-radius: 28px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  background: color-mix(in srgb, var(--carta) 92%, transparent); border: 1px solid var(--linea-forte); box-shadow: 0 30px 60px -30px #000, 0 0 0 6px color-mix(in srgb, var(--carta-2) 70%, transparent); }
+.g-tel .t { font: 800 1rem/1 var(--titoli); display: flex; justify-content: space-between; align-items: baseline; }
+.g-tel .t small { font: 600 .62rem/1 var(--corpo); color: var(--tenue); letter-spacing: .1em; text-transform: uppercase; }
+.g-riga { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 12px; font-size: .78rem; line-height: 1.25;
+  background: var(--carta-2); border: 1px solid var(--linea); opacity: 0; transform: translateY(10px); }
+.g-riga .spunta { flex: none; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--linea-forte); display: grid; place-items: center; }
+.g-riga .spunta svg { width: 12px; height: 12px; fill: none; stroke: #1a0f1c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.attivo .g-riga { animation: riga .5s ease forwards; animation-delay: var(--r); }
+.attivo .g-riga.si .spunta { animation: spunta .3s ease forwards; animation-delay: calc(var(--r) + 1.6s); }
+.attivo .g-riga.si .spunta svg { animation: compare .2s ease forwards; animation-delay: calc(var(--r) + 1.7s); }
+.attivo .g-riga.si .testo { animation: barra .3s ease forwards; animation-delay: calc(var(--r) + 1.7s); }
+@keyframes riga { to { opacity: 1; transform: none; } }
+@keyframes spunta { to { background: var(--bene); border-color: var(--bene); } }
+@keyframes compare { to { opacity: 1; } }
+@keyframes barra { to { color: var(--tenue); text-decoration: line-through; } }
+
+/* 3. l'IA prepara, tu approvi */
+.g-bolla { max-width: 88%; padding: 9px 11px; border-radius: 14px; font-size: .76rem; line-height: 1.3; opacity: 0; transform: translateY(8px); }
+.g-bolla.lui { background: var(--carta-2); border: 1px solid var(--linea); border-bottom-left-radius: 4px; }
+.g-bolla.noi { align-self: flex-end; background: color-mix(in srgb, var(--viola) 30%, var(--carta-2)); border: 1px solid color-mix(in srgb, var(--viola) 60%, transparent); border-bottom-right-radius: 4px; }
+.g-bolla.noi small { display: block; font: 700 .58rem/1 var(--corpo); letter-spacing: .12em; text-transform: uppercase; color: var(--lilla); margin-bottom: 5px; }
+.g-approva { align-self: flex-end; margin-top: auto; position: relative; font: 700 .8rem/1 var(--corpo); color: #1a0f1c; padding: .8em 1.3em; border-radius: 99px;
+  background: linear-gradient(90deg, var(--lilla), var(--arancio)); opacity: 0; }
+.g-approva::after { content: "Mandato ✓"; position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--bene); opacity: 0; }
+.g-dito { position: absolute; width: 34px; height: 34px; border-radius: 50%; right: 18%; bottom: 8%; opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, #fff 70%, transparent) 0 30%, color-mix(in srgb, #fff 18%, transparent) 31% 100%); }
+.attivo .g-bolla.lui { animation: riga .5s ease .3s forwards; }
+.attivo .g-bolla.noi { animation: riga .5s ease 1.4s forwards; }
+.attivo .g-approva { animation: riga .4s ease 2.4s forwards; }
+.attivo .g-approva::after { animation: compare .3s ease 3.7s forwards; }
+.attivo .g-dito { animation: tocca 1.2s ease 2.9s forwards; }
+@keyframes tocca { 0% { opacity: 0; transform: translate(30px, 30px); } 50% { opacity: 1; transform: none; } 70% { transform: scale(.8); } 100% { opacity: 0; transform: scale(.8); } }
+.g-scrive { display: inline-flex; gap: 3px; }
+.g-scrive i { width: 4px; height: 4px; border-radius: 50%; background: var(--lilla); animation: pulsa 1s ease-in-out infinite; }
+.g-scrive i:nth-child(2) { animation-delay: .15s; } .g-scrive i:nth-child(3) { animation-delay: .3s; }
+@keyframes pulsa { 50% { opacity: .25; } }
+
+/* 4. le caselle */
+.g-caselle { width: min(300px, 86vw); display: grid; gap: 8px; }
+.g-casella { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 14px; font: 600 .9rem/1.2 var(--corpo);
+  background: color-mix(in srgb, var(--carta) 85%, transparent); border: 1px solid var(--linea-forte); }
+.g-casella.base { border-color: color-mix(in srgb, var(--viola) 70%, transparent); }
+.g-casella .spunta { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--linea-forte); display: grid; place-items: center; }
+.g-casella .spunta svg { width: 14px; height: 14px; fill: none; stroke: #1a0f1c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.g-casella.base .spunta { background: linear-gradient(135deg, var(--lilla), var(--arancio)); border-color: transparent; }
+.g-casella.base .spunta svg { opacity: 1; }
+.attivo .g-casella.si { animation: scelta .35s ease forwards; animation-delay: var(--r); }
+.attivo .g-casella.si .spunta { animation: spuntaviola .3s ease forwards; animation-delay: var(--r); }
+.attivo .g-casella.si .spunta svg { animation: compare .2s ease forwards; animation-delay: var(--r); }
+@keyframes scelta { 50% { transform: scale(1.04); } to { border-color: color-mix(in srgb, var(--viola) 70%, transparent); } }
+@keyframes spuntaviola { to { background: linear-gradient(135deg, var(--lilla), var(--arancio)); border-color: transparent; } }
+
+/* 5. installiamo noi */
+.g-linea { width: min(300px, 86vw); display: grid; gap: 0; position: relative; }
+.g-tappa { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding-bottom: 14px; position: relative; opacity: .35; }
+.g-tappa::before { content: ""; position: absolute; left: 16px; top: 32px; bottom: 0; width: 2px; background: var(--linea-forte); }
+.g-tappa:last-child::before { display: none; }
+.g-tappa .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 .9rem/1 var(--titoli); background: var(--carta-2); border: 1px solid var(--linea-forte); }
+.g-tappa b { display: block; font: 700 .98rem/1.2 var(--titoli); }
+.g-tappa small { color: var(--testo-2); font-size: .82rem; line-height: 1.35; }
+.attivo .g-tappa { animation: tappa .4s ease forwards; animation-delay: var(--r); }
+.attivo .g-tappa .n { animation: spuntaviola .4s ease forwards, nero .4s ease forwards; animation-delay: var(--r); }
+@keyframes tappa { to { opacity: 1; } }
+@keyframes nero { to { color: #1a0f1c; } }
+
+/* 6. la fine */
+.g-azioni { display: grid; gap: 10px; }
+.g-azioni a, .g-azioni button { height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer;
+  font: 700 1rem var(--corpo); color: var(--testo); background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
+.g-azioni .primo { color: #1a0f1c; border: 0; background: linear-gradient(90deg, var(--lilla), var(--arancio)); box-shadow: 0 10px 30px -12px var(--rosa); }
+.g-azioni small { color: var(--tenue); font-weight: 500; font-size: .8rem; }
+.g-fine-logo { width: 84px; height: 84px; filter: drop-shadow(0 16px 36px color-mix(in srgb, var(--viola) 65%, transparent)); }
+.attivo .g-fine-logo { animation: accende 2.4s ease 1; }
+
+/* sul sito, da telefono: il tasto per riaprire la guida */
+.apri-guida { display: none; }
+@media (max-width: 760px) { .apri-guida { display: inline-flex; } }
+
+@media (max-height: 700px) { .g-tappa { padding-bottom: 8px; } .g-tappa small { font-size: .76rem; line-height: 1.3; display: block; } .g-casella { padding: 8px 12px; font-size: .85rem; } }
+@media (max-height: 640px) { .g-scena { height: 30dvh; min-height: 150px; } .g-passo { gap: 12px; } .g-passo p { font-size: .93rem; } .g-settori button { min-height: 54px; } }
+@media (prefers-reduced-motion: reduce) {
+  .g-passo { transition: none; }
+  .guida *, .guida *::before, .guida *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}

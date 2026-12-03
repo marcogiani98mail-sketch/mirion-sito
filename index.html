@@ -25,6 +25,7 @@
      Bozza: online solo con il sì di Marco. -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/guida.css">
 <style>
 :root {
   --fondo: #0f0a11; --carta: #1b151d; --carta-2: #211b23; --linea: #2f2831; --linea-forte: #3d3440;
@@ -289,6 +290,7 @@ footer .privacy { max-width: 44rem; }
       <a href="#alpha">Programma Alpha</a>
       <a href="#come-lavoriamo">Come lavoriamo</a>
       <a href="#chi-siamo">Chi siamo</a>
+      <button class="tasto apri-guida" type="button" data-apri-guida>Guida</button>
       <a class="tasto primario" href="#parliamone">Parliamone</a>
     </nav>
   </div>
@@ -307,8 +309,9 @@ footer .privacy { max-width: 44rem; }
         <p class="lead">Fogli, chat, agende, quaderni, programmi che non si parlano. Mirion costruisce gestionali, app e siti attorno a come lavori, sopra quello che usi già, con l'intelligenza artificiale dentro quando serve.</p>
         <div class="chips"><span>Gestionali</span><span>App</span><span>Siti</span><span>Collegamenti</span><span class="ia">con l'IA dentro</span></div>
         <div class="azioni">
-          <a class="tasto primario" href="#parliamone">Raccontaci cosa ti fa perdere tempo</a>
-          <a class="tasto" href="#demo">Prova le demo</a>
+          <!-- 3-12-2026, Marco: «da computer invece provano il gestionale»; da telefono c'è la guida (guida.js) -->
+          <a class="tasto primario" href="#demo">Prova il gestionale</a>
+          <a class="tasto" href="#parliamone">Raccontaci cosa ti fa perdere tempo</a>
         </div>
       </div>
       <div class="scena" aria-hidden="true">
@@ -385,7 +388,7 @@ footer .privacy { max-width: 44rem; }
   <section class="blocco" id="demo">
     <div class="contenitore">
       <div class="titolo-blocco appare">
-        <p class="occhiello">Prova le demo</p>
+        <p class="occhiello">Prova il gestionale</p>
         <h2>Guarda Mirion al lavoro, <span class="sfuma">senza registrarti.</span></h2>
         <p>Demo guidate con dati di esempio: scegli il lavoro più vicino al tuo e tocca le schermate come se fossero tue.</p>
       </div>
@@ -575,5 +578,6 @@ footer .privacy { max-width: 44rem; }
   if (daLink) document.getElementById('attiva').scrollIntoView();
 })();
 </script>
+<script src="/guida.js" defer></script>
 </body>
 </html>
