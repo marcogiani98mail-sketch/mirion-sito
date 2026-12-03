@@ -348,14 +348,15 @@ function contatto () {
 }
 // «Prenota il vostro posto» (Marco e Sava, 2-12-2026): prezzi, canone e contatore dei posti stanno sulla pagina del sito, qui solo il link.
 // Posti contati per settore: Alpha (i primi 2) e Beta (10, si apre quando l'Alpha è prenotata).
+// 3-12-2026, Marco: sei pagine Prenota, una per settore; il tasto porta dritto a quella del settore della demo.
 const SETTORE_SITO = { bb: 'bb', ar: 'artigiani', be: 'estetica', pa: 'palestre', ga: 'guide' }
-const SU_PRENOTA = new Set(['bb', 'ar', 'be', 'pa']) // i settori con i posti sulla pagina Prenota; gli altri (guide) chiedono l'invito
+const SU_PRENOTA = new Set(['bb', 'ar', 'be', 'pa', 'ga'])
 function prenota () {
   if (!SU_PRENOTA.has(N.k)) return h('div', { class: 'blocco' }, h('h2', {}, ic('check-square'), 'Volete Mirion per il vostro lavoro?'),
     h('p', { class: 'piccolo', style: { margin: '0 0 10px' } }, 'Per il vostro settore partiamo con pochi posti, su invito, da gennaio 2027. Chiedete l\'invito: vi richiamiamo noi. Non costa nulla e non vi impegna.'),
     h('div', { class: 'azioni', style: { justifyContent: 'flex-start' } },
       h('a', { class: 'bot', href: 'https://mirionsoftware.com/invito/', target: '_blank', rel: 'noopener' }, ic('paper-plane-right'), 'Chiedete l\'invito')))
-  const url = 'https://mirionsoftware.com/prenota/?' + (tessera?.codice ? 't=' + encodeURIComponent(tessera.codice) : 'n=' + SETTORE_SITO[N.k])
+  const url = 'https://mirionsoftware.com/prenota/' + SETTORE_SITO[N.k] + '/' + (tessera?.codice ? '?t=' + encodeURIComponent(tessera.codice) : '')
   return h('div', { class: 'blocco' }, h('h2', {}, ic('check-square'), 'Prenotate il vostro posto'),
     h('p', { class: 'piccolo', style: { margin: '0 0 10px' } }, 'L\'Alpha parte l\'8 gennaio 2027, la Beta dal 18 gennaio. I posti sono contati per ogni settore. Sulla pagina trovate quanti ne restano, i prezzi e cosa succede dopo la prova. Prenotare non costa nulla e non vi impegna.'),
     h('div', { class: 'azioni', style: { justifyContent: 'flex-start' } },
