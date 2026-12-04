@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prenota il tuo sito · Mirion</title>
+<meta name="description" content="Un sito su misura per la tua attività, fatto da Mirion: chiaro, veloce e collegato a quello che fai. Su preventivo, prenotare non costa nulla.">
+<meta name="theme-color" content="#0f0a11">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="/posti.css">
+<!-- 4-12-2026, Marco: «su prenota … fai una parte per i siti web». I siti si prenotano come servizio, su preventivo: non c'è un listino,
+     quindi nessun prezzo. La richiesta arriva a Marco come le idee del sito (POST /lista, origine «idea», testo che comincia con «SITO WEB»). -->
+<style>[hidden]{display:none!important}
+.settori a.siti[aria-current="page"] { border-style: solid; }
+.blocco-sito { margin-top: 30px; }
+.blocco-sito h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; }
+.blocco-sito .aiuto { color: var(--tenue); font-size: .93rem; margin-top: 6px; }
+.scelte { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.scelte button { font: 600 .92rem/1.2 var(--corpo); color: var(--testo-2); padding: .75em 1.05em; border-radius: 99px; cursor: pointer; text-align: left;
+  background: color-mix(in srgb, var(--carta) 80%, transparent); border: 1px solid var(--linea-forte); }
+.scelte button[aria-pressed="true"] { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+.tipi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.tipi button { text-align: left; padding: 18px 20px; border-radius: 18px; cursor: pointer; color: inherit; font: inherit; display: grid; gap: 6px; align-content: start;
+  background: color-mix(in srgb, var(--carta) 74%, transparent); border: 1px solid var(--linea-forte); transition: border-color .15s, transform .15s; }
+.tipi button:hover { border-color: var(--viola); transform: translateY(-2px); }
+.tipi button[aria-pressed="true"] { border-color: var(--lilla); box-shadow: 0 0 0 2px color-mix(in srgb, var(--lilla) 45%, transparent); }
+.tipi b { font: 700 1.1rem/1.2 var(--titoli); }
+.tipi span { color: var(--testo-2); font-size: .9rem; }
+/* quello che è solo da leggere: senza riquadro */
+.come { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px; }
+.come div { padding-top: 14px; border-top: 1px solid var(--linea-forte); }
+.come b { font: 700 1.05rem/1.25 var(--titoli); display: block; }
+.come span { color: var(--testo-2); font-size: .92rem; }
+.prezzo { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 18px 0; border-top: 1px solid var(--linea-forte); border-bottom: 1px solid var(--linea-forte); }
+.prezzo b { font: 800 1.6rem/1 var(--titoli); }
+.prezzo span { color: var(--testo-2); }
+.vedi-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: -8px 0 6px; }
+.vedi-demo a { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 1.2rem; border-radius: 14px; text-decoration: none; font: 600 .95rem var(--corpo);
+  color: var(--testo); background: color-mix(in srgb, var(--carta-2) 85%, transparent); border: 1px solid var(--linea-forte); transition: border-color .15s, transform .15s; }
+.vedi-demo a:hover { border-color: var(--viola); transform: translateY(-1px); }
+.vedi-demo svg { width: 18px; height: 18px; fill: var(--lilla); }
+.vedi-demo small { color: var(--tenue); font-size: .85rem; }
+.modulo { margin-top: 34px; }
+#form { padding: 0; display: block; }
+.campi { padding: 26px; display: grid; gap: 12px; }
+@media (max-width: 520px) { .campi { padding: 20px; } }
+@media (max-width: 860px) { .tipi, .come { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .vedi-demo a { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<header class="cima"><div class="largo">
+  <a class="marchio" href="/"><img src="/favicon.svg" alt="">Mirion</a>
+  <a class="torna" href="/">Torna al sito</a>
+</div></header>
+
+<main class="largo">
+  <section class="testa">
+    <p class="occhiello">Siti web</p>
+    <h1>Il tuo sito, <span class="sfuma">su misura.</span></h1>
+    <p class="lead">Chiaro, veloce e collegato a quello che fai davvero: chi lo apre trova subito come contattarti, prenotare o venire da te. Lo scriviamo con te, lo mettiamo online noi e, se vuoi, lo colleghiamo al tuo gestionale Mirion. Il prezzo è su preventivo: prenotare non costa nulla e non ti impegna.</p>
+  </section>
+
+  <p class="occhiello" id="et-settore">Cosa vuoi prenotare</p>
+  <div class="settori" role="group" aria-labelledby="et-settore">
+    <a href="/prenota/bb/">B&amp;B e case vacanza</a><a href="/prenota/artigiani/">Artigiani</a><a href="/prenota/estetica/">Estetica e parrucchieri</a><a href="/prenota/palestre/">Palestre</a><a href="/prenota/guide/">Guide alpine</a><a href="/prenota/immobiliare/">Agenzie immobiliari</a><a class="siti" href="/prenota/sito/" aria-current="page">Siti web</a>
+  </div>
+  <div class="vedi-demo"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Visualizza un esempio</span></a><small>Il sito di Mirion l'abbiamo fatto noi, così.</small></div>
+
+  <div class="come">
+    <div><b>Lo scriviamo con te</b><span>Testi, foto e colori della tua attività: niente modelli uguali per tutti.</span></div>
+    <div><b>Lo mettiamo online noi</b><span>Dominio, indirizzo e Google: ci pensiamo noi, tu non configuri niente.</span></div>
+    <div><b>Si collega a Mirion</b><span>Se lo vuoi, prenotazioni e richieste dal sito arrivano da sole nel tuo gestionale.</span></div>
+  </div>
+
+  <form id="form" novalidate>
+    <section class="blocco-sito">
+      <h2>Che sito ti serve?</h2>
+      <p class="aiuto">Tocca quello che si avvicina di più. Se non lo sai ancora, va bene lo stesso: ne parliamo.</p>
+      <div class="tipi" data-gruppo="tipo" data-uno>
+        <button type="button" aria-pressed="false"><b>Sito vetrina</b><span>Chi sei, cosa fai, dove sei e come contattarti. Una o poche pagine.</span></button>
+        <button type="button" aria-pressed="false"><b>Sito con prenotazioni</b><span>I clienti prenotano, chiedono un preventivo o un appuntamento dal sito.</span></button>
+        <button type="button" aria-pressed="false"><b>Rifare il sito che ho</b><span>Hai già un sito ma è vecchio, lento o non lo aggiorni mai.</span></button>
+      </div>
+    </section>
+
+    <section class="blocco-sito">
+      <h2>Cosa deve avere</h2>
+      <p class="aiuto">Scegline quante vuoi.</p>
+      <div class="scelte" data-gruppo="cose">
+        <button type="button" aria-pressed="false">Modulo di contatto</button><button type="button" aria-pressed="false">Prenotazioni online</button><button type="button" aria-pressed="false">Più lingue</button>
+        <button type="button" aria-pressed="false">Galleria di foto</button><button type="button" aria-pressed="false">Mappa e orari</button><button type="button" aria-pressed="false">Recensioni</button>
+        <button type="button" aria-pressed="false">Notizie e offerte</button><button type="button" aria-pressed="false">Collegato al gestionale Mirion</button><button type="button" aria-pressed="false">Ho già il dominio</button>
+      </div>
+      <label class="campo" style="margin-top:16px"><span>Il tuo sito di oggi o quello di uno che ti piace <em>(se c'è)</em></span><input type="text" name="esempio" maxlength="200" placeholder="Es. www.miaattivita.it"></label>
+      <label class="campo" style="margin-top:12px"><span>Raccontaci la tua idea <em>(se vuoi)</em></span><textarea name="idea" maxlength="1500" placeholder="Cosa deve fare il sito, per chi è, cosa non ti piace di quello che hai…"></textarea></label>
+    </section>
+
+    <div class="prezzo"><b>Su preventivo</b><span>Ogni sito è diverso: dopo la prenotazione ti diciamo il prezzo esatto, prima di cominciare. Fino ad allora non firmi e non paghi nulla.</span></div>
+
+    <section class="modulo">
+      <div class="riepilogo vetro">
+        <h3>La tua richiesta</h3>
+        <dl id="riepilogo"></dl>
+        <p class="stato" style="margin-top:16px">Dopo la prenotazione ti richiamiamo entro 3 giorni lavorativi per capire cosa ti serve e farti il preventivo.</p>
+      </div>
+      <div class="vetro" id="scatola">
+        <div class="campi">
+          <div class="due">
+            <label class="campo"><span>Nome e cognome</span><input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+            <label class="campo"><span>Nome della tua attività</span><input type="text" name="attivita" autocomplete="organization" maxlength="80" required></label>
+          </div>
+          <div class="due">
+            <label class="campo"><span>Telefono</span><input type="tel" name="telefono" autocomplete="tel" maxlength="20"></label>
+            <label class="campo"><span>Email</span><input type="email" name="mail" autocomplete="email" maxlength="200"></label>
+          </div>
+          <label class="campo"><span>Comune</span><input type="text" name="comune" autocomplete="address-level2" maxlength="60"></label>
+          <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+          <label class="consenso"><input type="checkbox" name="consenso" required><span>Va bene che Mirion usi questi dati solo per richiamarmi e prepararmi il preventivo. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
+          <p class="stato" id="stato" aria-live="polite"></p>
+          <button class="tasto" type="submit" id="invia">Prenota il mio sito</button>
+        </div>
+      </div>
+    </section>
+  </form>
+</main>
+
+<footer><div class="largo">
+  <span>Preferisci parlarne? Marco <a href="tel:+393926980523">392 698 0523</a> · Leonardo <a href="tel:+393452893673">345 289 3673</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+  <span>I dati del modulo servono solo a richiamarti e prepararti il preventivo; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani. <a href="/privacy.html">Informativa completa</a>.</span>
+</div></footer>
+
+<script>
+(function () {
+  var SERVER = 'https://ktjvftzenaqovxrdfphm.supabase.co/functions/v1/alpha';
+  var f = document.getElementById('form');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var sel = function (g) { return Array.prototype.map.call(document.querySelectorAll('[data-gruppo="' + g + '"] [aria-pressed="true"]'), function (b) { return (b.querySelector('b') || b).textContent.trim(); }); };
+  document.querySelectorAll('[data-gruppo]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      if (g.hasAttribute('data-uno')) g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', String(on)); riepilogo();
+    });
+  });
+  f.addEventListener('input', riepilogo);
+  function righe () {
+    var r = [['Servizio', 'Sito web'], ['Tipo', sel('tipo')[0] || 'Da decidere insieme']];
+    if (sel('cose').length) r.push(['Deve avere', sel('cose').join(', ')]);
+    if (f.esempio.value.trim()) r.push(['Sito di oggi o d\'esempio', f.esempio.value.trim()]);
+    if (f.idea.value.trim()) r.push(['L\'idea', f.idea.value.trim()]);
+    r.push(['Prezzo', 'Su preventivo']);
+    return r;
+  }
+  function riepilogo () {
+    document.getElementById('riepilogo').innerHTML = righe().map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1].length > 140 ? x[1].slice(0, 140) + '…' : x[1]) + '</dd>'; }).join('');
+  }
+  riepilogo();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var stato = document.getElementById('stato'), tel = f.telefono.value.trim(), mail = f.mail.value.trim();
+    if (!f.nome.value.trim() || !f.attivita.value.trim()) { stato.className = 'stato errore'; stato.textContent = 'Scrivi il tuo nome e quello dell\'attività.'; return; }
+    if (!tel && !mail) { stato.className = 'stato errore'; stato.textContent = 'Lascia un telefono o una email per richiamarti.'; return; }
+    if (!f.consenso.checked) { stato.className = 'stato errore'; stato.textContent = 'Serve il consenso per poterti richiamare.'; return; }
+    var testo = 'SITO WEB · PRENOTAZIONE DAL SITO\n' + righe().map(function (x) { return x[0] + ': ' + x[1]; }).join('\n');
+    var corpo = { origine: 'idea', nome: f.nome.value, attivita: f.attivita.value, comune: f.comune.value, settore: 'altro2',
+      recapito: [tel, mail].filter(Boolean).join(' · '), ricontatto: tel ? 'telefono' : 'mail', testo: testo, sito: f.sito.value };
+    var invia = document.getElementById('invia');
+    invia.disabled = true; stato.className = 'stato'; stato.textContent = 'Mando la tua richiesta…';
+    fetch(SERVER + '/lista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.errore || 'Non sono riuscito a mandarla.'); }); })
+      .then(function () {
+        document.getElementById('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Sito prenotato <span class="sfuma">✦</span></b><p>Ti richiamiamo entro 3 giorni lavorativi per capire cosa ti serve e farti il preventivo. Fino ad allora non firmi e non paghi nulla.</p></div>';
+        document.getElementById('fatto').focus();
+      })
+      .catch(function (err) { stato.className = 'stato errore'; stato.textContent = err.message === 'Failed to fetch' ? 'Il server non risponde: riprova fra poco o chiamaci.' : err.message; invia.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

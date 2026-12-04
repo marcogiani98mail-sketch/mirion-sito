@@ -5,7 +5,7 @@
   if (!window.matchMedia('(max-width: 760px)').matches || document.body.classList.contains('scegli')) return;
   var main = document.querySelector('main');
   var GRUPPI = [
-    ['I posti', ['.testa', '#et-settore', '#settori', '#contatore']],
+    ['I posti', ['.testa', '#et-settore', '#settori', '#vedi-demo', '#contatore']],
     ['Le funzioni', ['#caselle', '#nota-caselle']],
     ['Il pacchetto', ['#pacchetti', '#chiaro', '.promesse-prenota']],
     ['I tuoi dati', ['#modulo']]
