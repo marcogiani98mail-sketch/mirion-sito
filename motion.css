@@ -1,0 +1,257 @@
+/* Motion graphic della home (4-12-2026, Marco: «non 3d, motion graphic»). Prova in locale.
+   Tutto parte solo se motion.js ha messo la classe .mo su <html>: senza JavaScript il sito resta com'era.
+   Telefono, tablet e PC hanno le stesse animazioni; con «riduci movimento» non si muove niente. */
+
+@property --k { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --gira-luce { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ---------- 0. la barra di avanzamento sotto la cima ---------- */
+.mo-barra { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 20; pointer-events: none;
+  background: linear-gradient(90deg, var(--lilla), var(--rosa) 50%, var(--arancio));
+  transform-origin: 0 50%; transform: scaleX(var(--avanza, 0)); box-shadow: 0 0 14px color-mix(in srgb, var(--rosa) 70%, transparent); }
+
+/* ---------- 1. le luci dello sfondo che si muovono piano ---------- */
+.mo-luci { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.mo-luci i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; opacity: .5;
+  translate: 0 calc(var(--scorre, 0) * var(--v, 1) * -1px); }
+.mo-luci i:nth-child(1) { left: -20vmax; top: 30vh; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--blu) 22%, transparent), transparent); --v: .08; animation: deriva 22s ease-in-out infinite alternate; }
+.mo-luci i:nth-child(2) { right: -24vmax; top: -18vh; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--viola) 30%, transparent), transparent); --v: .14; animation: deriva 26s ease-in-out infinite alternate-reverse; }
+.mo-luci i:nth-child(3) { right: -10vmax; top: 80vh; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--arancio) 14%, transparent), transparent); --v: .2; animation: deriva 30s ease-in-out infinite alternate; }
+@keyframes deriva { from { transform: translate(0, 0) scale(1); } to { transform: translate(8vmax, -6vmax) scale(1.18); } }
+
+/* ---------- 2. i titoli: parola per parola, salgono da sotto una maschera ---------- */
+.mo .mw { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .02em .12em; margin-bottom: -.12em; }
+.mo .mw > span { display: inline-block; transform: translateY(110%) rotate(4deg); opacity: 0; transform-origin: 0 100%;
+  transition: transform .8s cubic-bezier(.2,.9,.25,1.05), opacity .5s ease; transition-delay: calc(var(--p, 0) * 55ms + var(--ritardo, 0ms)); }
+.mo .mo-in > .mw > span { transform: none; opacity: 1; }
+
+/* la frase sfumata: la luce che le passa sopra, ogni tanto */
+.mo .sfuma { background-size: 220% 100%; animation: luccica 7s ease-in-out infinite; }
+@keyframes luccica { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+
+/* gli occhielli: una lineetta che cresce e il testo che si apre */
+.mo .occhiello.mo-el { display: flex; align-items: center; gap: 0; clip-path: inset(0 99% 0 0); transition: clip-path .9s cubic-bezier(.6,0,.2,1), gap .9s cubic-bezier(.6,0,.2,1); }
+.mo .occhiello.mo-el::before { content: ""; height: 2px; width: 0; border-radius: 2px; background: linear-gradient(90deg, var(--lilla), var(--arancio)); transition: width .9s cubic-bezier(.6,0,.2,1); }
+.mo .occhiello.mo-el.mo-in { clip-path: inset(0 -20px 0 0); gap: 12px; }
+.mo .occhiello.mo-el.mo-in::before { width: 28px; }
+.mo .finale .occhiello.mo-el, .mo .centrato .occhiello.mo-el { justify-content: center; }
+
+/* ---------- 3. l'apertura ---------- */
+.mo .apertura .badge, .mo .apertura .lead, .mo .apertura .chips span, .mo .apertura .azioni .tasto {
+  opacity: 0; transform: translateY(16px); filter: blur(6px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.2,.9,.25,1.1), filter .7s ease; transition-delay: var(--ritardo, 0ms); }
+.mo .apertura.mo-in .badge, .mo .apertura.mo-in .lead, .mo .apertura.mo-in .chips span, .mo .apertura.mo-in .azioni .tasto { opacity: 1; transform: none; filter: none; }
+.mo .apertura .risposta { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1) var(--ritardo, 0ms); }
+.mo .apertura.mo-in .risposta { clip-path: inset(-10% -4% -20% 0); }
+
+/* il tasto primario: un riflesso che passa ogni qualche secondo */
+.mo .tasto.primario { position: relative; overflow: hidden; isolation: isolate; }
+.mo .tasto.primario::after { content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: riflesso 5.5s ease-in-out 2.4s infinite; }
+@keyframes riflesso { 0% { transform: translateX(-120%) skewX(-20deg); } 22%, 100% { transform: translateX(220%) skewX(-20deg); } }
+
+/* l'orbita: «dieci posti diventano uno». I dieci arrivano da fuori, poi ogni 9 secondi
+   vengono risucchiati dentro Mirion, il marchio si accende, e tornano fuori. */
+.mo .orbita::before { animation: gira 80s linear infinite reverse; }
+.mo .orbita::after { animation: onda-anello 9s ease-in-out 2.6s infinite; }
+@keyframes onda-anello { 0%, 62% { transform: scale(1); opacity: 1; } 72% { transform: scale(1.35); opacity: 0; } 73% { transform: scale(.6); opacity: 0; } 90%, 100% { transform: scale(1); opacity: 1; } }
+.mo .giro span { transform: rotate(var(--a)) translateY(calc(-41cqw * var(--k))) rotate(calc(var(--a) * -1));
+  animation: posti-entrano 1.1s cubic-bezier(.2,.9,.25,1.15) both, posti-uno 9s cubic-bezier(.65,0,.35,1) 2.6s infinite;
+  animation-delay: calc(var(--n) * 70ms + 300ms), calc(2.6s + var(--n) * 30ms); }
+@keyframes posti-entrano { from { --k: 2.1; } to { --k: 1; } }
+@keyframes posti-uno {
+  0%, 54% { --k: 1; }
+  66% { --k: .04; }
+  80% { --k: .04; }
+  81% { --k: 1.5; }
+  94%, 100% { --k: 1; }
+}
+.mo .giro span i { transition: scale .3s; }
+.mo .cuore { animation: cuore-entra 1s cubic-bezier(.2,.9,.25,1.2) both; }
+@keyframes cuore-entra { from { opacity: 0; transform: scale(.6); } }
+.mo .cuore svg { animation: respira 6s ease-in-out infinite, accendi 9s ease-in-out 2.6s infinite; }
+@keyframes accendi { 0%, 60%, 84%, 100% { filter: drop-shadow(0 24px 50px color-mix(in srgb, var(--viola) 60%, transparent)); scale: 1; }
+  68% { filter: drop-shadow(0 0 60px color-mix(in srgb, var(--rosa) 95%, transparent)) brightness(1.35); scale: 1.16; } }
+.mo .cuore small { position: relative; }
+.mo .alone { animation: respira 6s ease-in-out infinite, alone-forte 9s ease-in-out 2.6s infinite; }
+@keyframes alone-forte { 0%, 60%, 86%, 100% { opacity: 1; } 68% { opacity: 1; inset: 6%; } }
+/* il nome che compare quando i posti sono dentro */
+.mo .cuore .uno { position: absolute; left: 50%; top: calc(100% + 12px); translate: -50% 0; font: 700 clamp(.6rem, 1.8vw, .74rem)/1 var(--corpo); letter-spacing: .2em; text-transform: uppercase;
+  white-space: nowrap; color: var(--arancio); opacity: 0; animation: uno 9s ease-in-out 2.6s infinite; }
+@keyframes uno { 0%, 62% { opacity: 0; transform: translateY(6px); } 68%, 82% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- 4. le sezioni ---------- */
+/* il contenitore .appare non si muove più tutto insieme: si muovono i pezzi dentro */
+.mo .appare.mo-pezzi { opacity: 1; transform: none; }
+
+/* 100%: il numero conta, i mestieri entrano uno dopo l'altro e il numero si colora */
+.mo .numero { font-variant-numeric: tabular-nums; }
+.mo .mestieri li { opacity: 0; transform: translateX(30px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.9,.25,1.05); transition-delay: calc(var(--p) * 110ms); }
+.mo .mestieri.mo-in li { opacity: 1; transform: none; }
+.mo .mestieri .i { transition: color .6s ease, -webkit-text-stroke-color .6s; transition-delay: calc(var(--p) * 110ms + 400ms); }
+.mo .mestieri li:hover .i, .mo .mestieri.mo-in li .i { color: color-mix(in srgb, var(--lilla) 22%, transparent); }
+
+/* promesse: l'icona si disegna, la riga scorre dentro */
+.mo .manifesto .ic { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) .15s; }
+.mo .manifesto .riga.mo-in .ic { stroke-dashoffset: 0; }
+.mo .manifesto .riga > h3, .mo .manifesto .riga > p { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.9,.25,1.05); }
+.mo .manifesto .riga > p { transition-delay: .12s; }
+.mo .manifesto .riga.mo-in > h3, .mo .manifesto .riga.mo-in > p { opacity: 1; transform: none; }
+
+/* esempi: le tessere si aprono dal basso, una dopo l'altra; le righe interne compaiono */
+.mo .tessera.mo-el { opacity: 0; transform: translateY(30px) scale(.97);
+  transition: transform 1.1s cubic-bezier(.2,.9,.25,1), opacity .7s ease, border-color .2s; transition-delay: calc(var(--p) * 130ms); }
+.mo .tessera.mo-el.mo-in { opacity: 1; transform: none; }
+.mo .tessera.mo-el.mo-in:hover { transform: translateY(-3px); transition-delay: 0s; }
+.mo .tessera .mini span { opacity: 0; transform: translateX(-12px); transition: opacity .5s ease, transform .6s ease; transition-delay: calc(var(--q) * 140ms + 700ms); }
+.mo .tessera.mo-in .mini span { opacity: 1; transform: none; }
+.mo .tessera .vai { transition: letter-spacing .3s ease; }
+.mo .tessera:hover .vai { letter-spacing: .2em; }
+
+/* demo: le righe entrano di lato (da sinistra la prima colonna, da destra la seconda) */
+.mo .riga-demo.mo-el { opacity: 0; transform: translateX(calc(var(--lato, -1) * 40px)); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.9,.25,1.05), border-color .15s; transition-delay: calc(var(--p) * 70ms); }
+.mo .riga-demo.mo-el.mo-in { opacity: 1; transform: none; }
+.mo .riga-demo.mo-el.mo-in:hover { transform: translateX(3px); transition-delay: 0s; }
+.mo .riga-demo i { transition: transform .25s ease; }
+.mo .riga-demo:hover i { transform: translateX(4px); }
+.mo .testa-demo svg { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) .2s; }
+.mo .testa-demo.mo-in svg { stroke-dashoffset: 0; }
+
+/* alpha: la fascia colorata scorre piano, la sfera respira */
+.mo .sez-alpha { background-size: 200% 200%; animation: fascia-scorre 16s ease-in-out infinite alternate; }
+@keyframes fascia-scorre { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.mo .sez-alpha::before { animation: sfera 12s ease-in-out infinite alternate; }
+@keyframes sfera { to { transform: translate(-60px, 80px) scale(1.2); } }
+.mo .dentro > div { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.9,.25,1.05); transition-delay: calc(var(--p) * 110ms); }
+.mo .dentro.mo-in > div { opacity: 1; transform: none; }
+.mo .dentro svg { stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1); transition-delay: calc(var(--p) * 110ms + 200ms); }
+.mo .dentro.mo-in svg { stroke-dashoffset: 0; }
+
+/* come lavoriamo: la linea si disegna e i numeri si accendono in fila */
+.mo .linea-tempo::before { transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.6,0,.2,1); }
+.mo .linea-tempo.mo-in::before { transform: none; }
+.mo .linea-tempo li { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.9,.25,1.05); transition-delay: calc(var(--p) * 300ms + 150ms); }
+.mo .linea-tempo.mo-in li { opacity: 1; transform: none; }
+.mo .linea-tempo .n { transform: scale(0); transition: transform .6s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(var(--p) * 300ms + 200ms); }
+.mo .linea-tempo.mo-in .n { transform: none; }
+.mo .linea-tempo.mo-in .n::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lilla);
+  animation: anello 1.1s ease-out both; animation-delay: calc(var(--p) * 300ms + 400ms); }
+@keyframes anello { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+@media (max-width: 900px) {
+  .mo .linea-tempo::before { transform-origin: 50% 0; transform: scaleY(0); }
+  .mo .linea-tempo.mo-in::before { transform: none; }
+}
+.mo .perche li { opacity: 0; transform: translateX(-14px); transition: opacity .5s ease, transform .6s ease; transition-delay: calc(var(--p) * 90ms); }
+.mo .perche.mo-in li { opacity: 1; transform: none; }
+.mo .perche.mo-in li::before { display: inline-block; animation: stella 1.2s ease-out both; animation-delay: calc(var(--p) * 90ms + 200ms); }
+@keyframes stella { from { transform: rotate(-180deg) scale(0); } }
+
+/* chi siamo: la foto si apre a cerchio, il nome sale */
+.mo .cs-foto img { clip-path: circle(0% at 50% 50%); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1); }
+.mo .cs-persona.mo-in .cs-foto img { clip-path: circle(75% at 50% 50%); }
+.mo .cs-foto::before { opacity: 0; transform: scale(.5); transition: opacity 1s ease .4s, transform 1.2s cubic-bezier(.2,.9,.25,1) .4s; }
+.mo .cs-persona.mo-in .cs-foto::before { opacity: 1; transform: none; }
+.mo .cs-persona blockquote, .mo .cs-persona .cs-tel, .mo .cs-persona .cs-ruolo { opacity: 0; transform: translateY(14px); transition: opacity .6s ease .5s, transform .7s ease .5s; }
+.mo .cs-persona .cs-ruolo { transition-delay: .35s; }
+.mo .cs-persona .cs-tel { transition-delay: .65s; }
+.mo .cs-persona.mo-in blockquote, .mo .cs-persona.mo-in .cs-tel, .mo .cs-persona.mo-in .cs-ruolo { opacity: 1; transform: none; }
+
+/* segnalatori: la striscia con la luce che la percorre */
+.mo .striscia { position: relative; overflow: hidden; }
+.mo .striscia::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: conic-gradient(from var(--gira-luce), transparent 0 70%, var(--arancio) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: luce-bordo 4s linear infinite; }
+@keyframes luce-bordo { to { --gira-luce: 360deg; } }
+
+/* parliamone: l'alone pulsa, i contatti saltano dentro */
+.mo .sez-finale::before { animation: respira-alone 7s ease-in-out infinite; }
+@keyframes respira-alone { 50% { transform: scale(1.12); opacity: .75; } }
+.mo .contatti a.mo-el { opacity: 0; transform: translateY(20px) scale(.94); transition: opacity .5s ease, transform .6s cubic-bezier(.3,1.5,.5,1), border-color .15s; transition-delay: calc(var(--p) * 90ms); }
+.mo .contatti a.mo-el.mo-in { opacity: 1; transform: none; }
+.mo .contatti a.mo-el.mo-in:hover { transform: translateY(-2px); transition-delay: 0s; }
+.mo .finale .azioni .tasto, .mo .finale .lead, .mo .finale .chiave-nota { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.9,.25,1.1); transition-delay: var(--ritardo, 0ms); }
+.mo .finale.mo-in .azioni .tasto, .mo .finale.mo-in .lead, .mo .finale.mo-in .chiave-nota { opacity: 1; transform: none; }
+
+/* il passaggio fra le sezioni: le fasce entrano con il bordo che si accende */
+.mo .fascia { position: relative; }
+.mo .fascia::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--lilla), var(--rosa), var(--arancio), transparent);
+  transform: scaleX(0); transition: transform 1.4s cubic-bezier(.6,0,.2,1); }
+.mo .fascia.mo-in::before { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-luci, .mo-barra { display: none; }
+  .mo .mw > span, .mo .mestieri li, .mo .manifesto .riga > *, .mo .tessera.mo-el, .mo .riga-demo.mo-el, .mo .dentro > div, .mo .linea-tempo li,
+  .mo .linea-tempo .n, .mo .perche li, .mo .cs-persona *, .mo .contatti a.mo-el, .mo .finale *, .mo .apertura * { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
+  .mo .giro span { transform: rotate(var(--a)) translateY(-41cqw) rotate(calc(var(--a) * -1)); }
+  .mo .occhiello.mo-el { clip-path: none; }
+  .mo .manifesto .ic, .mo .dentro svg, .mo .testa-demo svg { stroke-dashoffset: 0; }
+  .mo .cuore .uno { display: none; }
+}
+
+/* ===== 4-12-2026, Marco: «fai un misto». Il 3D sopra la motion graphic: profondità leggera, solo CSS (niente librerie). ===== */
+
+/* l'orbita diventa un anello inclinato attorno al marchio, come un pianeta: i posti passano dietro e davanti a Mirion */
+.mo .orbita { perspective: 1100px; }
+.mo .orbita::before, .mo .orbita::after { display: none; }
+.mo .mondo { position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .6s cubic-bezier(.2,.9,.25,1); }
+.mo .piano { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateY(14cqw) rotateX(68deg); }
+.mo .piano .anello { position: absolute; border-radius: 50%; }
+.mo .piano .anello.a1 { inset: 9%; border: 1px dashed color-mix(in srgb, var(--lilla) 45%, transparent); animation: gira 80s linear infinite reverse; }
+.mo .piano .anello.a2 { inset: 0; border: 1px solid color-mix(in srgb, var(--lilla) 12%, transparent);
+  background: radial-gradient(circle closest-side, transparent 70%, color-mix(in srgb, var(--viola) 16%, transparent) 86%, transparent); }
+.mo .piano .anello.a3 { inset: 27%; border: 1px solid color-mix(in srgb, var(--lilla) 22%, transparent); animation: onda-anello 9s ease-in-out 2.6s infinite; }
+.mo .piano .giro, .mo .piano .giro span { transform-style: preserve-3d; }
+.mo .piano .giro span i { animation: gira-in-piedi 60s linear infinite, posti-appaiono 1.1s ease both, posti-spariscono 9s cubic-bezier(.65,0,.35,1) infinite;
+  animation-delay: 0s, calc(var(--n) * 70ms + 300ms), calc(2.6s + var(--n) * 30ms); }
+@keyframes posti-appaiono { from { opacity: 0; } }
+@keyframes posti-spariscono { 0%, 54% { opacity: 1; } 66%, 81% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes gira-in-piedi { from { transform: rotate(0deg) rotateX(-68deg); } to { transform: rotate(-360deg) rotateX(-68deg); } }
+.mo .cuore { transform: translateZ(1px); }
+
+/* i titoli: le parole si ribaltano in avanti invece di salire dritte */
+.mo .mw { perspective: 520px; }
+.mo .mw > span { transform: translateY(55%) rotateX(-80deg); transform-origin: 50% 100%; }
+
+/* il 100% ha spessore e segue il mouse */
+.mo .cento .numero { display: inline-block; transform: perspective(700px) rotateX(var(--nx, 0deg)) rotateY(var(--ny, 0deg)); transition: transform .5s cubic-bezier(.2,.9,.25,1);
+  filter: drop-shadow(0 1px 0 #7a3a8c) drop-shadow(0 2px 0 #64307a) drop-shadow(0 3px 0 #4f2662) drop-shadow(0 4px 0 #3c1d4b) drop-shadow(0 22px 26px rgba(0,0,0,.55)); }
+
+/* le tessere degli esempi arrivano dal fondo, inclinate */
+.mo .tessera.mo-el { transform: perspective(1100px) rotateX(22deg) translateY(50px) translateZ(-60px); transform-origin: 50% 100%; }
+.mo .tessera.mo-el.mo-in { transform: perspective(1100px) rotateX(0) rotateY(0); }
+
+/* quello che si clicca si inclina sotto il mouse, con un riflesso di luce (solo col mouse: sul telefono resta fermo) */
+@media (hover: hover) and (pointer: fine) {
+  .mo .inclina { transform-style: preserve-3d; }
+  .mo .inclina.mo-in:hover, .mo .inclina.striscia:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(6px); transition: transform .12s linear, border-color .2s; }
+  .mo .inclina::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.09), transparent 45%); }
+  .mo .inclina:hover::before { opacity: 1; }
+  .mo .inclina { position: relative; }
+}
+
+/* come lavoriamo: i numeri girano come monete */
+.mo .linea-tempo .n { transform: perspective(400px) rotateY(180deg) scale(.3); }
+.mo .linea-tempo.mo-in .n { transform: perspective(400px) rotateY(0) scale(1); transition-duration: .9s; }
+
+/* chi siamo: la foto si gira verso di te */
+.mo .cs-foto { perspective: 900px; }
+.mo .cs-foto img { transform: rotateY(-40deg) scale(.9); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1), transform 1.2s cubic-bezier(.2,.9,.25,1); }
+.mo .cs-persona:nth-child(even) .cs-foto img { transform: rotateY(40deg) scale(.9); }
+.mo .cs-persona.mo-in .cs-foto img { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mo .mondo, .mo .cento .numero, .mo .cs-foto img, .mo .linea-tempo .n { transform: none !important; }
+}
+
+/* ===== 4-12-2026, Marco: «deve essere immersivo». Lo spazio di particelle dietro a tutto e il volo dentro il marchio scorrendo. ===== */
+.mo-spazio { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* scorrendo l'apertura, la camera vola dentro Mirion: l'orbita si avvicina e svanisce, il testo sale e si allontana */
+.mo .apertura .scena { transform: translateZ(0) scale(calc(1 + var(--volo, 0) * 1.6)); opacity: calc(1 - var(--volo, 0) * 1.3); will-change: transform, opacity; }
+@media (min-width: 901px) { .mo .apertura .contenitore > div:first-child { transform: perspective(900px) translateY(calc(var(--volo, 0) * -60px)) translateZ(calc(var(--volo, 0) * -220px)) rotateX(calc(var(--volo, 0) * 10deg));
+  opacity: calc(1 - var(--volo, 0) * 1.1); transform-origin: 50% 0; } }
+@media (max-width: 900px) { .mo .apertura .scena { transform: scale(calc(1 + var(--volo, 0) * 1.1)); } }
+@media (prefers-reduced-motion: reduce) { .mo-spazio { display: none; } .mo .apertura .scena, .mo .apertura .contenitore > div:first-child { transform: none !important; opacity: 1 !important; } }
