@@ -1,0 +1,22 @@
+/* Il menu da telefono (4-12-2026, Marco: «chi siamo … raggiungibile dalla navigation bar», anche da telefono).
+   Sotto i 760px i link della barra spariscono: al loro posto il tasto Menu apre un pannello con le stesse voci.
+   Niente menu del sistema: un pannello a tema, si chiude toccando fuori, con Esc o scegliendo una voce. */
+.apri-menu { display: none; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--linea-forte); cursor: pointer;
+  background: color-mix(in srgb, var(--carta-2) 80%, transparent); color: var(--testo); place-items: center; }
+.apri-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.apri-menu[aria-expanded="true"] { border-color: var(--viola); }
+.pannello-menu { display: none; }
+@media (max-width: 760px) {
+  /* nella barra restano solo Guida (dove c'è) e Menu; «Parliamone» passa nel pannello, così da telefono non si sovrappone al marchio */
+  .cima nav { gap: 10px; }
+  .cima nav a.tasto.primario { display: none; }
+  .apri-menu { display: inline-grid; }
+  .pannello-menu { position: absolute; left: 16px; right: 16px; top: calc(100% + 8px); padding: 8px; border-radius: 18px; z-index: 20;
+    background: var(--carta); border: 1px solid var(--linea-forte);
+    box-shadow: 0 24px 50px -20px #000; }
+  .pannello-menu.aperto { display: grid; }
+  .pannello-menu a { display: block; padding: 13px 14px; color: var(--testo); text-decoration: none; font: 600 1rem/1.2 var(--corpo); }
+  .pannello-menu a + a { border-top: 1px solid var(--linea); }
+  .pannello-menu a[aria-current="page"] { color: var(--lilla); }
+  .pannello-menu a.primario { margin-top: 6px; border: 0; border-radius: 12px; text-align: center; color: #1a0f1c; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+}

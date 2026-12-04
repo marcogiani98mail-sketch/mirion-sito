@@ -26,6 +26,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/caratteri.css">
 <link rel="stylesheet" href="/guida.css">
+<link rel="stylesheet" href="/menu.css">
 <style>
 :root {
   --fondo: #0f0a11; --carta: #1b151d; --carta-2: #211b23; --linea: #2f2831; --linea-forte: #3d3440;
@@ -291,7 +292,7 @@ footer .privacy { max-width: 44rem; }
       <a href="#demo">Demo</a>
       <a href="#alpha">Programma Alpha</a>
       <a href="#come-lavoriamo">Come lavoriamo</a>
-      <a href="#chi-siamo">Chi siamo</a>
+      <a href="/chi-siamo/">Chi siamo</a>
       <a href="/segnalatori/">Segnalatori</a>
       <button class="tasto apri-guida" type="button" data-apri-guida>Guida</button>
       <a class="tasto primario" href="#parliamone">Parliamone</a>
@@ -518,6 +519,8 @@ footer .privacy { max-width: 44rem; }
         <div class="persona vetro appare"><div class="faccia">MG</div><div><b>Marco Giani</b><div class="ruolo">Sviluppo</div><p>Costruisce i programmi. <a href="tel:+393926980523">+39 392 698 0523</a></p></div></div>
         <div class="persona vetro appare"><div class="faccia">LS</div><div><b>Leonardo Savarese</b><div class="ruolo">Commerciale</div><p>Ti segue dal primo incontro. <a href="tel:+393452893673">+39 345 289 3673</a></p></div></div>
       </div>
+      <!-- 4-12-2026, Marco: la pagina «Chi siamo» a sé -->
+      <p class="decidi appare"><a href="/chi-siamo/">Conoscici meglio: chi siamo e come è nata Mirion →</a></p>
     </div>
   </section>
 
@@ -526,7 +529,7 @@ footer .privacy { max-width: 44rem; }
 <footer>
   <div class="contenitore">
     <a class="marchio" href="#inizio" style="font-size:1.05rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#marchio"/></svg>Mirion</a>
-    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="/segnalatori/">Diventa segnalatore</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/segnalatori/">Diventa segnalatore</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
     <span class="privacy" id="privacy">I dati che ci mandi, se vuoi, servono solo a ricontattarti; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
   </div>
 </footer>
@@ -584,5 +587,6 @@ footer .privacy { max-width: 44rem; }
 })();
 </script>
 <script src="/guida.js" defer></script>
+<script src="/menu.js" defer></script>
 </body>
 </html>
