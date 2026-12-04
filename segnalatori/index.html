@@ -136,6 +136,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
     background: color-mix(in srgb, var(--fondo) 88%, transparent); border-top: 1px solid var(--linea); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   body.in-app .schede button { padding: .6em .75em; font-size: .82rem; }
 }
+.percentuali { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.percentuali div { flex: 1 1 200px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--viola); background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 18%, var(--carta)), var(--carta)); display: grid; gap: 4px; }
+.percentuali b { font: 700 1.9rem/1 var(--titoli); background: linear-gradient(90deg, var(--lilla), var(--arancio)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.percentuali span { color: var(--testo-2); font-size: .9rem; }
+.guadagno { display: grid; gap: 6px; margin-top: 14px; }
+.guadagno > div { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); font-size: .92rem; }
+.guadagno > div span:nth-child(n+2) { text-align: right; } .guadagno small { display: block; color: var(--tenue); font-size: .8rem; }
+.guadagno .g-testa { background: none; border: 0; padding-block: 0; color: var(--tenue); font-size: .78rem; font-weight: 700; }
+.guadagno .g-tot { font-weight: 700; color: var(--testo); }
+@media (max-width: 560px) { .guadagno > div { grid-template-columns: 1.3fr 1fr 1fr; } .guadagno > div span:nth-child(2) { display: none; } }
 .vetrina { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
 .vetrina div { padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
 .vetrina b { font: 700 1.08rem/1.25 var(--titoli); } .vetrina span { color: var(--testo-2); font-size: .93rem; }
@@ -184,7 +194,17 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 
   <section class="blocco vetro">
     <h2>Quanto prendi</h2>
-    <p><b>Un premio di 30 € e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. I clienti non pagano nessun costo di avvio, solo il canone al mese. Su un cliente «Con IA» (59 € al mese) fanno 100,80 € in un anno.</p>
+    <p>Su ogni cliente che hai portato e che paga. I clienti non pagano nessun costo di avvio, solo il canone al mese.</p>
+    <div class="percentuali">
+      <div><b>30 €</b><span>per ogni cliente che hai portato, quando ha pagato il primo mese</span></div>
+      <div><b>10%</b><span>del canone che paga ogni mese, per 12 mesi</span></div>
+    </div>
+    <div class="guadagno">
+      <div class="g-testa"><span>Pacchetto del cliente</span><span>Premio fisso</span><span>10% del canone</span><span>In 12 mesi</span></div>
+      <div><span><b>Base</b><small>39 € al mese</small></span><span>30 €</span><span>3,90 € al mese</span><span class="g-tot">76,80 €</span></div>
+      <div><span><b>Con IA</b><small>59 € al mese</small></span><span>30 €</span><span>5,90 € al mese</span><span class="g-tot">100,80 €</span></div>
+      <div><span><b>Con agenti</b><small>99 € al mese</small></span><span>30 €</span><span>9,90 € al mese</span><span class="g-tot">148,80 €</span></div>
+    </div>
     <p class="nota">Si paga da gennaio 2027, tutto insieme, poi ogni mese quando i premi arrivano a 25 €, con una ricevuta per prestazione occasionale. Si guadagna solo sui clienti che pagano: niente quote per entrare, niente acquisti obbligati. Sono condizioni di lancio, fino al 31 marzo 2027.</p>
   </section>
 
