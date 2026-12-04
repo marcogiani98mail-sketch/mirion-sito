@@ -30,6 +30,13 @@ try { tessera = JSON.parse(localStorage.getItem(MEMO + ':tessera')) } catch {}
   if (tessera?.codice && !(await codiceVero(tessera))) { tessera = null; try { localStorage.removeItem(MEMO + ':tessera') } catch {} }
   const letto = leggiCodice(Q.get('t')), daUrl = letto && (await codiceVero(letto)) ? letto : null
   if (daUrl) { tessera = daUrl; try { localStorage.setItem(MEMO + ':tessera', JSON.stringify(tessera)) } catch {} }
+  // 4-12: il link di un segnalatore è stato aperto: si conta (solo un numero, una volta al giorno per browser) nella sua scheda
+  if (daUrl?.codice?.startsWith('SG-')) {
+    const k = 'mirion-visto:' + daUrl.codice + ':' + new Date().toISOString().slice(0, 10)
+    let gia = false; try { gia = !!localStorage.getItem(k); localStorage.setItem(k, '1') } catch {}
+    if (!gia) fetch('https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/sava/config.json', { cache: 'no-store' }).then(r => r.json())
+      .then(c => c.api && fetch(c.api + '/segnalatore/visto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codice: daUrl.codice }) })).catch(() => {})
+  }
   else if (Q.get('t')) tessera = null // un codice sbagliato non apre la demo di prima
   else if (Q.get('n') && NICCHIE[Q.get('n')]) tessera = { nicchia: Q.get('n'), codice: null } // per Sava e le prove: ?n=bb
 }
