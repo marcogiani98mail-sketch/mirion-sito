@@ -3,7 +3,7 @@
 // storie, post e reel»). Sava segue, mette like, commenta, segna qui com'è andata; «Per Marco» raccoglie cosa dire a Marco.
 // Con l'accesso di Sava è uguale su computer e tablet. Niente parte da solo: i messaggi li manda Sava, a mano, uno per volta.
 import { SETTORI, CERCA } from './contatti-ig.js?v=2026-12-03u'
-import { registra, cambiato, barra } from './sincro.js?v=2026-12-03s'
+import { registra, cambiato, barra } from './sincro.js?v=2026-12-04a'
 
 const MEMO = 'mirion-demo:instagram'
 const enc = encodeURIComponent

@@ -3,7 +3,7 @@
 // quanto ha maturato. Regole nel cervello («Segnalatori»): niente più avvio per i clienti (Marco, 3-12 22:39), quindi un premio fisso
 // (30 €, dal livello 2 50 €) quando il cliente ha pagato il primo mese + 10% del canone per 12 mesi. Si paga a gennaio 2027 tutto insieme (P.IVA).
 // I livelli 2 e 3 sono una proposta: le cifre le decide Marco. Con l'accesso di Sava è uguale su computer e tablet (sincro.js, lettera «s»).
-import { registra, cambiato, barra } from './sincro.js?v=2026-12-03s'
+import { registra, cambiato, barra, dentro } from './sincro.js?v=2026-12-04a'
 
 const MEMO = 'mirion-demo:segnalatori'
 let S = {}
@@ -90,6 +90,8 @@ const benvenuto = x => `Ciao ${x.nome.split(' ')[0]}! Ecco la tua pagina di Miri
 // Sava è il capo dell'area commerciale (Marco, 3-12): tutti stanno sotto di lui e lui sale man mano che salgono i suoi.
 // La sua quota è solo sul canone dei clienti PAGANTI portati dalla squadra, mai sull'ingresso di nuovi segnalatori (rete vendita, non piramide).
 // Cifre approvate da Marco il 3-12: 3% → 5% con 2 venditori → 7% con un responsabile di zona, per 12 mesi.
+// 4-12 (Marco: «lasciali solo a Sava»): gli scalini da capo area si vedono solo quando è entrata Sava con la sua parola d'accesso,
+// non a chi usa la demo senza (per esempio un venditore col tablet).
 const CAPO = [
   { n: 1, nome: 'Capo area', quota: 0.03, serve: 'si parte da qui' },
   { n: 2, nome: 'Capo area con venditori', quota: 0.05, serve: 'almeno 2 venditori in squadra' },
@@ -171,7 +173,7 @@ function elenco (h, ic, ridisegna) {
       h('div', { class: 'contatore' }, h('b', {}, tot.p), h('small', {}, 'contatti portati')),
       h('div', { class: 'contatore' }, h('b', {}, tot.pg), h('small', {}, 'clienti paganti')),
       h('div', { class: 'contatore' }, h('b', {}, euro(tot.m)), h('small', {}, 'premi maturati'))),
-    squadra(h),
+    dentro() ? squadra(h) : null,
     bacheca(h, ridisegna),
     h('div', { class: 'come' }, h('b', {}, 'Le regole in breve'), h('ol', {},
       h('li', {}, 'I clienti non pagano più l\'avvio (Marco, 3-12). Al segnalatore: 30 € a cliente, quando ha pagato il primo mese, e il 10% del canone per 12 mesi, solo sui clienti che pagano.'),
@@ -180,7 +182,7 @@ function elenco (h, ic, ridisegna) {
       h('li', {}, 'Se il lavoro diventa continuo (Venditore, Responsabile) o supera i 5.000 € l\'anno: accordo nuovo e, se serve, P.IVA del venditore (vedi «Ricerca segnalatori» e Punti legali).'),
       h('li', {}, 'Sono condizioni di lancio (Marco, 3-12): valgono fino al 31-3-2027, fine dell\'Alpha; poi possono cambiare, per tutti i livelli, con avviso. I premi già maturati restano.'),
       h('li', {}, 'Venditore e Responsabile di zona: 50 € a cliente + 15% del canone; il Responsabile anche il 5% del canone dei clienti della zona. Chi sale entro il 31-3-2027 tiene le sue condizioni almeno fino al 31-3-2028.'),
-      h('li', {}, 'Tutti stanno sotto Sava, capo dell\'area commerciale: lui sale man mano che salgono i suoi. Premi solo su clienti che pagano, mai per aver fatto entrare qualcuno.'),
+      dentro() ? h('li', {}, 'Tutti stanno sotto Sava, capo dell\'area commerciale: lui sale man mano che salgono i suoi. Premi solo su clienti che pagano, mai per aver fatto entrare qualcuno.') : null,
       h('li', {}, 'Ognuno ha il suo codice SG (lista nel cervello, «Segnalatori»): il link apre la demo B&B e arriva fino a Prenota, così si vede chi ha portato chi.'))),
     h('h3', { style: 'margin-top: 20px' }, 'I livelli (cifre approvate da Marco il 3-12)'),
     livelli(h, 0),
