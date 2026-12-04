@@ -13,7 +13,16 @@
 <style>[hidden]{display:none!important}
 /* /prenota/ senza settore: prima si sceglie la sezione, poi si vedono posti e prezzi */
 body.scegli .titoletto, body.scegli #caselle, body.scegli #nota-caselle, body.scegli #pacchetti, body.scegli #chiaro, body.scegli .promesse-prenota, body.scegli #modulo { display: none; }
-body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
+body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }
+/* 4-12-2026, Marco: «su prenota metti visualizza demo e fai una parte per i siti web» */
+.settori a.siti { border-style: dashed; border-color: color-mix(in srgb, var(--arancio) 60%, transparent); color: var(--testo); }
+.vedi-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: -8px 0 24px; }
+.vedi-demo a { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 1.2rem; border-radius: 14px; text-decoration: none; font: 600 .95rem var(--corpo);
+  color: var(--testo); background: color-mix(in srgb, var(--carta-2) 85%, transparent); border: 1px solid var(--linea-forte); transition: border-color .15s, transform .15s; }
+.vedi-demo a:hover { border-color: var(--viola); transform: translateY(-1px); }
+.vedi-demo svg { width: 18px; height: 18px; fill: var(--lilla); }
+.vedi-demo small { color: var(--tenue); font-size: .85rem; }
+@media (max-width: 760px) { .vedi-demo a { width: 100%; justify-content: center; } }</style>
 <!-- Marco, 2-12-2026: prezzo e canone si vedono qui e alla fine delle demo, non in home né su Instagram. Posti contati per settore:
      ALPHA 2 posti (0 € fino al 31-3-2027, poi -20% per 12 mesi, il canone parte da solo salvo disdetta),
      NIENTE AVVIO per nessuno (Marco, 3-12 22:43: «l'avvio è troppo alto», poi «pubblica»): solo il canone al mese.
@@ -39,6 +48,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
 
   <p class="occhiello" id="et-settore">Il tuo settore</p>
   <div class="settori" id="settori" role="group" aria-labelledby="et-settore"></div>
+  <div class="vedi-demo" id="vedi-demo"><a href="/#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Visualizza le demo</span></a><small>Guardi Mirion al lavoro con dati di esempio, senza registrarti.</small></div>
 
   <div class="contatore" id="contatore" aria-live="polite"></div>
 
@@ -93,6 +103,8 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
   var NOMI = { bb: 'B&B, case vacanza e Airbnb', artigiani: 'Artigiani e imprese', estetica: 'Estetica e parrucchieri', palestre: 'Palestre e centri fitness', guide: 'Guide alpine e maestri di sci', immobiliare: 'Agenzie immobiliari' };
   var CORTI = { bb: 'B&B e case vacanza', artigiani: 'Artigiani', estetica: 'Estetica e parrucchieri', palestre: 'Palestre', guide: 'Guide alpine', immobiliare: 'Agenzie immobiliari' };
   var PREFISSI = { BB: 'bb', AR: 'artigiani', BE: 'estetica', PA: 'palestre', GA: 'guide', IM: 'immobiliare', SG: 'bb' }; // SG: codice di un segnalatore (3-12)
+  // le demo di ogni settore (le stesse della home)
+  var DEMO = { bb: '/demo/tessera/?n=bb', artigiani: '/demo/tessera/?n=ar', estetica: '/demo/tessera/?n=be', palestre: '/demo/tessera/?n=pa', guide: '/demo/tessera/?n=ga', immobiliare: '/demo/immobiliare/' };
   var ATTIVITA = { bb: 'Nome della struttura (o della tua attività di pulizie e check-in)', artigiani: 'Nome della tua impresa', estetica: 'Nome del centro o del salone', palestre: 'Nome della palestra', guide: 'Nome della tua attività o della scuola', immobiliare: 'Nome dell\'agenzia' };
   var PER_CHI = {
     bb: 'Per B&amp;B, case vacanza e Airbnb: host e chi fa per loro pulizie e check-in.',
@@ -217,7 +229,12 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
 
   function disegna () {
     document.body.classList.toggle('scegli', !settore);
-    $('settori').innerHTML = Object.keys(NOMI).map(function (k) { return '<a href="/prenota/' + k + '/" data-s="' + k + '" aria-current="' + (k === settore ? 'page' : 'false') + '">' + esc(CORTI[k]) + '</a>'; }).join('');
+    $('settori').innerHTML = Object.keys(NOMI).map(function (k) { return '<a href="/prenota/' + k + '/" data-s="' + k + '" aria-current="' + (k === settore ? 'page' : 'false') + '">' + esc(CORTI[k]) + '</a>'; }).join('') +
+      '<a class="siti" href="/prenota/sito/">Siti web</a>';
+    var vd = $('vedi-demo');
+    vd.querySelector('a').href = settore ? DEMO[settore] : '/#demo';
+    vd.querySelector('span').textContent = settore ? 'Visualizza la demo' : 'Visualizza le demo';
+    vd.querySelector('small').textContent = settore ? CORTI[settore] + ': Mirion al lavoro con dati di esempio, senza registrarti.' : 'Mirion al lavoro con dati di esempio, senza registrarti.';
     if (!settore) { $('contatore').innerHTML = ''; return; }
     $('et-struttura').textContent = ATTIVITA[settore];
     $('per-chi').innerHTML = PER_CHI[settore];
