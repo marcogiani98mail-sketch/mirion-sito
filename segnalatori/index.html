@@ -193,9 +193,10 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 
     <section class="blocco vetro">
       <h2>Hai già il tuo codice?</h2>
-      <p>Te lo dà Leonardo quando vi siete sentiti. Scrivilo qui per entrare nella tua pagina; poi puoi metterla nella Home del telefono, come un'app.</p>
+      <p>Te lo dà Leonardo quando vi siete sentiti, insieme a un PIN di 6 cifre. Il codice è nel link che giri; il PIN è solo tuo e serve a entrare nella tua pagina. Poi puoi metterla nella Home del telefono, come un'app.</p>
       <form class="ho-codice" id="entra" novalidate style="padding:0">
         <input type="text" name="codice" placeholder="SG-XXXX-XXXX" maxlength="14" autocomplete="off" aria-label="Il tuo codice">
+        <input type="password" name="pin" placeholder="PIN" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" aria-label="Il tuo PIN di 6 cifre" style="flex:0 1 120px;letter-spacing:.2em">
         <button type="submit">Entra</button>
       </form>
       <p class="stato" id="stato-codice" aria-live="polite" style="margin-top:8px"></p>
@@ -403,7 +404,9 @@ $('form').addEventListener('submit', e => {
 async function entra (testo) {
   const c = leggiCodice(testo)
   if (!c || !c.codice.startsWith('SG-')) throw new Error('Il codice è fatto così: SG-XXXX-XXXX. Controllalo.')
-  const d = await chiama('/segnalatore/entra', { codice: c.codice, dispositivo: /Mobi/.test(navigator.userAgent) ? 'telefono' : 'computer' })
+  const pin = String(document.querySelector('#entra [name=pin]').value).replace(/\D/g, '')
+  if (pin.length !== 6) throw new Error('Scrivi anche il PIN di 6 cifre che ti ha dato Leonardo.')
+  const d = await chiama('/segnalatore/entra', { codice: c.codice, pin, dispositivo: /Mobi/.test(navigator.userAgent) ? 'telefono' : 'computer' })
   scrivi({ token: d.token, codice: c.codice, scheda: d.scheda }); apri(d.scheda)
 }
 $('entra').addEventListener('submit', e => {
@@ -477,7 +480,9 @@ function premio (p, liv = SCHEDA?.livello ?? 1) {
 function oggi () {
   const ps = SCHEDA.portati ?? [], paga = ps.filter(p => p.stato === 'pagante').length, liv = SCHEDA.livello ?? 1
   const ora = ps.reduce((s, p) => s + premio(p).ora, 0), anno = ps.reduce((s, p) => s + premio(p).anno, 0)
-  $('numeri').innerHTML = [[ps.length, 'persone'], [ps.filter(p => p.stato === 'prenotato' || p.stato === 'pagante').length, 'hanno prenotato'], [paga, 'pagano'], [euro(ora), 'premi maturati']]
+  // 4-12: le volte che il tuo link è stato aperto (solo un numero, niente di chi l'ha aperto) e le prenotazioni dal sito arrivano da sole
+  const v = SCHEDA.visti ?? { tot: 0, mese: 0 }
+  $('numeri').innerHTML = [[v.tot, v.mese !== v.tot ? `link aperto (${v.mese} questo mese)` : 'volte che hanno aperto il link'], [ps.length, 'persone'], [ps.filter(p => p.stato === 'prenotato' || p.stato === 'pagante').length, 'hanno prenotato'], [paga, 'pagano'], [euro(ora), 'premi maturati']]
     .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')
   const serve = liv === 1 ? 3 : 10
   const piu = liv === 1 ? ` Da Venditore, su un cliente «Con IA», prendi ${euro(annoDi(PACCHETTI.ia, 2))} in un anno invece di ${euro(annoDi(PACCHETTI.ia, 1))}.` : liv === 2 ? ' Da Responsabile di zona prendi anche il 5% del canone di tutti i clienti della zona.' : ''
@@ -491,6 +496,7 @@ function oggi () {
 function mossa (ps, paga, liv, serve) {
   const nome = p => '<b>' + esc(p.nome) + '</b>'
   const cont = ps.filter(p => p.stato === 'contatto'), demo = ps.filter(p => p.stato === 'demo'), pren = ps.filter(p => p.stato === 'prenotato')
+  if (!ps.length && SCHEDA.visti?.tot) return `Il tuo link è stato aperto ${SCHEDA.visti.tot === 1 ? 'una volta' : SCHEDA.visti.tot + ' volte'}. Se sai a chi l'hai mandato, segnalalo nella scheda Persone: così Leonardo lo segue.`
   if (!ps.length) return 'Pensa a tre persone che hanno un\'attività con clienti, appuntamenti o prenotazioni da seguire, e manda loro il tuo link. Oppure segnalale nella scheda Persone.'
   if (demo.length) return `${nome(demo[0])} ha visto la demo: se ha domande, digli che lo chiama Leonardo. Non c'è costo di avvio: solo il canone.`
   if (cont.length) return `Hai girato il link a ${cont.length === 1 ? nome(cont[0]) : cont.length + ' persone'}: fra qualche giorno chiedi se ${cont.length === 1 ? 'ha' : 'hanno'} guardato la demo. Una volta sola, senza insistere.`
@@ -504,7 +510,7 @@ function persone () {
   $('persone').innerHTML = ps.length ? ps.map(p => {
     const pr = premio(p)
     return `<div class="persona"><div class="riga1"><b>${esc(p.nome)}</b><small>${esc(p.comune)}</small>${pr.ora ? `<span class="euro">${euro(pr.ora)}</span>` : pr.anno ? `<span class="euro" style="color:var(--tenue)">fino a ${euro(pr.anno)}</span>` : ''}</div>
-      <div class="sotto"><span class="stati scelte"><button type="button" aria-pressed="true" tabindex="-1">${p.controllato ? esc(STATI[p.stato] ?? p.stato) : 'Leonardo la sta controllando'}</button></span>${p.stato === 'pagante' || p.stato === 'prenotato' ? `<small>${esc(PACCHETTI[p.pacchetto]?.[0] ?? '')}</small>` : ''}</div></div>`
+      <div class="sotto"><span class="stati scelte"><button type="button" aria-pressed="true" tabindex="-1">${p.controllato ? esc(STATI[p.stato] ?? p.stato) : p.prenotaSito ? 'Ha prenotato: Leonardo la controlla' : 'Leonardo la sta controllando'}</button></span>${p.stato === 'pagante' || p.stato === 'prenotato' ? `<small>${esc(PACCHETTI[p.pacchetto]?.[0] ?? '')}</small>` : ''}${p.prenotaSito ? `<small>prenotato col tuo codice il ${esc(p.prenotaSito.split('-').reverse().join('-'))}</small>` : ''}</div></div>`
   }).join('') : '<p class="vuoto">Ancora nessuno. Gira il tuo link, o segnala qui un\'attività che conosci.</p>'
 }
 $('nuova').addEventListener('submit', e => {
@@ -538,8 +544,12 @@ const q = new URLSearchParams(location.search), io = leggi()
 if (io.token && io.scheda) {
   apri(io.scheda)
   chiama('/segnalatore/io').then(d => { io.scheda = d.scheda; scrivi(io); SCHEDA = d.scheda; premi(); vai(location.hash.slice(1) || 'oggi') })
-    .catch(err => { if (err.stato === 401) { scrivi({}); location.reload() } })
-} else if (q.get('c')) { document.querySelector('#entra [name=codice]').value = q.get('c'); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
+    .catch(err => { if (err.stato === 401) { scrivi({ avviso: err.message }); location.reload() } })
+} else {
+  // uscito perché il PIN è cambiato o perché ora serve il PIN (dal 4-12): si dice perché
+  if (io.avviso) { $('stato-codice').className = 'stato errore'; $('stato-codice').textContent = io.avviso + ' Il PIN te lo dà Leonardo.'; scrivi({}); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
+  if (q.get('c')) { document.querySelector('#entra [name=codice]').value = q.get('c'); document.querySelector('#entra [name=pin]').focus(); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
+}
 </script>
 </body>
 </html>

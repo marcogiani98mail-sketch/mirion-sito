@@ -304,6 +304,11 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }</style>
         if (dati && dati[settore]) fetch(SERVER + '/lista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
           nome: corpo.nome, attivita: corpo.struttura, comune: corpo.comune, recapito: corpo.telefono + ' · ' + corpo.mail, tessera: tessera, settore: settore,
           testo: testoPreventivo(suMisura(dati[settore].prezzi)[pacchetto]) }) }).catch(function () {});
+        // 4-12: col codice di un segnalatore, la prenotazione arriva anche nella sua scheda (server del lavoro di Sava), «da controllare».
+        // Solo il nome dell'attività, il comune e il pacchetto: niente nomi di persone né recapiti. Se non risponde, la prenotazione vale lo stesso.
+        if (tessera.slice(0, 2) === 'SG') fetch('https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/sava/config.json', { cache: 'no-store' })
+          .then(function (r) { return r.json(); }).then(function (c) { if (c.api) return fetch(c.api + '/segnalatore/prenotato', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ codice: tessera, struttura: corpo.struttura, comune: corpo.comune, pacchetto: pacchetto }) }); }).catch(function () {});
         var d = x.d, cosa = d.fase === 'alpha' ? 'Alpha n. ' + d.numero : d.fase === 'beta' ? 'Beta n. ' + d.numero : 'n. ' + d.numero + ' in lista d\'attesa';
         $('scatola').innerHTML = '<div class="fatto" tabindex="-1" id="fatto"><b>Posto prenotato <span class="sfuma">✦</span></b>' +
           '<p>Sei il posto <strong>' + esc(cosa) + '</strong> per ' + esc(d.settore) + ', pacchetto ' + esc(d.pacchetto) + '.</p>' +
