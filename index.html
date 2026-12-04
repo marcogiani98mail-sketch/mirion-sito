@@ -125,19 +125,20 @@ section.blocco { padding: 84px 0; }
 .cento .numero small { font-size: .42em; letter-spacing: -.03em; }
 .cento h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; margin-top: 18px; }
 .cento .sotto { color: var(--testo-2); font-size: 1.08rem; margin-top: 16px; max-width: 32rem; }
-.esempi { display: grid; gap: 12px; }
-.esempio { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; transition: border-color .2s, transform .2s; }
-.esempio:hover { border-color: color-mix(in srgb, var(--viola) 70%, transparent); transform: translateX(4px); }
-.esempio .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--viola) 22%, var(--carta-2)); border: 1px solid color-mix(in srgb, var(--viola) 45%, transparent); }
-.esempio .ic svg { width: 24px; height: 24px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* 4-12-2026, Marco: «diversifica gli apparati». Il riquadro (vetro) con l'effetto al passaggio del mouse resta solo a quello che si clicca.
+   Quello che è solo da leggere (esempi, promesse, passi) non ha riquadro né effetto: icona e testo liberi, separati da una linea. */
+.esempi { display: grid; gap: 0; }
+.esempio { display: grid; grid-template-columns: 30px 1fr auto; gap: 16px; align-items: center; padding: 15px 2px; border-top: 1px solid var(--linea-forte); }
+.esempio:last-child { border-bottom: 1px solid var(--linea-forte); }
+.esempio .ic { width: 30px; height: 30px; display: grid; place-items: center; }
+.esempio .ic svg { width: 26px; height: 26px; fill: none; stroke: var(--lilla); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .esempio b { font: 700 1.12rem/1.2 var(--titoli); display: block; }
 .esempio small { color: var(--tenue); font-size: .9rem; }
-.esempio .su { font: 700 .66rem/1 var(--corpo); letter-spacing: .16em; text-transform: uppercase; color: var(--lilla); white-space: nowrap; }
+.esempio .su { font: 600 .66rem/1 var(--corpo); letter-spacing: .16em; text-transform: uppercase; color: var(--tenue); white-space: nowrap; }
 .decidi { margin-top: 18px; color: var(--tenue); font-size: .95rem; }
 .decidi b { color: var(--testo); }
 @media (max-width: 900px) { .cento { grid-template-columns: 1fr; gap: 28px; } }
-@media (max-width: 480px) { .esempio { grid-template-columns: 40px 1fr; } .esempio .ic { width: 40px; height: 40px; } .esempio .su { display: none; } }
+@media (max-width: 480px) { .esempio { grid-template-columns: 26px 1fr; gap: 14px; } .esempio .ic, .esempio .ic svg { width: 24px; height: 24px; } .esempio .su { display: none; } }
 
 /* sotto chiave */
 .chiave-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -157,23 +158,24 @@ section.blocco { padding: 84px 0; }
 @media (max-width: 480px) { .chiave-griglia { grid-template-columns: 1fr; } .segreto { min-height: 0; } }
 
 /* come funziona */
-.passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: passo; }
-.passo { padding: 24px 22px; }
+.passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 26px; counter-reset: passo; }
+.passo { padding: 22px 4px 0; border-top: 1px solid var(--linea-forte); }
 .passo .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 800 1.2rem/1 var(--titoli); color: #1a0f1c;
   background: linear-gradient(135deg, var(--lilla), var(--arancio)); }
 .passo h3 { font-size: 1.2rem; margin: 18px 0 8px; letter-spacing: -.02em; }
 .passo p { color: var(--testo-2); font-size: .95rem; }
-.vantaggi { margin-top: 18px; padding: 26px 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px 36px; align-items: center;
+.vantaggi { margin-top: 40px; padding: 26px 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px 36px; align-items: center;
   background: linear-gradient(150deg, color-mix(in srgb, var(--viola) 26%, var(--carta)), color-mix(in srgb, var(--carta) 80%, transparent) 70%); border-color: color-mix(in srgb, var(--viola) 50%, transparent); }
 .vantaggi h3 { font-size: 1.3rem; }
 .vantaggi ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; color: var(--testo-2); }
 .vantaggi li { display: flex; gap: 10px; }
 .vantaggi li::before { content: "✦"; color: var(--arancio); }
 /* le promesse */
-.promesse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
-.promessa { padding: 26px 24px; }
-.promessa .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--viola) 24%, transparent); }
-.promessa .ic svg { width: 24px; height: 24px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.promesse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; margin-top: 30px; }
+.promessa { padding: 22px 4px 0; border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--lilla), var(--rosa) 35%, transparent 85%) 1; }
+.promessa .ic { display: block; }
+.promessa .ic svg { display: block; width: 30px; height: 30px; fill: none; stroke: var(--lilla); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .promessa h3 { font-size: 1.25rem; margin: 18px 0 8px; letter-spacing: -.02em; }
 .promessa p { color: var(--testo-2); font-size: .95rem; }
 @media (max-width: 900px) { .promesse { grid-template-columns: 1fr; } }
@@ -290,6 +292,7 @@ footer .privacy { max-width: 44rem; }
       <a href="#alpha">Programma Alpha</a>
       <a href="#come-lavoriamo">Come lavoriamo</a>
       <a href="#chi-siamo">Chi siamo</a>
+      <a href="/segnalatori/">Segnalatori</a>
       <button class="tasto apri-guida" type="button" data-apri-guida>Guida</button>
       <a class="tasto primario" href="#parliamone">Parliamone</a>
     </nav>
@@ -345,10 +348,10 @@ footer .privacy { max-width: 44rem; }
       </div>
       <div class="appare">
         <div class="esempi">
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Gestionali</b><small>clienti, appuntamenti, lavori, conti: tutto in una schermata</small></div><span class="su">su misura</span></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-app"/></svg></div><div><b>App</b><small>per te, per chi lavora con te e per i tuoi clienti, sul telefono</small></div><span class="su">su misura</span></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-sito"/></svg></div><div><b>Siti</b><small>chiari, veloci, collegati a quello che fai davvero</small></div><span class="su">su misura</span></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>Collegamenti e IA</b><small>i programmi che usi già si parlano; l'IA prepara, tu approvi</small></div><span class="su">su misura</span></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Gestionali</b><small>clienti, appuntamenti, lavori, conti: tutto in una schermata</small></div><span class="su">su misura</span></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-app"/></svg></div><div><b>App</b><small>per te, per chi lavora con te e per i tuoi clienti, sul telefono</small></div><span class="su">su misura</span></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-sito"/></svg></div><div><b>Siti</b><small>chiari, veloci, collegati a quello che fai davvero</small></div><span class="su">su misura</span></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>Collegamenti e IA</b><small>i programmi che usi già si parlano; l'IA prepara, tu approvi</small></div><span class="su">su misura</span></div>
         </div>
         <p class="decidi"><b>Campi, schermate, nomi, colori, logo:</b> decidi tu. Si può usare anche senza IA: lei aiuta, non è indispensabile.</p>
       </div>
@@ -362,9 +365,9 @@ footer .privacy { max-width: 44rem; }
         <h2>Tre cose che <span class="sfuma">ti promettiamo.</span></h2>
       </div>
       <div class="promesse">
-        <div class="promessa vetro appare"><div class="ic"><svg><use href="#i-voce"/></svg></div><h3>Rispondiamo noi</h3><p>Niente centralini e niente risposte automatiche: ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui, e se serve passiamo.</p></div>
-        <div class="promessa vetro appare"><div class="ic"><svg><use href="#i-lucchetto"/></svg></div><h3>Prezzo bloccato 12 mesi</h3><p>Il prezzo che firmi resta quello per un anno intero. Nessun aumento a sorpresa al rinnovo.</p></div>
-        <div class="promessa vetro appare"><div class="ic"><svg><use href="#i-giorno"/></svg></div><h3>Installiamo noi, in pochi giorni</h3><p>Un giorno per la Beta, tre per l'Alpha. Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro. Tu non configuri niente.</p></div>
+        <div class="promessa appare"><div class="ic"><svg><use href="#i-voce"/></svg></div><h3>Rispondiamo noi</h3><p>Niente centralini e niente risposte automatiche: ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui, e se serve passiamo.</p></div>
+        <div class="promessa appare"><div class="ic"><svg><use href="#i-lucchetto"/></svg></div><h3>Prezzo bloccato 12 mesi</h3><p>Il prezzo che firmi resta quello per un anno intero. Nessun aumento a sorpresa al rinnovo.</p></div>
+        <div class="promessa appare"><div class="ic"><svg><use href="#i-giorno"/></svg></div><h3>Installiamo noi, in pochi giorni</h3><p>Un giorno per la Beta, tre per l'Alpha. Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro. Tu non configuri niente.</p></div>
       </div>
     </div>
   </section>
@@ -379,7 +382,7 @@ footer .privacy { max-width: 44rem; }
       <div class="lavori">
         <a class="lavoro vetro appare" href="/prenota/bb/"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi e partenze da Airbnb e Booking in un calendario, pulizie, schedine e messaggi agli ospiti.</p><span class="vai">Scopri di più</span></a>
         <a class="lavoro vetro appare" href="/fit/"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Personal trainer e palestre</h3><p>Mirion Fit: le schede e il diario per i clienti, e per il trainer chi ha bisogno di lui ogni mattina.</p><span class="vai">Scopri Mirion Fit</span></a>
-        <div class="lavoro vetro appare"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Squadre, turni e clienti</h3><p>Chi fa cosa, quando e per chi: giri, appuntamenti e promemoria che arrivano alla persona giusta.</p><span class="vai">Su misura</span></div>
+        <a class="lavoro vetro appare" href="/idea/"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Squadre, turni e clienti</h3><p>Chi fa cosa, quando e per chi: giri, appuntamenti e promemoria che arrivano alla persona giusta.</p><span class="vai">Raccontaci il tuo lavoro</span></a>
       </div>
     </div>
   </section>
@@ -429,10 +432,10 @@ footer .privacy { max-width: 44rem; }
       <div class="vetro appare" style="padding:30px">
         <p class="occhiello">Cosa trovi dentro</p>
         <div class="esempi">
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-task"/></svg></div><div><b>Oggi e Task</b><small>cosa fare prima, appena apri</small></div></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-operativo"/></svg></div><div><b>Calendario e Clienti</b><small>appuntamenti, schede, storico</small></div></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Conti, Note e File</b><small>entrate, uscite, da incassare, documenti</small></div></div>
-          <div class="esempio vetro"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>L'IA dove serve</b><small>prepara e propone, tu confermi</small></div></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-task"/></svg></div><div><b>Oggi e Task</b><small>cosa fare prima, appena apri</small></div></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-operativo"/></svg></div><div><b>Calendario e Clienti</b><small>appuntamenti, schede, storico</small></div></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Conti, Note e File</b><small>entrate, uscite, da incassare, documenti</small></div></div>
+          <div class="esempio"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>L'IA dove serve</b><small>prepara e propone, tu confermi</small></div></div>
         </div>
         <p class="decidi"><b>Più il pezzo del tuo settore:</b> per i B&amp;B, per esempio, arrivi, pulizie, schedine e messaggi agli ospiti. I tuoi dati restano solo tuoi.</p>
       </div>
@@ -446,10 +449,10 @@ footer .privacy { max-width: 44rem; }
         <h2>Dal tuo problema al tuo software, in quattro passi.</h2>
       </div>
       <div class="passi">
-        <div class="passo vetro appare"><div class="n">1</div><h3>Ci racconti il tuo lavoro</h3><p>Un incontro o una videochiamata: cosa fai, cosa ti fa perdere tempo, cosa vorresti avere sotto mano.</p></div>
-        <div class="passo vetro appare"><div class="n">2</div><h3>Ti mostriamo una prima versione</h3><p>Presto, sul tuo lavoro: niente promesse sulla carta, la vedi funzionare.</p></div>
-        <div class="passo vetro appare"><div class="n">3</div><h3>La provi sul lavoro vero</h3><p>La usi con chi lavora con te e decidiamo insieme cosa cambiare, togliere o aggiungere.</p></div>
-        <div class="passo vetro appare"><div class="n">4</div><h3>Cresce con te</h3><p>Gli aggiornamenti arrivano da soli. Ogni tua idea può diventare la prossima funzione.</p></div>
+        <div class="passo appare"><div class="n">1</div><h3>Ci racconti il tuo lavoro</h3><p>Un incontro o una videochiamata: cosa fai, cosa ti fa perdere tempo, cosa vorresti avere sotto mano.</p></div>
+        <div class="passo appare"><div class="n">2</div><h3>Ti mostriamo una prima versione</h3><p>Presto, sul tuo lavoro: niente promesse sulla carta, la vedi funzionare.</p></div>
+        <div class="passo appare"><div class="n">3</div><h3>La provi sul lavoro vero</h3><p>La usi con chi lavora con te e decidiamo insieme cosa cambiare, togliere o aggiungere.</p></div>
+        <div class="passo appare"><div class="n">4</div><h3>Cresce con te</h3><p>Gli aggiornamenti arrivano da soli. Ogni tua idea può diventare la prossima funzione.</p></div>
       </div>
       <div class="vantaggi vetro appare">
         <h3>Perché<br>con noi</h3>
@@ -476,6 +479,8 @@ footer .privacy { max-width: 44rem; }
         <a class="tasto" href="mailto:mirion.exe.mail@gmail.com" style="width:100%">Scrivi a mirion.exe.mail@gmail.com</a>
         <a class="tasto" href="tel:+393926980523" style="width:100%">Chiama Marco · 392 698 0523</a>
         <a class="tasto" href="tel:+393452893673" style="width:100%">Chiama Leonardo · 345 289 3673</a>
+        <!-- 4-12-2026, Marco: «inserisci la pagina dei segnalatori» -->
+        <a class="tasto" href="/segnalatori/" style="width:100%">Diventa segnalatore</a>
       </div>
     </div>
   </section>
@@ -521,7 +526,7 @@ footer .privacy { max-width: 44rem; }
 <footer>
   <div class="contenitore">
     <a class="marchio" href="#inizio" style="font-size:1.05rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#marchio"/></svg>Mirion</a>
-    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="/segnalatori/">Diventa segnalatore</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
     <span class="privacy" id="privacy">I dati che ci mandi, se vuoi, servono solo a ricontattarti; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
   </div>
 </footer>
