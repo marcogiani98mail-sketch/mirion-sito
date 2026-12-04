@@ -165,8 +165,6 @@ form .piccolo { font-size: .82rem; color: var(--tenue); text-align: center; }
    È solo da leggere: niente riquadro, foto e testo liberi separati da una linea. Il riquadro solo sull'invito, che si clicca. */
 .cs-persone { display: grid; }
 .cs-persona { display: grid; grid-template-columns: 200px 1fr; gap: 44px; align-items: center; padding: 40px 0; border-top: 1px solid var(--linea-forte); }
-.cs-persona:nth-child(even) { grid-template-columns: 1fr 200px; }
-.cs-persona:nth-child(even) .cs-foto { order: 2; }
 .cs-foto { position: relative; width: 200px; aspect-ratio: 1; }
 .cs-foto::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--viola) 40%, transparent), transparent 68%); filter: blur(12px); }
 .cs-foto img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
@@ -180,8 +178,7 @@ form .piccolo { font-size: .82rem; color: var(--tenue); text-align: center; }
 .cs-nata p { color: var(--testo-2); font-size: 1.08rem; max-width: 44rem; margin-top: 16px; }
 .cs-nata b { color: var(--testo); }
 @media (max-width: 760px) {
-  .cs-persona, .cs-persona:nth-child(even) { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
-  .cs-persona:nth-child(even) .cs-foto { order: 0; }
+  .cs-persona { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
   .cs-foto { width: min(190px, 58vw); }
   .cs-persona blockquote { font-size: 1.03rem; }
 }
@@ -577,7 +574,7 @@ footer .privacy { max-width: 44rem; }
           </div>
         </article>
         <article class="cs-persona appare">
-          <div class="cs-foto"><img src="/chi-siamo/leonardo.jpg" width="720" height="720" alt="Leonardo, con la felpa verde" loading="lazy"></div>
+          <div class="cs-foto"><img src="/chi-siamo/leonardo.jpg" width="600" height="600" alt="Leonardo, con la felpa verde" loading="lazy"></div>
           <div>
             <h3 class="cs-nome">Leonardo</h3>
             <p class="cs-ruolo">Persone e progetti</p>
