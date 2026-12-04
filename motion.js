@@ -4,6 +4,13 @@
 (function () {
   var fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var html = document.documentElement;
+  // 4-12-2026, Marco: «se il dispositivo è troppo vecchio caricalo normalmente». Su browser vecchi (senza @property,
+  // IntersectionObserver o color-mix), su telefoni con poca memoria o pochi processori, o con il risparmio dati acceso,
+  // non parte niente: resta il sito normale, com'era prima delle animazioni.
+  var nav = navigator, conn = nav.connection || {};
+  var vecchio = !window.IntersectionObserver || !window.CSS || !CSS.registerProperty || !CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')
+    || (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2) || conn.saveData;
+  if (vecchio) return;
   html.classList.add('mo');
   if (fermo) { document.querySelectorAll('.occhiello').forEach(function (o) { o.classList.add('mo-in'); }); return; }
 
@@ -179,10 +186,21 @@
         cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(W / 2 + (sx - W / 2) * (1 - Math.abs(vel) * 6), H / 2 + (sy - H / 2) * (1 - Math.abs(vel) * 6)); cx.stroke();
       }
     }
-    if (!document.hidden) requestAnimationFrame(disegna);
+    if (!document.hidden && !spento) requestAnimationFrame(disegna);
   }
+  var spento = false, quadri = 0, inizio = 0;
+  function controlla(t) { // nei primi 2 secondi conta i fotogrammi: sotto i 30 al secondo il dispositivo fatica
+    if (!inizio) inizio = t; quadri++;
+    if (t - inizio < 2000) { requestAnimationFrame(controlla); return; }
+    if (quadri / ((t - inizio) / 1000) < 30) alleggerisci();
+  }
+  function alleggerisci() {
+    spento = true; cv.remove(); luci.remove();
+    html.classList.add('mo-leggero');
+  }
+  setTimeout(function () { requestAnimationFrame(controlla); }, 1200);
   misura(); addEventListener('resize', misura);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(disegna); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !spento) requestAnimationFrame(disegna); });
   requestAnimationFrame(disegna);
 
   // la barra di avanzamento e le luci dello sfondo che seguono lo scorrimento
