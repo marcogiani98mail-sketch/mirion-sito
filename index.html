@@ -226,16 +226,37 @@ a.lavoro:hover { border-color: color-mix(in srgb, var(--viola) 70%, transparent)
 .lato-cliente { margin-top: 56px; }
 .lato-cliente h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.03em; }
 
-/* chi siamo */
-.squadra { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.persona { padding: 26px; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; }
-.persona .faccia { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font: 800 1.15rem/1 var(--titoli); color: #1a0f1c;
-  background: linear-gradient(135deg, var(--lilla), var(--arancio)); }
-.persona b { font: 700 1.25rem/1.15 var(--titoli); display: block; }
-.persona .ruolo { font: 700 .7rem/1 var(--corpo); letter-spacing: .22em; text-transform: uppercase; color: var(--lilla); margin: 6px 0 8px; }
-.persona p { color: var(--testo-2); font-size: .93rem; }
-.persona a { text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; }
-@media (max-width: 720px) { .squadra { grid-template-columns: 1fr; } }
+/* chi siamo (4-12-2026, Marco: «mettila nella home»). Testi del post Instagram, in prima persona; foto originali, Leonardo specchiata.
+   È solo da leggere: niente riquadro, foto e testo liberi separati da una linea. Il riquadro solo sull'invito, che si clicca. */
+.cs-persone { display: grid; }
+.cs-persona { display: grid; grid-template-columns: 200px 1fr; gap: 44px; align-items: center; padding: 40px 0; border-top: 1px solid var(--linea-forte); }
+.cs-persona:nth-child(even) { grid-template-columns: 1fr 200px; }
+.cs-persona:nth-child(even) .cs-foto { order: 2; }
+.cs-foto { position: relative; width: 200px; aspect-ratio: 1; }
+.cs-foto::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--viola) 40%, transparent), transparent 68%); filter: blur(12px); }
+.cs-foto img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
+.cs-nome { font: 800 clamp(1.8rem, 3.6vw, 2.4rem)/1 var(--titoli); letter-spacing: -.04em; }
+.cs-ruolo { font: 700 .72rem/1 var(--corpo); letter-spacing: .24em; text-transform: uppercase; color: var(--lilla); margin-top: 10px; }
+.cs-persona blockquote { margin: 18px 0 0; padding-left: 20px; border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, var(--lilla), var(--rosa) 50%, transparent) 1; color: var(--testo-2); font-size: 1.1rem; line-height: 1.7; max-width: 38rem; }
+.cs-tel { display: inline-block; margin-top: 12px; padding-left: 22px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.cs-nata { padding: 44px 0 0; border-top: 1px solid var(--linea-forte); }
+.cs-nata h3, .cs-idea h3 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; }
+.cs-nata p { color: var(--testo-2); font-size: 1.08rem; max-width: 44rem; margin-top: 16px; }
+.cs-nata b { color: var(--testo); }
+.cs-idea { margin-top: 44px; padding: 34px; border-radius: 24px; display: grid; grid-template-columns: 1fr auto; gap: 22px 36px; align-items: center;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--viola) 26%, var(--carta)), color-mix(in srgb, var(--carta) 80%, transparent) 70%);
+  border: 1px solid color-mix(in srgb, var(--viola) 50%, transparent); }
+.cs-idea p { color: var(--testo-2); font-size: 1.05rem; margin-top: 12px; max-width: 38rem; }
+.cs-idea .azioni { flex-direction: column; margin-top: 0; }
+@media (max-width: 760px) {
+  .cs-persona, .cs-persona:nth-child(even) { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
+  .cs-persona:nth-child(even) .cs-foto { order: 0; }
+  .cs-foto { width: min(190px, 58vw); }
+  .cs-persona blockquote { font-size: 1.03rem; }
+  .cs-idea { grid-template-columns: 1fr; padding: 24px 20px; }
+  .cs-idea .azioni .tasto { width: 100%; }
+}
 
 footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); color: var(--tenue); font-size: .85rem; }
 footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; align-items: flex-start; }
@@ -292,7 +313,7 @@ footer .privacy { max-width: 44rem; }
       <a href="#demo">Demo</a>
       <a href="#alpha">Programma Alpha</a>
       <a href="#come-lavoriamo">Come lavoriamo</a>
-      <a href="/chi-siamo/">Chi siamo</a>
+      <a href="#chi-siamo">Chi siamo</a>
       <a href="/segnalatori/">Segnalatori</a>
       <button class="tasto apri-guida" type="button" data-apri-guida>Guida</button>
       <a class="tasto primario" href="#parliamone">Parliamone</a>
@@ -512,15 +533,45 @@ footer .privacy { max-width: 44rem; }
     <div class="contenitore">
       <div class="titolo-blocco appare">
         <p class="occhiello">Chi siamo</p>
-        <h2>Una piccola software house, <span class="sfuma">due persone vere.</span></h2>
-        <p>Mirion è il programma con cui lavoriamo noi, ogni giorno. Marco costruisce i programmi, Leonardo li porta a chi lavora e ti segue dal primo incontro.</p>
+        <h2>Piacere, siamo <span class="sfuma">Marco e Leonardo.</span></h2>
+        <p>Due persone, una passione in comune: rendere il lavoro più semplice.</p>
       </div>
-      <div class="squadra">
-        <div class="persona vetro appare"><div class="faccia">MG</div><div><b>Marco Giani</b><div class="ruolo">Sviluppo</div><p>Costruisce i programmi. <a href="tel:+393926980523">+39 392 698 0523</a></p></div></div>
-        <div class="persona vetro appare"><div class="faccia">LS</div><div><b>Leonardo Savarese</b><div class="ruolo">Commerciale</div><p>Ti segue dal primo incontro. <a href="tel:+393452893673">+39 345 289 3673</a></p></div></div>
+      <div class="cs-persone">
+        <article class="cs-persona appare">
+          <div class="cs-foto"><img src="/chi-siamo/marco.jpg" width="600" height="600" alt="Marco, con gli occhiali da sole, in montagna" loading="lazy"></div>
+          <div>
+            <h3 class="cs-nome">Marco</h3>
+            <p class="cs-ruolo">Sviluppo</p>
+            <blockquote>Sono Marco. Ho una grande passione per l'informatica e per le nuove tecnologie. Quando ho un'idea in testa non la lascio andare finché non l'ho costruita, un passo alla volta.</blockquote>
+            <a class="cs-tel" href="tel:+393926980523">+39 392 698 0523</a>
+          </div>
+        </article>
+        <article class="cs-persona appare">
+          <div class="cs-foto"><img src="/chi-siamo/leonardo.jpg" width="720" height="720" alt="Leonardo, con la felpa verde" loading="lazy"></div>
+          <div>
+            <h3 class="cs-nome">Leonardo</h3>
+            <p class="cs-ruolo">Persone e progetti</p>
+            <blockquote>Sono Leonardo. Sono improntato verso i progetti innovativi e mi piace scoprire cosa c'è dietro a ogni idea nuova. Mi piace il rapporto con le persone: ascoltare, capire chi ho davanti e trovare il modo giusto per parlarci è ciò che mi ha spinto alla creazione di Mirion insieme a Marco.</blockquote>
+            <a class="cs-tel" href="tel:+393452893673">+39 345 289 3673</a>
+          </div>
+        </article>
       </div>
-      <!-- 4-12-2026, Marco: la pagina «Chi siamo» a sé -->
-      <p class="decidi appare"><a href="/chi-siamo/">Conoscici meglio: chi siamo e come è nata Mirion →</a></p>
+      <div class="cs-nata appare">
+        <h3>Così è nata <span class="sfuma">Mirion.</span></h3>
+        <p>Insieme abbiamo creato Mirion. Costruiamo strumenti su misura per chi lavora: <b>un gestionale, un'app, un sito</b>, o anche solo una piccola cosa che tolga di mezzo un lavoro ripetitivo.</p>
+        <p>Non partiamo da un programma già fatto, partiamo da <b>te</b>: da come lavori e da cosa ti fa perdere tempo.</p>
+      </div>
+      <div class="cs-idea appare">
+        <div>
+          <p class="occhiello">Hai un'idea?</p>
+          <h3>Anche una piccola idea <span class="sfuma">conta.</span></h3>
+          <p>Se hai un'idea per uno strumento che possa farti risparmiare anche solo qualche azione meccanica, noi siamo qui per aiutarti. Raccontacela: ne parliamo con calma, senza impegno.</p>
+        </div>
+        <div class="azioni">
+          <a class="tasto primario" href="#parliamone">Raccontacela</a>
+          <a class="tasto" href="https://www.instagram.com/mirion.isvs/" target="_blank" rel="noopener">Scrivici su Instagram</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -529,7 +580,7 @@ footer .privacy { max-width: 44rem; }
 <footer>
   <div class="contenitore">
     <a class="marchio" href="#inizio" style="font-size:1.05rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#marchio"/></svg>Mirion</a>
-    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/segnalatori/">Diventa segnalatore</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
+    <span>© 2026 Marco Giani · Mirion · <a href="/fit/">Mirion Fit</a> · <a href="/prenota/">Prenota</a> · <a href="#chi-siamo">Chi siamo</a> · <a href="/segnalatori/">Diventa segnalatore</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></span>
     <span class="privacy" id="privacy">I dati che ci mandi, se vuoi, servono solo a ricontattarti; non li cediamo a nessuno e li cancelliamo quando lo chiedi. Titolare: Marco Giani · contatto: <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>. <a href="privacy.html">L'informativa completa</a>.</span>
   </div>
 </footer>
