@@ -25,15 +25,7 @@
     guide: ['Sabato con questo meteo si esce?', 'Ciao Luca, le previsioni sono buone: confermiamo sabato alle 7.'],
     immobiliare: ['Il trilocale in centro è ancora libero?', 'Sì, è disponibile. Le va bene una visita domani alle 11?']
   };
-  // le caselle vere del preventivo (prenota/index.html)
-  var CASELLE = {
-    bb: ['Oggi, prenotazioni e calendari', 'Ospiti e messaggi', 'Check-in e burocrazia', 'Pulizie', 'Recensioni', 'Conti'],
-    artigiani: ['Oggi e richieste dei clienti', 'Preventivi', 'Cantieri', 'Fatture e pagamenti', 'Manutenzioni'],
-    estetica: ['Oggi e prenotazioni online', 'Promemoria e disdette', 'Clienti', 'Prodotti e magazzino', 'Recensioni e social'],
-    palestre: ['Oggi, iscritti e abbonamenti', 'Corsi e sala', 'Mirion Fit (gratis)', 'Promozione Fit', 'Conti'],
-    guide: ['Oggi, uscite e lezioni', 'Clienti e caparre', 'Meteo e annullamenti', 'Conti'],
-    immobiliare: ['Oggi, richieste, immobili e agenda', 'Trattative', 'Affitti brevi', 'Portali', 'Conti']
-  };
+  // 4-12-2026, Marco: «la parte x e v nella guida la possono selezionare in prenota quindi levala pure»: tolta la schermata delle caselle.
   var DEMO = { bb: '/demo/tessera/?n=bb', artigiani: '/demo/tessera/?n=ar', estetica: '/demo/tessera/?n=be', palestre: '/demo/tessera/?n=pa', guide: '/demo/tessera/?n=ga', immobiliare: '/demo/immobiliare/' };
   var INSTALLA = { bb: 'colleghiamo Airbnb e Booking e scriviamo con te i messaggi', immobiliare: 'portiamo dentro i tuoi immobili e i portali che usi' };
 
@@ -49,9 +41,6 @@
     }).join('');
     var oggi = OGGI[settore].map(function (t, i) {
       return '<div class="g-riga' + (i < 2 ? ' si' : '') + '" style="--r:' + (0.3 + i * 0.35) + 's">' + spunta + '<span class="testo">' + esc(t) + '</span></div>';
-    }).join('');
-    var caselle = CASELLE[settore].map(function (t, i) {
-      return '<div class="g-casella' + (i === 0 ? ' base' : (i === 1 || i === 3 ? ' si' : '')) + '" style="--r:' + (0.6 + i * 0.5) + 's">' + spunta + esc(t) + '</div>';
     }).join('');
     var tappe = [
       ['Prenoti il posto', 'Dal sito, in un minuto. Non costa e non ti impegna.'],
@@ -71,9 +60,7 @@
       '<p class="occhiello">Passo 3</p><div class="g-scena"><div class="g-tel"><div class="t">Messaggi <small>esempio</small></div><div class="g-bolla lui">' + esc(CHAT[settore][0]) + '</div>' +
         '<div class="g-bolla noi"><small>Preparata da Mirion</small>' + esc(CHAT[settore][1]) + '</div><span class="g-approva">Approva</span></div><span class="g-dito"></span></div>' +
         '<h2>Mirion prepara, <span class="sfuma">tu approvi.</span></h2><p>Funziona anche senza IA. Con l\'IA le risposte te le scrive lei: ai tuoi clienti parte solo quello che approvi tu.</p>',
-      '<p class="occhiello">Passo 4</p><div class="g-scena auto"><div class="g-caselle">' + caselle + '</div></div>' +
-        '<h2>Paghi solo le <span class="sfuma">caselle che scegli.</span></h2><p>Parti dalla base e aggiungi quello che ti serve. Il prezzo lo vedi subito, prima di prenotare.</p>',
-      '<p class="occhiello">Passo 5</p><div class="g-scena auto"><div class="g-linea">' + tappe + '</div></div>' +
+      '<p class="occhiello">Passo 4</p><div class="g-scena auto"><div class="g-linea">' + tappe + '</div></div>' +
         '<h2>Installiamo noi, <span class="sfuma">tu non configuri niente.</span></h2>',
       '<div class="g-scena" style="height:auto;min-height:0"><svg class="g-fine-logo" aria-hidden="true"><use href="#marchio"/></svg></div>' +
         '<h2>I posti per gennaio <span class="sfuma">sono contati.</span></h2><p>Prenotare non costa nulla e non ti impegna. ' + esc(nome) + ': scegli le caselle e vedi il prezzo.</p>' +

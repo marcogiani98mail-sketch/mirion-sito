@@ -75,7 +75,7 @@ p { margin: 0; }
 .cima nav a:not(.tasto) { color: var(--testo-2); text-decoration: none; font-size: .92rem; }
 .cima nav a:not(.tasto):hover { color: var(--testo); }
 .cima .tasto { height: 40px; font-size: .88rem; }
-@media (max-width: 760px) { .cima nav a:not(.tasto) { display: none; } .cima .badge { display: none; } }
+@media (max-width: 1024px) { .cima nav a:not(.tasto) { display: none; } .cima .badge { display: none; } }
 
 /* l'apertura */
 .apertura { padding: 72px 0 90px; overflow-x: clip; }
@@ -128,60 +128,9 @@ section.blocco { padding: 84px 0; }
 .cento .sotto { color: var(--testo-2); font-size: 1.08rem; margin-top: 16px; max-width: 32rem; }
 /* 4-12-2026, Marco: «diversifica gli apparati». Il riquadro (vetro) con l'effetto al passaggio del mouse resta solo a quello che si clicca.
    Quello che è solo da leggere (esempi, promesse, passi) non ha riquadro né effetto: icona e testo liberi, separati da una linea. */
-.esempi { display: grid; gap: 0; }
-.esempio { display: grid; grid-template-columns: 30px 1fr auto; gap: 16px; align-items: center; padding: 15px 2px; border-top: 1px solid var(--linea-forte); }
-.esempio:last-child { border-bottom: 1px solid var(--linea-forte); }
-.esempio .ic { width: 30px; height: 30px; display: grid; place-items: center; }
-.esempio .ic svg { width: 26px; height: 26px; fill: none; stroke: var(--lilla); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.esempio b { font: 700 1.12rem/1.2 var(--titoli); display: block; }
-.esempio small { color: var(--tenue); font-size: .9rem; }
-.esempio .su { font: 600 .66rem/1 var(--corpo); letter-spacing: .16em; text-transform: uppercase; color: var(--tenue); white-space: nowrap; }
 .decidi { margin-top: 18px; color: var(--tenue); font-size: .95rem; }
 .decidi b { color: var(--testo); }
 @media (max-width: 900px) { .cento { grid-template-columns: 1fr; gap: 28px; } }
-@media (max-width: 480px) { .esempio { grid-template-columns: 26px 1fr; gap: 14px; } .esempio .ic, .esempio .ic svg { width: 24px; height: 24px; } .esempio .su { display: none; } }
-
-/* sotto chiave */
-.chiave-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.segreto { padding: 22px; position: relative; overflow: hidden; min-height: 190px; display: flex; flex-direction: column; }
-.segreto .lucchetto { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--viola) 22%, var(--carta-2)); border: 1px solid color-mix(in srgb, var(--viola) 50%, transparent); }
-.segreto .lucchetto svg { width: 20px; height: 20px; fill: none; stroke: var(--lilla); stroke-width: 2.1; stroke-linecap: round; }
-.segreto b { font: 700 1.05rem/1.2 var(--titoli); margin-top: 16px; }
-.oscurato { display: grid; gap: 7px; margin-top: auto; padding-top: 16px; }
-.oscurato i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, color-mix(in srgb, var(--lilla) 28%, var(--carta-2)), color-mix(in srgb, var(--arancio) 20%, var(--carta-2)));
-  background-size: 200% 100%; animation: scorre 3s linear infinite; }
-@keyframes scorre { to { background-position: -200% 0; } }
-.segreto:hover .lucchetto { animation: scuoti .4s; }
-@keyframes scuoti { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
-.chiave-nota { margin-top: 22px; font: 700 1.3rem/1.3 var(--titoli); letter-spacing: -.015em; }
-@media (max-width: 900px) { .chiave-griglia { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .chiave-griglia { grid-template-columns: 1fr; } .segreto { min-height: 0; } }
-
-/* come funziona */
-.passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 26px; counter-reset: passo; }
-.passo { padding: 22px 4px 0; border-top: 1px solid var(--linea-forte); }
-.passo .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 800 1.2rem/1 var(--titoli); color: #1a0f1c;
-  background: linear-gradient(135deg, var(--lilla), var(--arancio)); }
-.passo h3 { font-size: 1.2rem; margin: 18px 0 8px; letter-spacing: -.02em; }
-.passo p { color: var(--testo-2); font-size: .95rem; }
-.vantaggi { margin-top: 40px; padding: 26px 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px 36px; align-items: center;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--viola) 26%, var(--carta)), color-mix(in srgb, var(--carta) 80%, transparent) 70%); border-color: color-mix(in srgb, var(--viola) 50%, transparent); }
-.vantaggi h3 { font-size: 1.3rem; }
-.vantaggi ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; color: var(--testo-2); }
-.vantaggi li { display: flex; gap: 10px; }
-.vantaggi li::before { content: "✦"; color: var(--arancio); }
-/* le promesse */
-.promesse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; margin-top: 30px; }
-.promessa { padding: 22px 4px 0; border-top: 2px solid transparent;
-  border-image: linear-gradient(90deg, var(--lilla), var(--rosa) 35%, transparent 85%) 1; }
-.promessa .ic { display: block; }
-.promessa .ic svg { display: block; width: 30px; height: 30px; fill: none; stroke: var(--lilla); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.promessa h3 { font-size: 1.25rem; margin: 18px 0 8px; letter-spacing: -.02em; }
-.promessa p { color: var(--testo-2); font-size: .95rem; }
-@media (max-width: 900px) { .promesse { grid-template-columns: 1fr; } }
-@media (max-width: 900px) { .passi { grid-template-columns: repeat(2, 1fr); } .vantaggi { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .passi { grid-template-columns: 1fr; } .vantaggi ul { grid-template-columns: 1fr; } }
 
 /* attiva il pass */
 .attiva { display: grid; grid-template-columns: .95fr 1.05fr; gap: 28px; align-items: stretch; }
@@ -212,20 +161,6 @@ form .piccolo { font-size: .82rem; color: var(--tenue); text-align: center; }
 @media (max-width: 900px) { .attiva { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { form .due { grid-template-columns: 1fr; } form, .attiva .spiega { padding: 22px; } }
 
-/* esempi di lavori */
-.lavori { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.lavoro { padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
-a.lavoro:hover { border-color: color-mix(in srgb, var(--viola) 70%, transparent); transform: translateY(-3px); }
-.lavoro .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--viola) 22%, var(--carta-2)); border: 1px solid color-mix(in srgb, var(--viola) 45%, transparent); }
-.lavoro .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.lavoro h3 { font-size: 1.2rem; letter-spacing: -.02em; }
-.lavoro p { color: var(--testo-2); font-size: .95rem; }
-.lavoro .vai { margin-top: auto; padding-top: 6px; font: 700 .72rem/1 var(--corpo); letter-spacing: .16em; text-transform: uppercase; color: var(--lilla); }
-@media (max-width: 900px) { .lavori { grid-template-columns: 1fr; } }
-.lato-cliente { margin-top: 56px; }
-.lato-cliente h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.03em; }
-
 /* chi siamo (4-12-2026, Marco: «mettila nella home»). Testi del post Instagram, in prima persona; foto originali, Leonardo specchiata.
    È solo da leggere: niente riquadro, foto e testo liberi separati da una linea. Il riquadro solo sull'invito, che si clicca. */
 .cs-persone { display: grid; }
@@ -241,22 +176,149 @@ a.lavoro:hover { border-color: color-mix(in srgb, var(--viola) 70%, transparent)
   border-image: linear-gradient(180deg, var(--lilla), var(--rosa) 50%, transparent) 1; color: var(--testo-2); font-size: 1.1rem; line-height: 1.7; max-width: 38rem; }
 .cs-tel { display: inline-block; margin-top: 12px; padding-left: 22px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
 .cs-nata { padding: 44px 0 0; border-top: 1px solid var(--linea-forte); }
-.cs-nata h3, .cs-idea h3 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; }
+.cs-nata h3 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; }
 .cs-nata p { color: var(--testo-2); font-size: 1.08rem; max-width: 44rem; margin-top: 16px; }
 .cs-nata b { color: var(--testo); }
-.cs-idea { margin-top: 44px; padding: 34px; border-radius: 24px; display: grid; grid-template-columns: 1fr auto; gap: 22px 36px; align-items: center;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--viola) 26%, var(--carta)), color-mix(in srgb, var(--carta) 80%, transparent) 70%);
-  border: 1px solid color-mix(in srgb, var(--viola) 50%, transparent); }
-.cs-idea p { color: var(--testo-2); font-size: 1.05rem; margin-top: 12px; max-width: 38rem; }
-.cs-idea .azioni { flex-direction: column; margin-top: 0; }
 @media (max-width: 760px) {
   .cs-persona, .cs-persona:nth-child(even) { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
   .cs-persona:nth-child(even) .cs-foto { order: 0; }
   .cs-foto { width: min(190px, 58vw); }
   .cs-persona blockquote { font-size: 1.03rem; }
-  .cs-idea { grid-template-columns: 1fr; padding: 24px 20px; }
-  .cs-idea .azioni .tasto { width: 100%; }
 }
+
+/* ===== 4-12-2026, Marco: «dividiamo e originalizziamo ogni sezione». Ogni sezione ha un'impaginazione sua. ===== */
+/* le fasce: sezioni alterne con uno sfondo appena più chiaro e due linee, così il confine si vede */
+.fascia { background: linear-gradient(180deg, color-mix(in srgb, var(--carta) 55%, transparent), color-mix(in srgb, var(--carta) 30%, transparent));
+  border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.titolo-blocco.centrato { margin-inline: auto; text-align: center; }
+.titolo-lato { max-width: none; display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px 48px; align-items: end; }
+.titolo-lato p { margin-top: 0; }
+@media (max-width: 900px) { .titolo-lato { grid-template-columns: 1fr; } }
+
+/* 1. cosa facciamo: i mestieri numerati, senza riquadro */
+.mestieri { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+.mestieri li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: baseline; padding: 18px 2px; border-top: 1px solid var(--linea-forte); }
+.mestieri li:last-child { border-bottom: 1px solid var(--linea-forte); }
+.mestieri .i { font: 800 1.9rem/1 var(--titoli); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--lilla) 70%, transparent); }
+.mestieri b { font: 700 1.25rem/1.2 var(--titoli); display: block; letter-spacing: -.02em; }
+.mestieri small { color: var(--tenue); font-size: .93rem; }
+
+/* 2. le promesse: titolo a sinistra, tre righe-manifesto a destra */
+.sez-promesse .contenitore { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px 64px; align-items: start; }
+.promesse-testa { position: sticky; top: 110px; }
+.promesse-testa h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; }
+.manifesto .riga { display: grid; grid-template-columns: 40px 1fr; gap: 6px 18px; padding: 26px 0; border-bottom: 1px solid var(--linea-forte); }
+.manifesto .riga:first-child { padding-top: 0; }
+.manifesto .riga:last-child { border-bottom: 0; }
+.manifesto .ic { width: 30px; height: 30px; fill: none; stroke: var(--arancio); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-top: 6px; grid-row: span 2; }
+.manifesto h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.035em; }
+.manifesto p { color: var(--testo-2); }
+@media (max-width: 900px) { .sez-promesse .contenitore { grid-template-columns: 1fr; } .promesse-testa { position: static; } }
+
+/* 3. esempi: mosaico, uno grande e due accanto. Si cliccano, quindi riquadro ed effetto */
+.mosaico { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 14px; }
+.tessera { padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.tessera:hover { border-color: color-mix(in srgb, var(--viola) 70%, transparent); transform: translateY(-3px); }
+.tessera.grande { grid-row: span 2; padding: 34px 30px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 24%, var(--carta)), color-mix(in srgb, var(--carta) 78%, transparent) 70%); }
+.tessera.grande h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.tessera .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--viola) 22%, var(--carta-2)); border: 1px solid color-mix(in srgb, var(--viola) 45%, transparent); }
+.tessera .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--lilla); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tessera h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+.tessera p { color: var(--testo-2); font-size: .97rem; }
+.tessera .mini { display: grid; gap: 8px; margin: 10px 0 4px; }
+.tessera .mini span { font-size: .85rem; padding: .6em .9em; border-radius: 12px; background: color-mix(in srgb, var(--fondo) 55%, transparent); border: 1px solid var(--linea); color: var(--testo-2); }
+.tessera .vai { margin-top: auto; padding-top: 8px; font: 700 .74rem/1 var(--corpo); letter-spacing: .14em; text-transform: uppercase; color: var(--lilla); }
+@media (max-width: 760px) { .mosaico { grid-template-columns: 1fr; } .tessera.grande { grid-row: auto; } }
+
+/* 4. demo: due colonne di righe da toccare */
+.due-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.colonna-demo { display: grid; gap: 10px; align-content: start; }
+.testa-demo { display: flex; gap: 14px; align-items: center; padding: 0 4px 10px; }
+.testa-demo svg { width: 34px; height: 34px; fill: none; stroke: var(--arancio); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.testa-demo b { font: 800 1.35rem/1.1 var(--titoli); letter-spacing: -.03em; display: block; }
+.testa-demo small { color: var(--tenue); font-size: .88rem; }
+.riga-demo { display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; text-decoration: none; color: inherit;
+  transition: border-color .15s, transform .15s; }
+.riga-demo:hover { border-color: var(--viola); transform: translateX(3px); }
+.riga-demo svg { width: 22px; height: 22px; fill: none; stroke: var(--lilla); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.riga-demo b { display: block; font: 700 1rem/1.25 var(--titoli); letter-spacing: -.01em; }
+.riga-demo small { display: block; color: var(--tenue); font-size: .86rem; line-height: 1.4; margin-top: 2px; }
+.riga-demo i { font-style: normal; color: var(--lilla); font-weight: 700; }
+.nota-demo { text-align: center; color: var(--tenue); margin-top: 26px; font-size: .95rem; }
+@media (max-width: 900px) { .due-demo { grid-template-columns: 1fr; gap: 36px; } }
+
+/* 5. alpha: fascia colorata a tutta larghezza, niente riquadri */
+.sez-alpha { position: relative; overflow: hidden;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--viola) 30%, var(--fondo)), color-mix(in srgb, var(--rosa) 14%, var(--fondo)) 55%, color-mix(in srgb, var(--arancio) 16%, var(--fondo))); }
+.sez-alpha::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lilla) 28%, transparent), transparent 70%); }
+.alpha-dentro { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px 64px; align-items: center; }
+.alpha-dentro h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 800; margin-top: 18px; }
+.alpha-dentro > div > p { color: var(--testo-2); margin-top: 16px; max-width: 34rem; }
+.dentro { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; margin-top: 6px; }
+.dentro div { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--lilla) 30%, transparent); }
+.dentro svg { width: 26px; height: 26px; fill: none; stroke: var(--lilla); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+.dentro b { font: 700 1.1rem/1.2 var(--titoli); }
+.dentro small { color: var(--testo-2); font-size: .9rem; }
+@media (max-width: 900px) { .alpha-dentro { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .dentro { grid-template-columns: 1fr; } }
+
+/* 6. come lavoriamo: linea del tempo */
+.linea-tempo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
+.linea-tempo::before { content: ""; position: absolute; left: 24px; right: 24px; top: 24px; height: 2px; background: linear-gradient(90deg, var(--lilla), var(--rosa) 50%, var(--arancio)); opacity: .55; }
+.linea-tempo li { position: relative; }
+.linea-tempo .n { position: relative; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 800 1.3rem/1 var(--titoli); color: #1a0f1c;
+  background: linear-gradient(135deg, var(--lilla), var(--arancio)); box-shadow: 0 0 0 6px var(--fondo); }
+.linea-tempo h3 { font-size: 1.2rem; margin: 20px 0 8px; letter-spacing: -.02em; }
+.linea-tempo p { color: var(--testo-2); font-size: .95rem; }
+.perche { margin-top: 56px; display: grid; grid-template-columns: auto 1fr; gap: 12px 48px; align-items: start; padding-top: 28px; border-top: 1px solid var(--linea-forte); }
+.perche h3 { font-size: 1.4rem; }
+.perche ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; color: var(--testo-2); }
+.perche li { display: flex; gap: 10px; }
+.perche li::before { content: "✦"; color: var(--arancio); }
+@media (max-width: 900px) {
+  .linea-tempo { grid-template-columns: 1fr; gap: 26px; padding-left: 0; }
+  .linea-tempo::before { left: 24px; right: auto; top: 24px; bottom: 24px; width: 2px; height: auto; background: linear-gradient(180deg, var(--lilla), var(--rosa) 50%, var(--arancio)); }
+  .linea-tempo li { display: grid; grid-template-columns: 50px 1fr; gap: 0 18px; }
+  .linea-tempo .n { grid-row: span 2; }
+  .linea-tempo h3 { margin: 12px 0 6px; }
+  .perche { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .perche ul { grid-template-columns: 1fr; } }
+
+/* 8. segnalatori, accennati: una striscia sola che si clicca */
+.sez-segnalatori { padding: 64px 0 0; }
+.striscia { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 28px; align-items: center; padding: 22px 26px; text-decoration: none; color: inherit;
+  border-color: color-mix(in srgb, var(--arancio) 45%, transparent); transition: border-color .15s, transform .15s; }
+.striscia:hover { border-color: var(--arancio); transform: translateY(-2px); }
+.striscia .occhiello { margin: 0; color: var(--arancio); }
+.striscia .frase { color: var(--testo-2); }
+.striscia .frase b { color: var(--testo); }
+.striscia .tasto { pointer-events: none; }
+@media (max-width: 900px) { .striscia { grid-template-columns: 1fr; } .striscia .tasto { width: 100%; } }
+
+/* 9. parliamone: il finale, centrato, con un alone */
+.sez-finale { position: relative; padding-bottom: 110px; }
+.sez-finale::before { content: ""; position: absolute; left: 50%; top: 40px; width: min(900px, 120vw); height: 520px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--viola) 30%, transparent), transparent 65%); pointer-events: none; }
+.finale { position: relative; text-align: center; display: grid; justify-items: center; }
+.finale h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -.045em; max-width: 52rem; }
+.finale .lead { color: var(--testo-2); font-size: 1.12rem; max-width: 40rem; margin-top: 20px; }
+.finale .azioni { justify-content: center; margin-top: 30px; }
+.tasto.grande { height: 56px; padding: 0 2rem; font-size: 1.05rem; }
+.contatti { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 12px; margin-top: 36px; width: 100%; max-width: 980px; }
+.contatti a { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; text-decoration: none; color: var(--testo); text-align: left; transition: border-color .15s, transform .15s; }
+.contatti a:hover { border-color: var(--viola); transform: translateY(-2px); }
+.contatti svg { width: 22px; height: 22px; fill: none; stroke: var(--lilla); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.contatti span { display: grid; font-weight: 600; font-size: .92rem; min-width: 0; overflow-wrap: anywhere; }
+.contatti small { color: var(--tenue); font-weight: 500; font-size: .78rem; }
+.chiave-nota { font: 700 1.3rem/1.3 var(--titoli); letter-spacing: -.015em; }
+.finale .chiave-nota { margin-top: 40px; }
+@media (max-width: 900px) { .contatti { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .contatti { grid-template-columns: 1fr; } .finale .azioni .tasto { width: 100%; } }
+@media (max-width: 760px) { section.blocco { padding: 64px 0; } }
 
 footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); color: var(--tenue); font-size: .85rem; }
 footer .contenitore { display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; align-items: flex-start; }
@@ -360,7 +422,12 @@ footer .privacy { max-width: 44rem; }
     </div>
   </section>
 
-  <section class="blocco" id="cosa-facciamo">
+  <!-- 4-12-2026, Marco: «ora dividiamo e originalizziamo ogni sezione del sito». Ogni sezione ha la sua impaginazione e un confine netto
+       (fasce di sfondo alterne). Regola che resta: il riquadro (vetro) con l'effetto al mouse solo per quello che si clicca;
+       quello che è solo da leggere sta libero, senza riquadro. Telefono, tablet e PC hanno le stesse sezioni. -->
+
+  <!-- 1. Cosa facciamo: il numero grande e i quattro mestieri in colonna, numerati -->
+  <section class="blocco sez-cosa" id="cosa-facciamo">
     <div class="contenitore cento">
       <div class="appare">
         <p class="occhiello">Cosa facciamo</p>
@@ -369,115 +436,118 @@ footer .privacy { max-width: 44rem; }
         <p class="sotto">Non ti vendiamo un programma uguale per tutti. Partiamo da come lavori tu e da quello che usi già, e costruiamo lo strumento che ti manca.</p>
       </div>
       <div class="appare">
-        <div class="esempi">
-          <div class="esempio"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Gestionali</b><small>clienti, appuntamenti, lavori, conti: tutto in una schermata</small></div><span class="su">su misura</span></div>
-          <div class="esempio"><div class="ic"><svg><use href="#i-app"/></svg></div><div><b>App</b><small>per te, per chi lavora con te e per i tuoi clienti, sul telefono</small></div><span class="su">su misura</span></div>
-          <div class="esempio"><div class="ic"><svg><use href="#i-sito"/></svg></div><div><b>Siti</b><small>chiari, veloci, collegati a quello che fai davvero</small></div><span class="su">su misura</span></div>
-          <div class="esempio"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>Collegamenti e IA</b><small>i programmi che usi già si parlano; l'IA prepara, tu approvi</small></div><span class="su">su misura</span></div>
-        </div>
+        <ol class="mestieri">
+          <li><span class="i">01</span><div><b>Gestionali</b><small>clienti, appuntamenti, lavori, conti: tutto in una schermata</small></div></li>
+          <li><span class="i">02</span><div><b>App</b><small>per te, per chi lavora con te e per i tuoi clienti, sul telefono</small></div></li>
+          <li><span class="i">03</span><div><b>Siti</b><small>chiari, veloci, collegati a quello che fai davvero</small></div></li>
+          <li><span class="i">04</span><div><b>Collegamenti e IA</b><small>i programmi che usi già si parlano; l'IA prepara, tu approvi</small></div></li>
+        </ol>
         <p class="decidi"><b>Campi, schermate, nomi, colori, logo:</b> decidi tu. Si può usare anche senza IA: lei aiuta, non è indispensabile.</p>
       </div>
     </div>
   </section>
 
-  <section class="blocco" id="promesse">
+  <!-- 2. Le promesse: una fascia, tre frasi grandi una sotto l'altra, come un manifesto -->
+  <section class="blocco fascia sez-promesse" id="promesse">
     <div class="contenitore">
-      <div class="appare">
+      <div class="promesse-testa appare">
         <p class="occhiello">Le nostre promesse</p>
         <h2>Tre cose che <span class="sfuma">ti promettiamo.</span></h2>
       </div>
-      <div class="promesse">
-        <div class="promessa appare"><div class="ic"><svg><use href="#i-voce"/></svg></div><h3>Rispondiamo noi</h3><p>Niente centralini e niente risposte automatiche: ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui, e se serve passiamo.</p></div>
-        <div class="promessa appare"><div class="ic"><svg><use href="#i-lucchetto"/></svg></div><h3>Prezzo bloccato 12 mesi</h3><p>Il prezzo che firmi resta quello per un anno intero. Nessun aumento a sorpresa al rinnovo.</p></div>
-        <div class="promessa appare"><div class="ic"><svg><use href="#i-giorno"/></svg></div><h3>Installiamo noi, in pochi giorni</h3><p>Un giorno per la Beta, tre per l'Alpha. Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro. Tu non configuri niente.</p></div>
+      <div class="manifesto">
+        <div class="riga appare"><svg class="ic" aria-hidden="true"><use href="#i-voce"/></svg><h3>Rispondiamo noi.</h3><p>Niente centralini e niente risposte automatiche: ti risponde una persona di Mirion, per nome e in italiano. Siamo di qui, e se serve passiamo.</p></div>
+        <div class="riga appare"><svg class="ic" aria-hidden="true"><use href="#i-lucchetto"/></svg><h3>Prezzo bloccato 12 mesi.</h3><p>Il prezzo che firmi resta quello per un anno intero. Nessun aumento a sorpresa al rinnovo.</p></div>
+        <div class="riga appare"><svg class="ic" aria-hidden="true"><use href="#i-giorno"/></svg><h3>Installiamo noi, in pochi giorni.</h3><p>Un giorno per la Beta, tre per l'Alpha. Colleghiamo quello che usi già, prepariamo con te i testi e proviamo insieme il primo giorno di lavoro. Tu non configuri niente.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="blocco" id="esempi">
+  <!-- 3. Qualche esempio: a mosaico, uno grande e due accanto (si cliccano: hanno il riquadro) -->
+  <section class="blocco sez-esempi" id="esempi">
     <div class="contenitore">
-      <div class="titolo-blocco appare">
-        <p class="occhiello">Qualche esempio</p>
-        <h2>Ogni lavoro ha <span class="sfuma">i suoi dieci posti.</span></h2>
+      <div class="titolo-blocco titolo-lato appare">
+        <div><p class="occhiello">Qualche esempio</p><h2>Ogni lavoro ha <span class="sfuma">i suoi dieci posti.</span></h2></div>
         <p>Alcune cose che abbiamo già costruito con Mirion. Il tuo lavoro non c'è? Meglio: è quello che ci piace.</p>
       </div>
-      <div class="lavori">
-        <a class="lavoro vetro appare" href="/prenota/bb/"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi e partenze da Airbnb e Booking in un calendario, pulizie, schedine e messaggi agli ospiti.</p><span class="vai">Scopri di più</span></a>
-        <a class="lavoro vetro appare" href="/fit/"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Personal trainer e palestre</h3><p>Mirion Fit: le schede e il diario per i clienti, e per il trainer chi ha bisogno di lui ogni mattina.</p><span class="vai">Scopri Mirion Fit</span></a>
-        <a class="lavoro vetro appare" href="/idea/"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Squadre, turni e clienti</h3><p>Chi fa cosa, quando e per chi: giri, appuntamenti e promemoria che arrivano alla persona giusta.</p><span class="vai">Raccontaci il tuo lavoro</span></a>
+      <div class="mosaico">
+        <a class="tessera grande vetro appare" href="/prenota/bb/"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi e partenze da Airbnb e Booking in un calendario, pulizie, schedine e messaggi agli ospiti.</p><div class="mini" aria-hidden="true"><span>Arrivo ore 15 · camera 2</span><span>Pulizia dopo le 10</span><span>Schedina da mandare</span></div><span class="vai">Scopri di più →</span></a>
+        <a class="tessera vetro appare" href="/fit/"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Personal trainer e palestre</h3><p>Mirion Fit: le schede e il diario per i clienti, e per il trainer chi ha bisogno di lui ogni mattina.</p><span class="vai">Scopri Mirion Fit →</span></a>
+        <a class="tessera vetro appare" href="/idea/"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Squadre, turni e clienti</h3><p>Chi fa cosa, quando e per chi: giri, appuntamenti e promemoria che arrivano alla persona giusta.</p><span class="vai">Raccontaci il tuo lavoro →</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 3-12-2026, Marco: «guardiamo solo che ci siano le demo accessibili per tutti». Senza tessera: ?n=<settore> apre la demo guidata. -->
-  <section class="blocco" id="demo">
+  <!-- 4. Le demo: una fascia con due colonne di righe da toccare, il gestionale e l'app dei clienti.
+       3-12-2026, Marco: «guardiamo solo che ci siano le demo accessibili per tutti»; «le metti dalla parte cliente, fai una seconda casella». -->
+  <section class="blocco fascia sez-demo" id="demo">
     <div class="contenitore">
-      <div class="titolo-blocco appare">
+      <div class="titolo-blocco centrato appare">
         <p class="occhiello">Prova il gestionale</p>
         <h2>Guarda Mirion al lavoro, <span class="sfuma">senza registrarti.</span></h2>
         <p>Demo guidate con dati di esempio: scegli il lavoro più vicino al tuo e tocca le schermate come se fossero tue.</p>
       </div>
-      <div class="lavori">
-        <a class="lavoro vetro appare" href="/demo/tessera/?n=bb"><div class="ic"><svg><use href="#i-casa"/></svg></div><h3>B&amp;B e case vacanza</h3><p>Arrivi, pulizie, schedine e messaggi agli ospiti.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/tessera/?n=ar"><div class="ic"><svg><use href="#i-operativo"/></svg></div><h3>Artigiani e imprese</h3><p>Richieste, preventivi, cantieri e fatture.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/tessera/?n=be"><div class="ic"><svg><use href="#i-idea"/></svg></div><h3>Estetica e parrucchieri</h3><p>Prenotazioni online, promemoria, clienti e magazzino.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/tessera/?n=pa"><div class="ic"><svg><use href="#i-peso"/></svg></div><h3>Palestre e centri fitness</h3><p>Iscritti, abbonamenti, corsi e Mirion Fit.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/tessera/?n=ga"><div class="ic"><svg><use href="#i-sito"/></svg></div><h3>Guide alpine e maestri di sci</h3><p>Uscite e lezioni, caparre, meteo e annullamenti.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/immobiliare/"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><h3>Agenzie immobiliari</h3><p>Il gestionale dell'agenzia e l'area dei suoi clienti.</p><span class="vai">Apri la demo</span></a>
+      <div class="due-demo">
+        <div class="colonna-demo appare">
+          <div class="testa-demo"><svg aria-hidden="true"><use href="#i-gestionale"/></svg><div><b>Il tuo gestionale</b><small>quello che usi tu, dal computer</small></div></div>
+          <a class="riga-demo vetro" href="/demo/tessera/?n=bb"><svg aria-hidden="true"><use href="#i-casa"/></svg><span><b>B&amp;B e case vacanza</b><small>Arrivi, pulizie, schedine e messaggi agli ospiti.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/tessera/?n=ar"><svg aria-hidden="true"><use href="#i-operativo"/></svg><span><b>Artigiani e imprese</b><small>Richieste, preventivi, cantieri e fatture.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/tessera/?n=be"><svg aria-hidden="true"><use href="#i-idea"/></svg><span><b>Estetica e parrucchieri</b><small>Prenotazioni online, promemoria, clienti e magazzino.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/tessera/?n=pa"><svg aria-hidden="true"><use href="#i-peso"/></svg><span><b>Palestre e centri fitness</b><small>Iscritti, abbonamenti, corsi e Mirion Fit.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/tessera/?n=ga"><svg aria-hidden="true"><use href="#i-sito"/></svg><span><b>Guide alpine e maestri di sci</b><small>Uscite e lezioni, caparre, meteo e annullamenti.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/immobiliare/"><svg aria-hidden="true"><use href="#i-gestionale"/></svg><span><b>Agenzie immobiliari</b><small>Il gestionale dell'agenzia e l'area dei suoi clienti.</small></span><i>→</i></a>
+        </div>
+        <div class="colonna-demo appare">
+          <div class="testa-demo"><svg aria-hidden="true"><use href="#i-app"/></svg><div><b>L'app dei tuoi clienti</b><small>con il nome della tua attività, sul telefono</small></div></div>
+          <a class="riga-demo vetro" href="/demo/cliente/?n=bb"><svg aria-hidden="true"><use href="#i-app"/></svg><span><b>Gli ospiti del B&amp;B</b><small>Check-in online, codice della cassetta, guida della casa e messaggi.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/cliente/?n=ar"><svg aria-hidden="true"><use href="#i-app"/></svg><span><b>I clienti di idraulici ed elettricisti</b><small>Richiesta d'intervento con foto, preventivo da accettare, tecnico in arrivo.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/cliente/?n=be"><svg aria-hidden="true"><use href="#i-app"/></svg><span><b>Le clienti del salone</b><small>Prenotano da sole, spostano, ricevono il promemoria e la tessera punti.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/cliente/?n=pa"><svg aria-hidden="true"><use href="#i-app"/></svg><span><b>Gli iscritti della palestra</b><small>Corsi e lista d'attesa, ingresso con il codice, rinnovo dell'abbonamento.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/cliente/?n=ga"><svg aria-hidden="true"><use href="#i-app"/></svg><span><b>Chi va in montagna con le guide</b><small>Caparra, liberatoria firmata, zaino e conferma con il meteo.</small></span><i>→</i></a>
+          <a class="riga-demo vetro" href="/demo/cliente/?n=im"><svg aria-hidden="true"><use href="#i-app"/></svg><span><b>Chi cerca casa con l'agenzia</b><small>Ricerca, preferiti, avviso se il prezzo scende, visite e valutazione.</small></span><i>→</i></a>
+        </div>
       </div>
-      <!-- 3-12-2026, Marco: «le metti dalla parte cliente, fai una seconda casella»: le app che usano i clienti dell'attività -->
-      <div class="titolo-blocco appare lato-cliente">
-        <p class="occhiello">Lato cliente</p>
-        <h3>L'app che usano <span class="sfuma">i tuoi clienti.</span></h3>
-        <p>Con il nome della tua attività: prenotano, chiedono, pagano e ricevono gli avvisi. Quello che fanno arriva da solo in Mirion. Demo guidate, sul telefono.</p>
-      </div>
-      <div class="lavori">
-        <a class="lavoro vetro appare" href="/demo/cliente/?n=bb"><div class="ic"><svg><use href="#i-app"/></svg></div><h3>Gli ospiti del B&amp;B</h3><p>Check-in online, codice della cassetta, guida della casa e messaggi.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/cliente/?n=ar"><div class="ic"><svg><use href="#i-app"/></svg></div><h3>I clienti di idraulici ed elettricisti</h3><p>Richiesta d'intervento con foto, preventivo da accettare, tecnico in arrivo.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/cliente/?n=be"><div class="ic"><svg><use href="#i-app"/></svg></div><h3>Le clienti del salone</h3><p>Prenotano da sole, spostano, ricevono il promemoria e la tessera punti.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/cliente/?n=pa"><div class="ic"><svg><use href="#i-app"/></svg></div><h3>Gli iscritti della palestra</h3><p>Corsi e lista d'attesa, ingresso con il codice, rinnovo dell'abbonamento.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/cliente/?n=ga"><div class="ic"><svg><use href="#i-app"/></svg></div><h3>Chi va in montagna con le guide</h3><p>Caparra, liberatoria firmata, zaino e conferma con il meteo.</p><span class="vai">Apri la demo</span></a>
-        <a class="lavoro vetro appare" href="/demo/cliente/?n=im"><div class="ic"><svg><use href="#i-app"/></svg></div><h3>Chi cerca casa con l'agenzia</h3><p>Ricerca, preferiti, avviso se il prezzo scende, visite e valutazione.</p><span class="vai">Apri la demo</span></a>
-      </div>
+      <p class="nota-demo appare">Quello che i tuoi clienti fanno nell'app arriva da solo in Mirion.</p>
     </div>
   </section>
 
-  <section class="blocco" id="alpha">
-    <div class="contenitore attiva">
-      <div class="spiega vetro appare">
-        <p class="occhiello">Il programma Alpha</p>
+  <!-- 5. Il programma Alpha: una fascia colorata a tutta larghezza, testo e tasti a sinistra, cosa trovi dentro a destra, senza riquadri -->
+  <section class="blocco sez-alpha" id="alpha">
+    <div class="contenitore alpha-dentro">
+      <div class="appare">
+        <span class="badge">Posti contati</span>
         <h2>Entra fra i primi. <span class="sfuma">Mirion Alpha, fatta per te.</span></h2>
         <p>Mirion Alpha è il gestionale che apri dal browser, sul computer e sul telefono, e si installa come un'app. Lo mettiamo a posto attorno al tuo lavoro e lo seguiamo da vicino insieme a te.</p>
         <p>I posti sono pochi, in ordine di prenotazione. Prenotare non ti impegna: Leonardo ti chiama, ti spiega le condizioni e decidi tu.</p>
-        <div class="azioni" style="margin-top:auto;padding-top:26px"><a class="tasto primario" href="/prenota/">Prenota il tuo posto</a><a class="tasto" href="/idea/">Raccontaci il tuo lavoro</a></div>
+        <div class="azioni"><a class="tasto primario" href="/prenota/">Prenota il tuo posto</a><a class="tasto" href="/idea/">Raccontaci il tuo lavoro</a></div>
       </div>
-      <div class="vetro appare" style="padding:30px">
+      <div class="appare">
         <p class="occhiello">Cosa trovi dentro</p>
-        <div class="esempi">
-          <div class="esempio"><div class="ic"><svg><use href="#i-task"/></svg></div><div><b>Oggi e Task</b><small>cosa fare prima, appena apri</small></div></div>
-          <div class="esempio"><div class="ic"><svg><use href="#i-operativo"/></svg></div><div><b>Calendario e Clienti</b><small>appuntamenti, schede, storico</small></div></div>
-          <div class="esempio"><div class="ic"><svg><use href="#i-gestionale"/></svg></div><div><b>Conti, Note e File</b><small>entrate, uscite, da incassare, documenti</small></div></div>
-          <div class="esempio"><div class="ic"><svg><use href="#i-idea"/></svg></div><div><b>L'IA dove serve</b><small>prepara e propone, tu confermi</small></div></div>
+        <div class="dentro">
+          <div><svg aria-hidden="true"><use href="#i-task"/></svg><b>Oggi e Task</b><small>cosa fare prima, appena apri</small></div>
+          <div><svg aria-hidden="true"><use href="#i-operativo"/></svg><b>Calendario e Clienti</b><small>appuntamenti, schede, storico</small></div>
+          <div><svg aria-hidden="true"><use href="#i-gestionale"/></svg><b>Conti, Note e File</b><small>entrate, uscite, da incassare, documenti</small></div>
+          <div><svg aria-hidden="true"><use href="#i-idea"/></svg><b>L'IA dove serve</b><small>prepara e propone, tu confermi</small></div>
         </div>
         <p class="decidi"><b>Più il pezzo del tuo settore:</b> per i B&amp;B, per esempio, arrivi, pulizie, schedine e messaggi agli ospiti. I tuoi dati restano solo tuoi.</p>
       </div>
     </div>
   </section>
 
-  <section class="blocco" id="come-lavoriamo">
+  <!-- 6. Come lavoriamo: una linea del tempo (orizzontale dal computer, verticale dal telefono) -->
+  <section class="blocco sez-passi" id="come-lavoriamo">
     <div class="contenitore">
       <div class="titolo-blocco appare">
         <p class="occhiello">Come lavoriamo</p>
-        <h2>Dal tuo problema al tuo software, in quattro passi.</h2>
+        <h2>Dal tuo problema al tuo software, <span class="sfuma">in quattro passi.</span></h2>
       </div>
-      <div class="passi">
-        <div class="passo appare"><div class="n">1</div><h3>Ci racconti il tuo lavoro</h3><p>Un incontro o una videochiamata: cosa fai, cosa ti fa perdere tempo, cosa vorresti avere sotto mano.</p></div>
-        <div class="passo appare"><div class="n">2</div><h3>Ti mostriamo una prima versione</h3><p>Presto, sul tuo lavoro: niente promesse sulla carta, la vedi funzionare.</p></div>
-        <div class="passo appare"><div class="n">3</div><h3>La provi sul lavoro vero</h3><p>La usi con chi lavora con te e decidiamo insieme cosa cambiare, togliere o aggiungere.</p></div>
-        <div class="passo appare"><div class="n">4</div><h3>Cresce con te</h3><p>Gli aggiornamenti arrivano da soli. Ogni tua idea può diventare la prossima funzione.</p></div>
-      </div>
-      <div class="vantaggi vetro appare">
-        <h3>Perché<br>con noi</h3>
+      <ol class="linea-tempo">
+        <li class="appare"><span class="n">1</span><h3>Ci racconti il tuo lavoro</h3><p>Un incontro o una videochiamata: cosa fai, cosa ti fa perdere tempo, cosa vorresti avere sotto mano.</p></li>
+        <li class="appare"><span class="n">2</span><h3>Ti mostriamo una prima versione</h3><p>Presto, sul tuo lavoro: niente promesse sulla carta, la vedi funzionare.</p></li>
+        <li class="appare"><span class="n">3</span><h3>La provi sul lavoro vero</h3><p>La usi con chi lavora con te e decidiamo insieme cosa cambiare, togliere o aggiungere.</p></li>
+        <li class="appare"><span class="n">4</span><h3>Cresce con te</h3><p>Gli aggiornamenti arrivano da soli. Ogni tua idea può diventare la prossima funzione.</p></li>
+      </ol>
+      <div class="perche appare">
+        <h3>Perché con noi</h3>
         <ul>
           <li>Parli direttamente con chi lo costruisce</li>
           <li>Non cambi quello che usi già: ci mettiamo sopra</li>
@@ -488,48 +558,8 @@ footer .privacy { max-width: 44rem; }
     </div>
   </section>
 
-  <section class="blocco" id="parliamone">
-    <div class="contenitore attiva">
-      <div class="spiega vetro appare">
-        <p class="occhiello">Parliamone</p>
-        <h2>Raccontaci cosa ti fa <span class="sfuma">perdere tempo.</span></h2>
-        <p>Scrivici due righe sul tuo lavoro, o chiamaci. Ti diciamo con sincerità se e come possiamo aiutarti.</p>
-        <p class="chiave-nota" style="margin-top:auto;padding-top:26px">Il prossimo software di Mirion <span class="sfuma">potrebbe essere il tuo.</span></p>
-      </div>
-      <div class="vetro appare" style="padding:30px;display:grid;gap:12px;align-content:center">
-        <a class="tasto primario" href="/idea/" style="width:100%;height:52px">Racconta la tua idea</a>
-        <a class="tasto" href="mailto:mirion.exe.mail@gmail.com" style="width:100%">Scrivi a mirion.exe.mail@gmail.com</a>
-        <a class="tasto" href="tel:+393926980523" style="width:100%">Chiama Marco · 392 698 0523</a>
-        <a class="tasto" href="tel:+393452893673" style="width:100%">Chiama Leonardo · 345 289 3673</a>
-        <!-- 4-12-2026, Marco: «inserisci la pagina dei segnalatori» -->
-        <a class="tasto" href="/segnalatori/" style="width:100%">Diventa segnalatore</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3-12-2026, Marco: «togli la cosa della card per ora». La tessera non si vede più in home, ma le tessere e i biglietti già stampati
-       portano qui (/alpha/?t=… e ?pass=…): la casella del codice compare solo per chi arriva con un codice o con #attiva. -->
-  <section class="blocco" id="attiva" hidden>
-    <div class="contenitore attiva">
-      <div class="spiega vetro">
-        <p class="occhiello">La tua tessera</p>
-        <h2>La tessera è <span class="sfuma">la tua chiave.</span></h2>
-        <p>Se hai ricevuto la tessera Mirion, scrivi qui il codice: si apre la demo guidata del tuo settore, con una guida che ti spiega ogni schermata.</p>
-        <div class="numero-invito"><small>Il codice è sul retro della tessera, sotto il QR.</small></div>
-      </div>
-      <div class="vetro" id="modulo">
-        <form id="form-pass" novalidate>
-          <label class="campo"><span>Il codice della tua tessera</span><input class="num-invito" id="num-invito" type="text" name="invito" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XX-XXXX-XXXX" required></label>
-          <p class="piccolo" id="stato-modulo" aria-live="polite" style="text-align:left">Il codice è sul retro della tessera, sotto il QR. Se hai inquadrato il QR, entri già da solo.</p>
-          <button class="tasto primario" type="submit">Apri la mia demo</button>
-          <p class="piccolo">Non hai la tessera? <a href="/invito/">Chiedi un invito</a> o scrivici a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>.</p>
-        </form>
-        <div class="grazie" role="status" tabindex="-1"><b>Il tuo invito è attivo</b><p id="grazie-testo">Ti richiamiamo noi per il primo incontro. Se preferisci, chiamaci tu.</p><a class="tasto primario" href="tel:+393926980523">Chiama Marco</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blocco" id="chi-siamo">
+  <!-- 7. Chi siamo: fascia, foto e citazioni alternate -->
+  <section class="blocco fascia sez-chi" id="chi-siamo">
     <div class="contenitore">
       <div class="titolo-blocco appare">
         <p class="occhiello">Chi siamo</p>
@@ -561,16 +591,56 @@ footer .privacy { max-width: 44rem; }
         <p>Insieme abbiamo creato Mirion. Costruiamo strumenti su misura per chi lavora: <b>un gestionale, un'app, un sito</b>, o anche solo una piccola cosa che tolga di mezzo un lavoro ripetitivo.</p>
         <p>Non partiamo da un programma già fatto, partiamo da <b>te</b>: da come lavori e da cosa ti fa perdere tempo.</p>
       </div>
-      <div class="cs-idea appare">
-        <div>
-          <p class="occhiello">Hai un'idea?</p>
-          <h3>Anche una piccola idea <span class="sfuma">conta.</span></h3>
-          <p>Se hai un'idea per uno strumento che possa farti risparmiare anche solo qualche azione meccanica, noi siamo qui per aiutarti. Raccontacela: ne parliamo con calma, senza impegno.</p>
-        </div>
-        <div class="azioni">
-          <a class="tasto primario" href="#parliamone">Raccontacela</a>
-          <a class="tasto" href="https://www.instagram.com/mirion.isvs/" target="_blank" rel="noopener">Scrivici su Instagram</a>
-        </div>
+    </div>
+  </section>
+
+  <!-- 8. I segnalatori, appena accennati (4-12-2026, Marco: «si anche la parte de segnalatori … nella home accennata»).
+       Una striscia sola con il tasto: tutta la presentazione resta su /segnalatori/. -->
+  <section class="sez-segnalatori" id="segnalatori">
+    <div class="contenitore">
+      <a class="striscia vetro appare" href="/segnalatori/">
+        <span class="occhiello">Lavora con noi</span>
+        <span class="frase">Conosci chi perde tempo tra fogli, agende e messaggi? <b>Diventa segnalatore:</b> ci fai conoscere, al resto pensiamo noi. Per ogni attività che arriva da te c'è un premio.</span>
+        <span class="tasto primario">Scopri come</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 9. Parliamone: il finale, centrato, con un alone. Il testo dell'invito è quello del post «chi siamo» approvato da Marco. -->
+  <section class="blocco sez-finale" id="parliamone">
+    <div class="contenitore finale appare">
+      <p class="occhiello">Parliamone</p>
+      <h2>Raccontaci cosa ti fa <span class="sfuma">perdere tempo.</span></h2>
+      <p class="lead">Se hai un'idea per uno strumento che possa farti risparmiare anche solo qualche azione meccanica, noi siamo qui per aiutarti. Ne parliamo con calma, senza impegno: ti diciamo con sincerità se e come possiamo aiutarti.</p>
+      <div class="azioni"><a class="tasto primario grande" href="/idea/">Racconta la tua idea</a></div>
+      <div class="contatti">
+        <a class="vetro" href="mailto:mirion.exe.mail@gmail.com"><svg aria-hidden="true"><use href="#i-voce"/></svg><span><small>Scrivici</small>mirion.exe.mail@gmail.com</span></a>
+        <a class="vetro" href="tel:+393926980523"><svg aria-hidden="true"><use href="#i-app"/></svg><span><small>Chiama Marco</small>392 698 0523</span></a>
+        <a class="vetro" href="tel:+393452893673"><svg aria-hidden="true"><use href="#i-app"/></svg><span><small>Chiama Leonardo</small>345 289 3673</span></a>
+        <a class="vetro" href="https://www.instagram.com/mirion.isvs/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-idea"/></svg><span><small>Instagram</small>@mirion.isvs</span></a>
+      </div>
+      <p class="chiave-nota">Il prossimo software di Mirion <span class="sfuma">potrebbe essere il tuo.</span></p>
+    </div>
+  </section>
+
+  <!-- 3-12-2026, Marco: «togli la cosa della card per ora». La tessera non si vede più in home, ma le tessere e i biglietti già stampati
+       portano qui (/alpha/?t=… e ?pass=…): la casella del codice compare solo per chi arriva con un codice o con #attiva. -->
+  <section class="blocco" id="attiva" hidden>
+    <div class="contenitore attiva">
+      <div class="spiega vetro">
+        <p class="occhiello">La tua tessera</p>
+        <h2>La tessera è <span class="sfuma">la tua chiave.</span></h2>
+        <p>Se hai ricevuto la tessera Mirion, scrivi qui il codice: si apre la demo guidata del tuo settore, con una guida che ti spiega ogni schermata.</p>
+        <div class="numero-invito"><small>Il codice è sul retro della tessera, sotto il QR.</small></div>
+      </div>
+      <div class="vetro" id="modulo">
+        <form id="form-pass" novalidate>
+          <label class="campo"><span>Il codice della tua tessera</span><input class="num-invito" id="num-invito" type="text" name="invito" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XX-XXXX-XXXX" required></label>
+          <p class="piccolo" id="stato-modulo" aria-live="polite" style="text-align:left">Il codice è sul retro della tessera, sotto il QR. Se hai inquadrato il QR, entri già da solo.</p>
+          <button class="tasto primario" type="submit">Apri la mia demo</button>
+          <p class="piccolo">Non hai la tessera? <a href="/invito/">Chiedi un invito</a> o scrivici a <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a>.</p>
+        </form>
+        <div class="grazie" role="status" tabindex="-1"><b>Il tuo invito è attivo</b><p id="grazie-testo">Ti richiamiamo noi per il primo incontro. Se preferisci, chiamaci tu.</p><a class="tasto primario" href="tel:+393926980523">Chiama Marco</a></div>
       </div>
     </div>
   </section>

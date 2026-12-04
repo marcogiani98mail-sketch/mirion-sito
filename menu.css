@@ -6,7 +6,7 @@
 .apri-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .apri-menu[aria-expanded="true"] { border-color: var(--viola); }
 .pannello-menu { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   /* nella barra restano solo Guida (dove c'è) e Menu; «Parliamone» passa nel pannello, così da telefono non si sovrappone al marchio */
   .cima nav { gap: 10px; }
   .cima nav a.tasto.primario { display: none; }
