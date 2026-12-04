@@ -1,7 +1,7 @@
 {
   "name": "Mirion · Segnalatori",
   "short_name": "Segnalatori",
-  "start_url": "/segnalatori/",
+  "start_url": "/segnalatori/gestionale/",
   "scope": "/segnalatori/",
   "display": "standalone",
   "background_color": "#0f0a11",

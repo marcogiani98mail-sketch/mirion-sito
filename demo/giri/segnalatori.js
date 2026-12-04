@@ -3,7 +3,7 @@
 // quanto ha maturato. Regole nel cervello («Segnalatori»): niente più avvio per i clienti (Marco, 3-12 22:39), quindi un premio fisso
 // (30 €, dal livello 2 50 €) quando il cliente ha pagato il primo mese + 10% del canone per 12 mesi. Si paga a gennaio 2027 tutto insieme (P.IVA).
 // I livelli 2 e 3 sono una proposta: le cifre le decide Marco. Con l'accesso di Sava è uguale su computer e tablet (sincro.js, lettera «s»).
-import { registra, cambiato, barra, dentro, chiedi } from './sincro.js?v=2026-12-04b'
+import { registra, cambiato, barra, dentro, chiedi } from './sincro.js?v=2026-12-04t'
 
 const MEMO = 'mirion-demo:segnalatori'
 let S = {}
@@ -63,7 +63,37 @@ const aperto = x => { const v = VISTI[x.codice]; return v ? `link aperto ${v.tot
 // le cose nuove per Sava, da mostrare anche nella pagina dei giri: richieste dal sito e persone da controllare
 export function novita () {
   const r = Object.keys(RIC).length, c = Object.values(S).reduce((t, x) => t + (x.portati ?? []).filter(daControllare).length, 0)
-  return [r ? `${r} ${r === 1 ? 'richiesta nuova' : 'richieste nuove'}` : '', c ? `${c} ${c === 1 ? 'persona da controllare' : 'persone da controllare'}` : ''].filter(Boolean).join(' · ')
+  const o = Object.values(S).reduce((t, x) => t + (x.portati ?? []).filter(y => y.incontro?.stato === 'chiesto').length, 0)
+  return [r ? `${r} ${r === 1 ? 'richiesta nuova' : 'richieste nuove'}` : '', c ? `${c} ${c === 1 ? 'persona da controllare' : 'persone da controllare'}` : '', o ? `${o} ${o === 1 ? 'incontro da organizzare' : 'incontri da organizzare'}` : ''].filter(Boolean).join(' · ')
+}
+// 4-12 (Marco: «i segnalatori devono organizzare un incontro o una chiamata con Sava, che organizzerà tutto, chiuderà o manderà tutto
+// a me per la chiusura definitiva»): il segnalatore lo chiede dalla sua pagina con giorno e ora; qui Sava lo fissa, lo fa e decide chi chiude.
+const MODI = { incontro: 'Incontro', chiamata: 'Chiamata' }
+const STATI_INC = { chiesto: 'Da organizzare', fissato: 'Fissato', fatto: 'Fatto' }
+const gg = d => (d ?? '').split('-').reverse().join('-')
+const quandoInc = c => `${MODI[c.modo] ?? 'Incontro'} il ${gg(c.giorno)}${c.ora ? ' alle ' + c.ora : ''}`
+function incontri (h) {
+  const l = []
+  for (const [k, x] of Object.entries(S)) (x.portati ?? []).forEach(y => { if (y.incontro?.giorno && y.incontro.stato !== 'fatto') l.push([k, x, y]) })
+  if (!l.length) return null
+  l.sort((a, b) => (a[2].incontro.stato === 'chiesto' ? 0 : 1) - (b[2].incontro.stato === 'chiesto' ? 0 : 1) || (a[2].incontro.giorno + a[2].incontro.ora).localeCompare(b[2].incontro.giorno + b[2].incontro.ora))
+  return h('section', { class: 'blocco', style: 'margin-top: 16px' }, h('h3', {}, `Incontri e chiamate (${l.length})`),
+    h('p', { class: 'tenue', style: 'margin: 0 0 8px' }, 'Li chiedono i segnalatori per le persone che portano. Tu li organizzi: li fissi, li fai, e chiudi tu o passi a Marco per la chiusura.'),
+    h('div', { class: 'righe' }, l.map(([k, x, y]) => h('a', { class: 'riga', href: '#sg/' + k },
+      h('span', { class: 'testo' }, h('b', {}, `${y.nome}${y.comune ? ' · ' + y.comune : ''}`), h('small', {}, [quandoInc(y.incontro), 'da ' + x.nome, y.incontro.nota, y.incontro.chiude === 'marco' ? 'chiude Marco' : ''].filter(Boolean).join(' · '))),
+      h('span', { class: 'esito' + (y.incontro.stato === 'chiesto' ? ' att' : '') }, STATI_INC[y.incontro.stato] ?? 'Da organizzare')))))
+}
+function incontroRiga (h, y, cambia) {
+  const c = y.incontro
+  if (!c?.giorno) return null
+  const metti = o => cambia({ incontro: { ...c, ...o } })
+  return h('div', { class: 'incontro' },
+    h('small', {}, h('b', {}, `${quandoInc(c)} · ${STATI_INC[c.stato] ?? 'Da organizzare'}`), c.nota ? ' · «' + c.nota + '»' : ''),
+    h('div', { class: 'azioni' },
+      h('input', { class: 'campo-ig corto', type: 'date', value: c.giorno, title: 'Il giorno', onchange: e => e.target.value && metti({ giorno: e.target.value }) }),
+      h('input', { class: 'campo-ig corto', type: 'time', value: c.ora ?? '', title: 'L\'ora', onchange: e => metti({ ora: e.target.value }) }),
+      Object.entries(STATI_INC).map(([v, t]) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String((c.stato ?? 'chiesto') === v), onclick: () => metti({ stato: v }) }, t)),
+      [['leonardo', 'Chiudo io'], ['marco', 'Passo a Marco']].map(([v, t]) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String((c.chiude ?? 'leonardo') === v), onclick: () => metti({ chiude: v }) }, t))))
 }
 const id = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
 const enc = encodeURIComponent
@@ -104,7 +134,11 @@ function pronto (x) {
   if (liv === 2 && c.paganti >= 10 && venditori >= 2) return 'Pronto per il livello 3'
   return null
 }
-const pagina = x => `https://mirionsoftware.com/segnalatori/?c=${x.codice}`
+const pagina = x => `https://mirionsoftware.com/segnalatori/gestionale/?c=${x.codice}`
+// il gestionale del segnalatore con dati di prova, per vedere com'è senza un codice (Marco, 4-12)
+const PROVA = 'https://mirionsoftware.com/segnalatori/gestionale/?prova=1'
+// i premi già pagati a un segnalatore (Sava li segna: il segnalatore li vede nella sua pagina)
+const pagato = x => (x.pagati ?? []).reduce((t, y) => t + (Number(y.euro) || 0), 0)
 const benvenuto = x => `Ciao ${x.nome.split(' ')[0]}! Ecco la tua pagina di Mirion: entra con il codice ${x.codice} e il PIN ${x.pin}. Il PIN tienilo per te: il codice invece è nel link che giri, ed è giusto che lo vedano. Ci trovi il tuo link, il QR, le persone che hai segnalato e quanto hai maturato. ${pagina(x)}`
 
 // Sava è il capo dell'area commerciale (Marco, 3-12): tutti stanno sotto di lui e lui sale man mano che salgono i suoi.
@@ -186,43 +220,43 @@ function elenco (h, ic, ridisegna) {
   h('input', { name: 'zona', placeholder: 'Zona (es. Ivrea, Torino nord)', maxlength: 40 }),
   h('input', { name: 'codice', placeholder: 'Codice SG-…', maxlength: 14 }),
   h('button', { type: 'submit', class: 'chip si' }, 'Aggiungi'), h('button', { type: 'button', class: 'chip', onclick: () => { NUOVO = false; ridisegna() } }, 'Lascia')) : null
+  // 4-12 (Marco: «danne uno a Sava con il pieno controllo dei segnalatori»; «fargli vedere professionalità e controllo»): una pagina
+  // tutta per i segnalatori, separata dai giri. In cima quello che aspetta Sava, poi le persone, la bacheca, i suoi conti e le regole.
+  const attivi = tutti.filter(([, x]) => x.codice && x.pin && !x.pausa).length, pausa = tutti.filter(([, x]) => x.pausa).length
+  const daPagare = tutti.reduce((t, [, x]) => t + Math.max(0, conti(x).maturato - pagato(x)), 0)
   return h('main', { class: 'card' },
-    h('div', { class: 'capo' }, h('a', { class: 'torna', href: '#' }, ic('indietro'), 'I giri'), h('h1', {}, 'I segnalatori'),
-      h('p', { class: 'sotto' }, 'Gli amici che portano clienti. Si parte da segnalatore; chi lavora bene e impariamo a conoscere cresce di livello: così si costruisce l\'area commerciale.')),
+    h('div', { class: 'capo' }, h('a', { class: 'torna', href: './' }, ic('indietro'), 'I giri'), h('h1', {}, 'Il gestionale dei segnalatori'),
+      h('p', { class: 'sotto' }, 'Gli amici che portano clienti a Mirion. Qui li accetti, li attivi o li metti in pausa, segui ogni persona che portano, segni i premi pagati e scrivi alla squadra. Loro vedono solo la loro pagina.')),
     barra(h),
+    !dentro() ? h('p', { class: 'avviso' }, 'Entra con la tua parola d\'accesso: le richieste, le persone e la bacheca stanno sul server e arrivano qui solo con l\'accesso.') : null,
     nuove ? h('p', { class: 'avviso' }, 'Da vedere: ' + nuove + '.') : null,
     h('div', { class: 'contatori' },
-      h('div', { class: 'contatore' }, h('b', {}, tutti.length), h('small', {}, 'segnalatori')),
-      h('div', { class: 'contatore' }, h('b', {}, tot.p), h('small', {}, 'contatti portati')),
-      h('div', { class: 'contatore' }, h('b', {}, tot.pg), h('small', {}, 'clienti paganti')),
-      h('div', { class: 'contatore' }, h('b', {}, euro(tot.m)), h('small', {}, 'premi maturati'))),
-    dentro() ? squadra(h) : null,
-    bacheca(h, ridisegna),
-    h('div', { class: 'come' }, h('b', {}, 'Le regole in breve'), h('ol', {},
-      h('li', {}, 'I clienti non pagano più l\'avvio (Marco, 3-12). Al segnalatore: 30 € a cliente, quando ha pagato il primo mese, e il 10% del canone per 12 mesi, solo sui clienti che pagano.'),
-      h('li', {}, 'Oppure, per chi ha un\'attività: dopo 2-3 clienti paganti, Mirion base senza canone (solo funzioni che esistono già).'),
-      h('li', {}, 'Si paga da gennaio 2027, con la P.IVA: ricevuta di prestazione occasionale e accordo semplice firmato prima. A gennaio si paga tutto insieme, per i clienti che hanno già pagato; poi ogni mese. Il premio fisso matura dopo il primo mese di canone pagato; si paga quando i premi arrivano a 25 €.'),
-      h('li', {}, 'Se il lavoro diventa continuo (Venditore, Responsabile) o supera i 5.000 € l\'anno: accordo nuovo e, se serve, P.IVA del venditore (vedi «Ricerca segnalatori» e Punti legali).'),
-      h('li', {}, 'Sono condizioni di lancio (Marco, 3-12): valgono fino al 31-3-2027, fine dell\'Alpha; poi possono cambiare, per tutti i livelli, con avviso. I premi già maturati restano.'),
-      h('li', {}, 'Venditore e Responsabile di zona: 50 € a cliente + 15% del canone; il Responsabile anche il 5% del canone dei clienti della zona. Chi sale entro il 31-3-2027 tiene le sue condizioni almeno fino al 31-3-2028.'),
-      dentro() ? h('li', {}, 'Tutti stanno sotto Sava, capo dell\'area commerciale: lui sale man mano che salgono i suoi. Premi solo su clienti che pagano, mai per aver fatto entrare qualcuno.') : null,
-      h('li', {}, 'Ognuno ha il suo codice SG (lista nel cervello, «Segnalatori»): il link apre la demo B&B e arriva fino a Prenota, così si vede chi ha portato chi.'))),
-    h('h3', { style: 'margin-top: 20px' }, 'I livelli (cifre approvate da Marco il 3-12)'),
-    livelli(h, 0),
+      h('div', { class: 'contatore' }, h('b', {}, attivi), h('small', {}, `segnalatori attivi${pausa ? ` (${pausa} in pausa)` : ''}`)),
+      h('div', { class: 'contatore' }, h('b', {}, tot.p), h('small', {}, 'persone portate')),
+      h('div', { class: 'contatore' }, h('b', {}, tot.pg), h('small', {}, 'clienti che pagano')),
+      h('div', { class: 'contatore' }, h('b', {}, euro(daPagare)), h('small', {}, 'premi da pagare'))),
     richieste(h, ridisegna),
-    h('h3', { style: 'margin-top: 20px' }, 'Le persone'),
+    incontri(h),
+    h('h3', { style: 'margin-top: 20px' }, 'I segnalatori'),
     tutti.length ? h('div', { class: 'righe' }, tutti.map(([k, x]) => { const c = conti(x), p = pronto(x), dc = (x.portati ?? []).filter(daControllare).length
       return h('a', { class: 'riga', href: '#sg/' + k }, h('span', { class: 'num' }, x.livello ?? 1),
-        h('span', { class: 'testo' }, h('b', {}, x.nome), h('small', {}, [`${LIVELLI[(x.livello ?? 1) - 1].nome}${x.zona ? ' · ' + x.zona : ''} · ${c.portati} portati, ${c.paganti} paganti · ${euro(c.maturato)} maturati`, aperto(x)].filter(Boolean).join(' · '))),
-        dc ? h('span', { class: 'esito att' }, `${dc} da controllare`) : x.codice && !x.pin ? h('span', { class: 'esito att' }, 'Manca il PIN') : p ? h('span', { class: 'esito att' }, p) : null, ic('freccia')) })) : h('p', { class: 'vuoto' }, 'Ancora nessuno. Aggiungi il primo amico con il suo codice SG.'),
+        h('span', { class: 'testo' }, h('b', {}, x.nome), h('small', {}, [`${LIVELLI[(x.livello ?? 1) - 1].nome}${x.zona ? ' · ' + x.zona : ''} · ${c.portati} portati, ${c.paganti} pagano · ${euro(c.maturato)} maturati`, aperto(x)].filter(Boolean).join(' · '))),
+        x.pausa ? h('span', { class: 'esito att' }, 'In pausa') : (x.portati ?? []).some(y => y.incontro?.stato === 'chiesto') ? h('span', { class: 'esito att' }, 'Incontro da organizzare') : dc ? h('span', { class: 'esito att' }, `${dc} da controllare`) : x.codice && !x.pin ? h('span', { class: 'esito att' }, 'Manca il PIN') : p ? h('span', { class: 'esito att' }, p) : h('span', { class: 'esito' }, 'Attivo'), ic('freccia')) })) : h('p', { class: 'vuoto' }, 'Ancora nessuno. Accetta una richiesta, o aggiungi qui un amico con il suo codice SG.'),
     form ?? h('button', { type: 'button', class: 'pillola forte grande', onclick: () => { NUOVO = true; ridisegna() } }, ic('cuore'), 'Aggiungi un segnalatore'),
-    // 4-12 (Marco: «il gestionale fallo anche per Sava… e farlo anche lui»): Sava porta clienti anche lui, con il suo codice SG e la
-    // sua pagina come gli altri. Fuori si chiama «Leonardo». La sua scheda la gestisce qui come quella di tutti.
-    dentro() && !Object.values(S).some(x => x.io) ? h('button', { type: 'button', class: 'pillola grande', onclick: () => {
-      S.leonardo = { nome: 'Leonardo', io: true, zona: 'Ivrea e Canavese', codice: '', pin: nuovoPin(), livello: 1, accordo: true, settori: [], portati: [], dal: oggi(), quando: oggi() }
-      salva(); location.hash = '#sg/leonardo'
-    } }, ic('cuore'), 'Faccio il segnalatore anche io') : null,
-    h('p', { class: 'piede' }, 'Le richieste arrivano da mirionsoftware.com/segnalatori/ (non è in home: il link si dà a voce). Col codice il segnalatore vede solo la sua scheda, senza le tue note. I premi qui sono un conto indicativo; quello che vale è l\'accordo firmato.'))
+    h('a', { class: 'pillola grande', href: PROVA, target: '_blank', rel: 'noopener' }, ic('occhio'), 'Guarda il gestionale come lo vede un segnalatore (prova)'),
+    bacheca(h, ridisegna),
+    dentro() ? squadra(h) : null,
+    h('details', { class: 'come', style: 'margin-top: 16px' }, h('summary', {}, h('b', {}, 'Le regole e i livelli (solo per te)')), h('ol', {},
+      h('li', {}, 'Cosa fa il segnalatore (Marco, 4-12): ci porta follower su Instagram (@mirion.isvs) e, quando qualcuno è interessato, organizza con te un incontro o una chiamata. Tu organizzi tutto e chiudi, oppure passi a Marco per la chiusura definitiva.'),
+      h('li', {}, 'Al segnalatore: 30 € a cliente, quando ha pagato il primo mese, e il 10% del canone per 12 mesi, solo sui clienti che pagano. I clienti non pagano l\'avvio.'),
+      h('li', {}, 'Oppure, per chi ha un\'attività: dopo 2-3 clienti paganti, Mirion base senza canone (solo funzioni che esistono già).'),
+      h('li', {}, 'Si paga da gennaio 2027, con la P.IVA: ricevuta di prestazione occasionale e accordo semplice firmato prima. A gennaio tutto insieme, poi ogni mese quando i premi arrivano a 25 €. Segna qui ogni pagamento: il segnalatore lo vede nella sua pagina.'),
+      h('li', {}, 'Condizioni di lancio fino al 31-3-2027; poi possono cambiare con avviso. I premi già maturati restano.'),
+      h('li', {}, 'Per ora niente crescita (Marco, 4-12: il guadagno è ancora basso): il segnalatore vede solo il livello base, e dei livelli si parla eventualmente a voce. Qui sotto restano le cifre pensate il 3-12, solo per te.'),
+      h('li', {}, 'Tutti stanno sotto Sava, capo dell\'area commerciale. Premi solo su clienti che pagano, mai per aver fatto entrare qualcuno.'),
+      h('li', {}, 'Ognuno ha il suo codice SG (lista nel cervello, «Segnalatori») e un PIN che dai solo a lui: il codice è nel link che gira, il PIN no.')),
+      livelli(h, 0)),
+    h('p', { class: 'piede' }, 'Le richieste arrivano da mirionsoftware.com/segnalatori/. Col codice e il PIN il segnalatore vede solo la sua pagina, senza le tue note. I premi qui sono un conto indicativo; quello che vale è l\'accordo firmato.'))
 }
 
 // i progressi di un segnalatore, come il trainer vede i suoi clienti in Mirion Fit (Marco, 3-12 21:44: «Sava può vederli tutto
@@ -255,6 +289,38 @@ function progressi (h, x) {
     h('p', { class: 'tenue', style: 'margin: 10px 0 0; font-size: 14px' }, (ultima ? `L'ultima persona portata: il ${ultima.split('-').reverse().join('-')}.` : 'Non ha ancora portato nessuno: magari una telefonata per aiutarlo a partire.') + (ap ? ` Il suo ${ap}.` : '')))
 }
 
+// i premi: maturati, già pagati (li segna Sava, con la data), da pagare. Il segnalatore vede le stesse cifre nella sua pagina.
+function premiPagati (h, x, set) {
+  const c = conti(x), pg = pagato(x), resta = Math.max(0, c.maturato - pg)
+  return h('section', { class: 'blocco' }, h('h3', {}, 'I premi'),
+    h('div', { class: 'contatori' },
+      h('div', { class: 'contatore' }, h('b', {}, euro(c.maturato)), h('small', {}, 'maturati')),
+      h('div', { class: 'contatore' }, h('b', {}, euro(pg)), h('small', {}, 'già pagati')),
+      h('div', { class: 'contatore' }, h('b', {}, euro(resta)), h('small', {}, resta >= 25 ? 'da pagare' : 'da pagare (sotto i 25 € si somma al mese dopo)'))),
+    (x.pagati ?? []).length ? h('div', { class: 'righe' }, x.pagati.map((y, i) => h('div', { class: 'riga chiamata' },
+      h('span', { class: 'testo' }, h('b', {}, euro(Number(y.euro) || 0)), h('small', {}, 'pagato il ' + String(y.quando).split('-').reverse().join('-'))),
+      h('div', { class: 'azioni' }, h('button', { type: 'button', class: 'chip annulla', onclick: () => set({ pagati: x.pagati.filter((_, j) => j !== i) }) }, 'Togli'))))) : null,
+    h('form', { class: 'form-ig', style: 'padding: 10px 0 0', onsubmit: e => {
+      e.preventDefault(); const f = e.target, n = Number(String(f.euro.value).replace(',', '.'))
+      if (!(n > 0)) { f.euro.setCustomValidity('Scrivi quanto hai pagato'); f.euro.reportValidity(); return }
+      set({ pagati: [...(x.pagati ?? []), { quando: f.quando.value || oggi(), euro: Math.round(n * 100) / 100 }] })
+    } }, h('input', { name: 'euro', inputmode: 'decimal', placeholder: 'Euro pagati', oninput: e => e.target.setCustomValidity('') }), h('input', { name: 'quando', type: 'date', value: oggi() }),
+      h('button', { type: 'submit', class: 'chip si' }, 'Segna il pagamento')),
+    h('p', { class: 'tenue', style: 'margin: 6px 0 0; font-size: 14px' }, 'Da gennaio 2027, con la P.IVA e la ricevuta di prestazione occasionale.'))
+}
+// un messaggio di Leonardo solo per lui: lo trova in cima alla sua pagina
+function avvisoPer (h, x, set) {
+  return h('section', { class: 'blocco' }, h('h3', {}, 'Un messaggio solo per lui'),
+    h('p', { class: 'tenue', style: 'margin: 0 0 8px' }, 'Lo vede in cima alla sua pagina, firmato Leonardo. Per tutta la squadra c\'è la bacheca.'),
+    h('form', { class: 'form-ig', style: 'padding: 0', onsubmit: e => {
+      e.preventDefault(); const t = e.target.testo.value.trim()
+      set({ avviso: t ? { testo: t.slice(0, 400), quando: oggi() } : null })
+    } }, h('input', { name: 'testo', value: x.avviso?.testo ?? '', maxlength: 400, placeholder: 'Es. Ottimo lavoro con La Serra: la chiamo giovedì' }),
+      h('button', { type: 'submit', class: 'chip si' }, x.avviso?.testo ? 'Cambia' : 'Manda'),
+      x.avviso?.testo ? h('button', { type: 'button', class: 'chip annulla', onclick: () => set({ avviso: null }) }, 'Togli') : null),
+    x.avviso?.testo ? h('p', { class: 'tenue', style: 'margin: 6px 0 0; font-size: 14px' }, 'Mandato il ' + x.avviso.quando.split('-').reverse().join('-') + '.') : null)
+}
+
 let PIN_NUOVO = null
 function scheda (h, ic, k, ridisegna) {
   chiediVisti(ridisegna)
@@ -271,10 +337,14 @@ function scheda (h, ic, k, ridisegna) {
       e.target.setCustomValidity(''); set({ codice: c })
     } }))
   return h('main', { class: 'card' },
-    h('div', { class: 'capo' }, h('a', { class: 'torna', href: '#segnalatori' }, ic('indietro'), 'I segnalatori'),
+    h('div', { class: 'capo' }, h('a', { class: 'torna', href: '#' }, ic('indietro'), 'I segnalatori'),
       h('p', { class: 'tenue' }, `Livello ${liv} · ${LIVELLI[liv - 1].nome}${x.dal ? ' · con noi dal ' + x.dal.split('-').reverse().join('-') : ''}`),
-      h('h1', {}, x.nome + (x.io ? ' (sei tu)' : '')), h('p', { class: 'sotto' }, [x.zona, x.codice].filter(Boolean).join(' · ') || 'Zona e codice da scrivere')),
-    x.io && !x.codice ? h('p', { class: 'avviso' }, 'Scrivi qui sotto, in «Codice personale», un codice SG libero della lista del cervello: poi entri nella tua pagina con codice e PIN, come gli altri.') : null,
+      h('h1', {}, x.nome), h('p', { class: 'sotto' }, [x.zona, x.codice, x.pausa ? 'in pausa' : x.codice && x.pin ? 'attivo' : ''].filter(Boolean).join(' · ') || 'Zona e codice da scrivere')),
+    // il pieno controllo (Marco, 4-12): attivo o in pausa (in pausa non entra nella sua pagina e sparisce dalla classifica)
+    h('div', { class: 'strade' },
+      h('button', { type: 'button', class: 'pillola', onclick: () => set({ pausa: !x.pausa }) }, ic(x.pausa ? 'freccia' : 'pausa'), x.pausa ? 'Riattiva la sua pagina' : 'Metti in pausa'),
+      x.codice && x.pin ? h('a', { class: 'pillola', href: pagina(x), target: '_blank', rel: 'noopener' }, ic('occhio'), 'La sua pagina') : null),
+    x.pausa ? h('p', { class: 'avviso' }, 'In pausa: non entra nella sua pagina e non compare nella classifica. Le persone e i premi restano.') : null,
     p ? h('p', { class: 'avviso' }, p + (p.startsWith('Pronto') ? ': parlane con Marco.' : '.')) : null,
     x.codice && !x.pin ? h('p', { class: 'avviso' }, 'Manca il PIN: senza, non entra nella sua pagina. Fallo qui sotto e daglielo in privato.') : null,
     h('div', { class: 'contatori' },
@@ -283,6 +353,8 @@ function scheda (h, ic, k, ridisegna) {
       h('div', { class: 'contatore' }, h('b', {}, euro(c.maturato)), h('small', {}, 'maturati finora')),
       h('div', { class: 'contatore' }, h('b', {}, euro(c.avanti)), h('small', {}, 'ancora da maturare'))),
     progressi(h, x),
+    premiPagati(h, x, set),
+    avvisoPer(h, x, set),
     x.scelta === 'mirion' ? h('p', { class: 'tenue' }, c.paganti >= 2 ? 'Ha scelto Mirion base senza canone per la sua attività: con ' + c.paganti + ' clienti paganti ci siamo (decide Marco fra 2 e 3).' : 'Ha scelto Mirion base senza canone: arriva dopo 2-3 clienti paganti.') : null,
     h('section', { class: 'blocco' }, h('h3', {}, 'Per conoscerlo'),
       h('div', { class: 'due' },
@@ -303,12 +375,13 @@ function scheda (h, ic, k, ridisegna) {
     h('section', { class: 'blocco' }, h('h3', {}, 'Contatti portati'),
       (x.portati ?? []).length ? h('div', { class: 'righe' }, x.portati.map((y, i) => { const pr = premio(y, x.livello ?? 1)
         return h('div', { class: 'riga chiamata' },
-          h('span', { class: 'testo' }, h('b', {}, y.nome, daControllare(y) ? h('span', { class: 'esito att', style: 'margin-left: 8px' }, y.da === 'prenota' ? 'Ha prenotato dal sito: da controllare' : 'Segnalata da lui: da controllare') : null), h('small', {}, `${y.comune || 'comune da scrivere'} · ${PACCHETTI[y.pacchetto]?.[0] ?? 'pacchetto da scegliere'}` + (y.prenotaSito ? ` · prenotato dal sito il ${y.prenotaSito.split('-').reverse().join('-')}` : '') + (y.stato === 'pagante' ? ` · ${pr.mesi} ${pr.mesi === 1 ? 'mese pagato' : 'mesi pagati'} · ${euro(pr.maturato)} maturati` : ''))),
+          h('span', { class: 'testo' }, h('b', {}, y.nome, daControllare(y) ? h('span', { class: 'esito att', style: 'margin-left: 8px' }, y.da === 'prenota' ? 'Ha prenotato dal sito: da controllare' : 'Segnalata da lui: da controllare') : null), h('small', {}, `${y.comune || 'comune da scrivere'} · ${PACCHETTI[y.pacchetto]?.[0] ?? 'pacchetto da scegliere'}` + (y.prenotaSito ? ` · prenotato dal sito il ${y.prenotaSito.split('-').reverse().join('-')}` : '') + (y.ricorda ? ` · lui la ricontatta il ${y.ricorda.split('-').reverse().join('-')}` : '') + (y.stato === 'pagante' ? ` · ${pr.mesi} ${pr.mesi === 1 ? 'mese pagato' : 'mesi pagati'} · ${euro(pr.maturato)} maturati` : ''))),
           h('div', { class: 'azioni' },
             daControllare(y) ? h('button', { type: 'button', class: 'chip si', onclick: () => cambiaPortato(i, { controllato: true }) }, 'Controllata') : null,
             h('select', { class: 'campo-ig', onchange: e => cambiaPortato(i, { stato: e.target.value }) }, STATI.map(([v, t]) => h('option', { value: v, selected: y.stato === v || null }, t))),
             h('select', { class: 'campo-ig', onchange: e => cambiaPortato(i, { pacchetto: e.target.value }) }, Object.entries(PACCHETTI).map(([v, [t]]) => h('option', { value: v, selected: y.pacchetto === v || null }, t))),
-            y.stato === 'pagante' ? h('input', { class: 'campo-ig corto', type: 'month', value: y.pagaDal ?? '', title: 'Paga dal mese', onchange: e => cambiaPortato(i, { pagaDal: e.target.value }) }) : null)) })) : h('p', { class: 'vuoto' }, 'Ancora nessuno. Quando qualcuno prenota col suo codice, aggiungilo qui.'),
+            y.stato === 'pagante' ? h('input', { class: 'campo-ig corto', type: 'month', value: y.pagaDal ?? '', title: 'Paga dal mese', onchange: e => cambiaPortato(i, { pagaDal: e.target.value }) }) : null),
+          incontroRiga(h, y, o => cambiaPortato(i, o))) })) : h('p', { class: 'vuoto' }, 'Ancora nessuno. Quando qualcuno prenota col suo codice, aggiungilo qui.'),
       NUOVO_C ? h('form', { class: 'form-ig', style: 'padding: 10px 0 0', onsubmit: e => {
         e.preventDefault(); const f = e.target; if (!f.nome.value.trim()) return
         NUOVO_C = false; set({ portati: [...(x.portati ?? []), { nome: f.nome.value.trim(), comune: f.comune.value.trim(), stato: 'contatto', pacchetto: 'ia', avvio: new Date().toISOString().slice(0, 10) <= '2026-12-31' ? 'entro31' : 'pieno', dal: oggi() }] })
@@ -328,5 +401,5 @@ function scheda (h, ic, k, ridisegna) {
         h('button', { type: 'button', class: 'pillola', onclick: e => copia(benvenuto(x), e) }, 'Copia'),
         h('a', { class: 'pillola', href: 'https://wa.me/?text=' + enc(benvenuto(x)), target: '_blank', rel: 'noopener' }, 'WhatsApp'),
         h('a', { class: 'pillola', href: pagina(x), target: '_blank', rel: 'noopener' }, 'Apri la sua pagina')) : null) : null,
-    h('div', { class: 'strade', style: 'margin-top: 18px' }, h('button', { type: 'button', class: 'chip annulla', onclick: () => { if (TOGLI === k) { TOGLI = null; delete S[k]; salva(); location.hash = '#segnalatori' } else { TOGLI = k; ridisegna() } } }, TOGLI === k ? 'Tocca ancora per togliere davvero' : 'Togli dai segnalatori')))
+    h('div', { class: 'strade', style: 'margin-top: 18px' }, h('button', { type: 'button', class: 'chip annulla', onclick: () => { if (TOGLI === k) { TOGLI = null; delete S[k]; salva(); location.hash = '' } else { TOGLI = k; ridisegna() } } }, TOGLI === k ? 'Tocca ancora per togliere davvero' : 'Togli dai segnalatori')))
 }

@@ -13,17 +13,10 @@
 <link rel="manifest" href="/segnalatori/manifest.webmanifest">
 <link rel="stylesheet" href="/caratteri.css">
 <link rel="stylesheet" href="/posti.css">
-<!-- I segnalatori (Marco, 3-12-2026: «sì» al passaparola con gli amici di Sava; «il progetto è ampliare un'area commerciale»).
-     Due facce (Marco, 3-12 21:00: «ci si può arrivare solo tramite richiesta»; «porta ad un mini gestionale personale in web app solo
-     dopo una pagina dove richiedono il tutto»):
-     1. senza codice: solo la RICHIESTA. Chi vuole portare clienti lascia i suoi dati; va al server del lavoro di Sava (sava/server in
-        mirion-codice, POST /segnalatore/richiesta) e Sava la vede nella sua demo. Lo chiamano, firmano l'accordo e Sava gli dà un codice SG.
-     2. col codice: il suo mini gestionale, una web app da mettere nella Home, che Sava controlla («gli costruiamo un gestionale dove Sava
-        gli controlla», Marco 21:02). Vede solo la sua scheda di Sava: il link e il QR, le persone portate con lo stato che segna Sava, i premi,
-        il livello, le regole. Può segnalare una persona (nome dell'attività e comune): arriva a Sava «da controllare».
-     Niente messaggi pronti e niente tessere stampate (Marco, 21:02-21:03: «togli i messaggi», «senza volantini, solo online»).
-     Il codice viaggia da solo: il link apre la demo B&B e Pulizie (/demo/tessera/?t=…) e da lì Prenota lo porta nella prenotazione.
-     Non è collegata dalla home e non va sui motori di ricerca. Le regole stanno nel cervello, «Segnalatori». -->
+<!-- I segnalatori (Marco, 3-12-2026; rifatta il 4-12: «sponsorizzandolo anche sul sito in una pagina … dove può entrare e vedere il suo
+     gestionale cliccabile»; «fargli vedere professionalità e controllo»). Presenta il gestionale del segnalatore, fa vedere la prova
+     (/segnalatori/gestionale/?prova=1) e raccoglie la RICHIESTA (va al server del lavoro di Sava, POST /segnalatore/richiesta).
+     Chi ha già codice e PIN entra in /segnalatori/gestionale/. Niente crescita né livelli per ora (Marco, 4-12). Niente messaggi pronti. -->
 <style>
 body { padding-bottom: env(safe-area-inset-bottom, 0px); }
 section.blocco { padding: 24px 26px; margin-top: 16px; }
@@ -143,6 +136,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
     background: color-mix(in srgb, var(--fondo) 88%, transparent); border-top: 1px solid var(--linea); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   body.in-app .schede button { padding: .6em .75em; font-size: .82rem; }
 }
+.vetrina { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.vetrina div { padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 8px; align-content: start; }
+.vetrina b { font: 700 1.08rem/1.25 var(--titoli); } .vetrina span { color: var(--testo-2); font-size: .93rem; }
+.vetrina i { font: 700 .72rem/1 var(--corpo); font-style: normal; letter-spacing: .24em; text-transform: uppercase; color: var(--lilla); }
+.azioni-testa { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.azioni-testa a { display: inline-flex; align-items: center; height: 50px; padding: 0 1.3rem; border-radius: 14px; text-decoration: none; font: 700 .98rem var(--corpo); color: var(--testo); border: 1px solid var(--linea-forte); background: color-mix(in srgb, var(--carta-2) 90%, transparent); }
+.azioni-testa a.forte { color: #1a0f1c; border-color: transparent; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+@media (max-width: 820px) { .vetrina { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -152,24 +153,42 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 </div></header>
 
 <main class="largo">
+  <section class="testa">
+    <p class="occhiello">Segnalatori</p>
+    <h1>Porta Mirion <span class="sfuma">a chi conosci.</span></h1>
+    <p class="lead">Conosci qualcuno che ha un B&amp;B, una casa vacanza o gestisce appartamenti? Mirion gli fa il gestionale su misura. Tu fai conoscere Mirion, ci porti follower su Instagram e, quando qualcuno è interessato, organizzi con Leonardo un incontro o una chiamata: al resto pensa lui. Per ogni cliente che porti e che paga c'è un premio, per un anno intero. E hai un gestionale tutto tuo, dove vedi ogni persona, a che punto è e quanto hai maturato, al centesimo.</p>
+    <div class="azioni-testa"><a class="forte" href="/segnalatori/gestionale/?prova=1">Guarda il tuo gestionale, in prova</a><a href="#richiesta">Fai la richiesta</a><a href="/segnalatori/gestionale/">Hai già l'accesso? Entra</a></div>
+  </section>
 
-  <!-- 1. LA RICHIESTA: è l'unica cosa che si vede senza codice -->
-  <div id="richiesta">
-    <section class="testa">
-      <p class="occhiello">Segnalatori</p>
-      <h1>Porta Mirion <span class="sfuma">a chi conosci.</span></h1>
-      <p class="lead">Conosci qualcuno che ha un'attività e perde tempo tra clienti, appuntamenti, messaggi e conti? Mirion gli fa il gestionale su misura. Diventa nostro segnalatore: per ogni cliente che porti c'è un premio, per un anno intero. Sono condizioni di lancio, per chi entra adesso. Lascia qui i tuoi dati: ti chiamiamo, ti spieghiamo tutto e ti diamo il tuo codice.</p>
-    </section>
+  <section class="blocco vetro">
+    <h2>Il tuo gestionale da segnalatore</h2>
+    <p>Lo apri dal telefono come un'app, con il tuo codice e un PIN tutto tuo. Niente fogli, niente conti a mano: quello che succede lo segna Mirion e lo vedi qui.</p>
+    <div class="vetrina">
+      <div><i>Il tuo link</i><b>Link e QR personali</b><span>Chi lo apre vede la demo di Mirion. Se prenota, la prenotazione arriva da sola nel tuo gestionale, col tuo nome.</span></div>
+      <div><i>Le persone</i><b>Ognuna, passo per passo</b><span>Segnalata, ha visto la demo, ha prenotato, paga: vedi sempre a che punto è ogni persona che hai portato.</span></div>
+      <div><i>I premi</i><b>Al centesimo, con le date</b><span>Quanto hai maturato, quanto hai già ricevuto, quanto ti arriva e quando. Ogni pagamento resta segnato.</span></div>
+      <div><i>Il promemoria</i><b>Chi ricontattare e quando</b><span>Ti segni il giorno e una nota per ogni persona: la mattina giusta la trovi in cima.</span></div>
+      <div><i>Con Leonardo</i><b>Incontri e chiamate</b><span>Per ogni persona interessata proponi a Leonardo un incontro o una chiamata, con giorno e ora. Lui organizza tutto e te lo conferma nel gestionale.</span></div>
+      <div><i>Instagram</i><b>Fai crescere Mirion</b><span>Il link alla pagina @mirion.isvs, pronto da condividere con chi conosci. E la bacheca della squadra, per scambiarvi consigli.</span></div>
+    </div>
+  </section>
 
-    <section class="blocco vetro">
-      <h2>Come funziona</h2>
-      <div class="passi3">
-        <div><b><i>1</i> Fai la richiesta</b><span>Qui sotto, in un minuto. Ti chiama Marco o Leonardo per conoscerti.</span></div>
-        <div><b><i>2</i> Ricevi il tuo codice</b><span>Firmiamo un accordo semplice, di una pagina, e ti diamo il codice per entrare nella tua pagina.</span></div>
-        <div><b><i>3</i> Giri il tuo link</b><span>Dalla tua pagina hai il tuo link e il QR, segnali le persone e vedi i premi. Leonardo segue tutto con te.</span></div>
-      </div>
-    </section>
+  <section class="blocco vetro">
+    <h2>Come funziona</h2>
+    <div class="passi3">
+      <div><b><i>1</i> Fai la richiesta</b><span>Qui sotto, in un minuto. Ti chiama Leonardo per conoscerti.</span></div>
+      <div><b><i>2</i> Ricevi codice e PIN</b><span>Firmiamo un accordo semplice, di una pagina, e ti diamo il codice e il PIN per entrare nel tuo gestionale.</span></div>
+      <div><b><i>3</i> Fai conoscere Mirion</b><span>Giri il tuo link, porti follower su Instagram e organizzi con Leonardo un incontro o una chiamata con chi è interessato. Leonardo segue tutto fino alla firma; tu vedi ogni passo nel tuo gestionale.</span></div>
+    </div>
+  </section>
 
+  <section class="blocco vetro">
+    <h2>Quanto prendi</h2>
+    <p><b>Un premio di 30 € e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. I clienti non pagano nessun costo di avvio, solo il canone al mese. Su un cliente «Con IA» (59 € al mese) fanno 100,80 € in un anno.</p>
+    <p class="nota">Si paga da gennaio 2027, tutto insieme, poi ogni mese quando i premi arrivano a 25 €, con una ricevuta per prestazione occasionale. Si guadagna solo sui clienti che pagano: niente quote per entrare, niente acquisti obbligati. Sono condizioni di lancio, fino al 31 marzo 2027.</p>
+  </section>
+
+  <div id="richiesta" style="scroll-margin-top:20px">
     <div class="vetro" id="scatola" style="margin-top:16px">
       <form id="form" novalidate>
         <h2 style="font-size:1.45rem">La tua richiesta</h2>
@@ -184,189 +203,28 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
         <label class="campo"><span>Che lavoro fai</span><input type="text" name="lavoro" maxlength="80" placeholder="Es. lavoro in un negozio, faccio l'artigiano, ho un B&amp;B"></label>
         <div class="campo" style="display:grid;gap:8px"><span style="font:600 .82rem/1 var(--corpo);color:var(--testo-2)">Chi conosci <em style="font-style:normal;color:var(--tenue);font-weight:500">(tocca quelli che vanno bene)</em></span>
           <div class="scelte" id="conosce"><button type="button">B&amp;B e affitti brevi</button><button type="button">Negozi</button><button type="button">Artigiani e imprese</button><button type="button">Estetica e parrucchieri</button><button type="button">Palestre e sport</button><button type="button">Studi e professionisti</button><button type="button">Altro</button></div></div>
-        <label class="campo"><span>Come ci hai conosciuto <em>(se vuoi)</em></span><input type="text" name="come" maxlength="80" placeholder="Es. tramite Sava"></label>
+        <label class="campo"><span>Come ci hai conosciuto <em>(se vuoi)</em></span><input type="text" name="come" maxlength="80" placeholder="Es. tramite un amico"></label>
         <label class="trappola" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
-        <label class="consenso"><input type="checkbox" name="squadra"><span>Se entro, va bene che gli altri della squadra vedano il mio nome corto, la zona, il livello e quanto guadagno (mai i nomi dei miei clienti). <i>Facoltativo, si cambia quando si vuole.</i></span></label>
+        <label class="consenso"><input type="checkbox" name="squadra"><span>Se entro, va bene che gli altri della squadra vedano il mio nome corto, la zona e quanto guadagno (mai i nomi dei miei clienti). <i>Facoltativo, si cambia quando si vuole.</i></span></label>
         <label class="consenso"><input type="checkbox" name="consenso" required><span>Va bene che Mirion usi questi dati solo per richiamarmi e, se ci accordiamo, per il mio codice e i premi. Ho letto <a href="/privacy.html" target="_blank" rel="noopener">l'informativa</a>.</span></label>
         <p class="stato" id="stato" aria-live="polite"></p>
         <button class="tasto" type="submit" id="invia">Manda la richiesta</button>
       </form>
     </div>
 
-    <section class="blocco vetro">
-      <h2>Hai già il tuo codice?</h2>
-      <p>Te lo dà Leonardo quando vi siete sentiti, insieme a un PIN di 6 cifre. Il codice è nel link che giri; il PIN è solo tuo e serve a entrare nella tua pagina. Poi puoi metterla nella Home del telefono, come un'app.</p>
-      <form class="ho-codice" id="entra" novalidate style="padding:0">
-        <input type="text" name="codice" placeholder="SG-XXXX-XXXX" maxlength="14" autocomplete="off" aria-label="Il tuo codice">
-        <input type="password" name="pin" placeholder="PIN" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" aria-label="Il tuo PIN di 6 cifre" style="flex:0 1 120px;letter-spacing:.2em">
-        <button type="submit">Entra</button>
-      </form>
-      <p class="stato" id="stato-codice" aria-live="polite" style="margin-top:8px"></p>
-    </section>
-  </div>
-
-  <!-- 2. IL MINI GESTIONALE: solo con un codice vero -->
-  <div id="app" hidden>
-    <div class="app-testa">
-      <h1>La tua <span class="sfuma">pagina</span></h1>
-      <span class="chi"><span id="chi-codice"></span><button type="button" id="esci">Esci</button></span>
-    </div>
-    <nav class="schede" role="tablist" id="schede">
-      <button type="button" role="tab" data-v="oggi">Oggi</button>
-      <button type="button" role="tab" data-v="persone">Persone</button>
-      <button type="button" role="tab" data-v="squadra">Squadra</button>
-      <button type="button" role="tab" data-v="regole">Regole</button>
-    </nav>
-
-    <div data-vista="oggi">
-      <section class="blocco vetro">
-        <div class="tuo">
-          <div class="qr" id="qr" aria-label="QR del tuo link"></div>
-          <div>
-            <p class="occhiello">Il tuo link</p>
-            <div class="codice" id="codice"></div>
-            <p class="link" id="link"></p>
-            <div class="tasti">
-              <button type="button" class="forte" data-copia="link">Copia il link</button>
-              <a id="apri" target="_blank" rel="noopener">Guarda la demo</a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="blocco vetro">
-        <h2>Come stai andando</h2>
-        <div class="numeri" id="numeri"></div>
-        <p id="prossimo" style="margin-top:14px;color:var(--testo-2)"></p>
-        <div class="barra-liv"><i id="barra" style="width:0"></i></div>
-        <div class="mossa" id="mossa"></div>
-        <details class="consigli"><summary>Consigli, se ti servono</summary>
-          <ul>
-            <li><b>Parti da chi conosci davvero</b>: tre persone che hanno un'attività con clienti, appuntamenti o prenotazioni da seguire.</li>
-            <li><b>Non spiegare tutto tu</b>: manda il link, la demo spiega da sola. Se hanno domande, ci pensa Leonardo.</li>
-            <li><b>Il momento giusto</b> è quando si lamentano di messaggi, appuntamenti, fatture o fogli da tenere in ordine: lì Mirion aiuta.</li>
-            <li><b>Dopo una settimana</b> chiedi se hanno guardato la demo. Una volta sola, senza insistere.</li>
-            <li><b>Non c'è costo di avvio</b>: si paga solo il canone al mese. È un buon argomento.</li>
-          </ul>
-        </details>
-        <p class="nota">I numeri sono quelli che segna Leonardo: lo stato di ogni persona (prenotato, paga) lo aggiorna lui quando succede. Il conto che vale è quello che ti mandiamo ogni mese.</p>
-      </section>
-    </div>
-
-    <div data-vista="persone" hidden>
-      <section class="blocco vetro">
-        <h2>Le tue persone</h2>
-        <p>Chi è arrivato col tuo codice e chi hai segnalato tu. Per segnalare qualcuno basta il nome dell'attività e il comune, niente numeri di telefono: lo controlla Leonardo e ti aggiorna qui.</p>
-        <form class="nuova" id="nuova" novalidate style="padding:0">
-          <input type="text" name="nome" placeholder="Nome o attività" maxlength="60" aria-label="Nome o attività">
-          <input type="text" name="comune" placeholder="Comune" maxlength="40" aria-label="Comune">
-          <button type="submit">Segnala</button>
-        </form>
-        <p class="stato" id="stato-persone" aria-live="polite" style="margin-top:8px"></p>
-        <div class="persone" id="persone"></div>
-      </section>
-    </div>
-
-
-    <div data-vista="squadra" hidden>
-      <section class="blocco vetro">
-        <h2>La squadra</h2>
-        <p>Tutti quelli che portano clienti a Mirion, con Leonardo. Qui vi scrivete, vi date consigli e vedete come sta andando ognuno.</p>
-        <label class="consenso mostra"><input type="checkbox" id="visibile"><span><b>Mostra i miei numeri alla squadra</b>: il mio nome corto, la zona, il livello, quante persone ho portato, quanti pagano e quanto ho maturato. Mai i nomi dei miei clienti. Puoi toglierlo quando vuoi.</span></label>
-        <div id="classifica"></div>
-      </section>
-      <section class="blocco vetro">
-        <h2>La bacheca</h2>
-        <form class="scrivi" id="scrivi" novalidate>
-          <textarea name="testo" rows="2" maxlength="500" placeholder="Scrivi alla squadra (niente dati dei clienti)" aria-label="Messaggio alla squadra"></textarea>
-          <button type="submit">Manda</button>
-        </form>
-        <p class="stato" id="stato-squadra" aria-live="polite" style="margin-top:8px"></p>
-        <div class="messaggi" id="messaggi"></div>
-      </section>
-    </div>
-
-    <div data-vista="regole" hidden>
-      <section class="blocco vetro">
-        <h2>Quanto prendi</h2>
-        <p class="nota" style="margin-top:10px"><b>Condizioni di lancio</b>, valide per chi entra adesso e fino al 31 marzo 2027, la fine della prova Alpha. Poi possono cambiare, per tutti i livelli: te lo diciamo prima, e i premi già maturati restano tuoi.</p>
-        <p id="quota"><b>Un premio di 30 € e il 10% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga. Ecco un esempio sui tre pacchetti di Mirion:</p>
-        <div class="pacchetti" id="premi"></div>
-        <p class="nota"><b>I clienti non pagano nessun costo di avvio</b>: solo il canone al mese. Per questo il tuo premio è una cifra fissa più una parte del canone.</p>
-        <p class="nota"><b>Oppure Mirion per la tua attività.</b> Se hai un'attività tua, dopo 2 o 3 clienti paganti puoi scegliere Mirion base senza canone al posto dei soldi, con le funzioni che esistono già (le cose su misura dopo gennaio).</p>
-      </section>
-      <section class="blocco vetro">
-        <h2>Come va un cliente</h2>
-        <ol class="regole">
-          <li><b>Tu</b> giri il tuo link o segnali l'attività qui.</li>
-          <li><b>Leonardo</b> la chiama e le fa vedere la demo.</li>
-          <li><b>Marco</b> chiude il contratto e installa Mirion. Tu vedi tutto qui, passo per passo.</li>
-        </ol>
-      </section>
-      <section class="blocco vetro">
-        <h2>Quando e come si paga</h2>
-        <ul class="regole">
-          <li><b>Il premio fisso matura quando il cliente ha pagato il primo mese</b>: se lascia subito, non c'è premio. Quello sul canone matura mese per mese.</li>
-          <li><b>A gennaio 2027 ti paghiamo tutto insieme</b>, appena apriamo la partita IVA: tutti i premi maturati fino ad allora, per i clienti che hanno già pagato.</li>
-          <li><b>Ti paghiamo con una ricevuta</b> per prestazione occasionale, poi ogni mese, quando i premi maturati arrivano almeno a 25 €; sotto, si sommano al mese dopo.</li>
-          <li><b>Vale l'accordo che abbiamo firmato</b>: una pagina con chi sei, il tuo codice e queste regole.</li>
-          <li><b>Per i primi clienti in prova</b> (i posti Alpha, che non pagano fino a marzo) il premio parte quando cominciano a pagare.</li>
-        </ul>
-      </section>
-      <section class="blocco vetro">
-        <h2>Puoi crescere con noi</h2>
-        <p>Stiamo costruendo la squadra che vende Mirion, e tutta la squadra fa capo a Leonardo. Chi lavora bene e che impariamo a conoscere sale di livello: più cose da fare, più strumenti, un premio più alto. Su un cliente «Con IA», in un anno, prendi <b>100,80 €</b> da segnalatore e <b>156,20 €</b> da venditore.</p>
-        <p class="nota"><b>Chi cresce non perde niente.</b> Se diventi Venditore o Responsabile di zona entro il 31 marzo 2027, le tue condizioni restano queste almeno fino al 31 marzo 2028, anche se nel frattempo cambiano per chi entra dopo.</p>
-        <div class="livelli3">
-          <div class="livello ora"><span class="n">Livello 1</span><h3>Segnalatore</h3><p>Giri il tuo link a chi conosci.</p>
-            <ul><li>Il tuo codice e questa pagina</li><li>Leonardo che ti segue</li><li><b>30 € a cliente e il 10% del canone</b> per un anno</li></ul>
-            <span class="serve">Per partire: l'accordo firmato.</span></div>
-          <div class="livello"><span class="n">Livello 2</span><h3>Venditore</h3><p>Fai vedere tu la demo e accompagni il cliente fino alla prenotazione.</p>
-            <ul><li>La demo sul tablet con le schede delle strutture</li><li>Le persone da chiamare per la demo, nella tua zona</li><li><b>50 € a cliente e il 15% del canone</b> per un anno</li></ul>
-            <span class="serve">Ci si arriva con 3 clienti paganti e una giornata di demo insieme a Leonardo.</span></div>
-          <div class="livello"><span class="n">Livello 3</span><h3>Responsabile di zona</h3><p>Segui una zona e i venditori che ci lavorano.</p>
-            <ul><li>La tua zona</li><li><b>50 € e il 15%</b> sui clienti tuoi</li><li><b>Più il 5% del canone</b> di tutti i clienti della zona, per un anno</li><li>Le riunioni con Marco sulle novità</li></ul>
-            <span class="serve">Ci si arriva con 10 clienti paganti e almeno 2 venditori nella zona.</span></div>
-        </div>
-      </section>
-      <section class="blocco vetro">
-        <h2>Le regole, in breve</h2>
-        <ul class="regole">
-          <li><b>Solo persone che conosci</b> e che sono d'accordo a ricevere il messaggio. Niente gruppi a caso, niente spam.</li>
-          <li><b>Niente dati personali degli altri</b>: per segnalare qualcuno basta il nome dell'attività e il comune. È il cliente che entra dal tuo link o ci chiama lui; se si dimentica il codice, basta che dica il tuo nome.</li>
-          <li><b>Un cliente vale per chi l'ha portato per primo</b>, cioè il primo codice che risulta nella sua prenotazione.</li>
-          <li><b>Niente promesse</b> che non stanno nella demo, niente sconti inventati: i prezzi li dà Mirion.</li>
-          <li><b>Il cliente decide da solo.</b> Se dice no, va bene così.</li>
-          <li>Puoi smettere quando vuoi. I premi già maturati restano tuoi.</li>
-          <li><b>Sono condizioni di lancio</b>, fino al 31 marzo 2027: dopo possono cambiare. Ti avvisiamo prima; quello che hai già maturato non cambia.</li>
-          <li><b>Si guadagna solo sui clienti che pagano.</b> Niente quote per entrare, niente acquisti obbligati, niente premi per aver fatto entrare altre persone.</li>
-          <li><b>Chi sale di livello entro il 31 marzo 2027</b> tiene le sue condizioni almeno fino al 31 marzo 2028.</li>
-        </ul>
-      </section>
-    </div>
   </div>
 
   <footer>
-    Mirion · Marco Giani. Per domande scrivi o chiama Marco al <a href="tel:+393926980523">392 698 0523</a>. I dati della richiesta li vedono solo Marco e Leonardo e servono a richiamarti e, se ci accordiamo, per il tuo codice e i premi; il codice serve solo a sapere chi ha portato chi. <a href="/privacy.html">Informativa</a>.
+    Mirion · Marco Giani. Per domande scrivi o chiama Marco al <a href="tel:+393926980523">392 698 0523</a>. I dati della richiesta li vedono solo Marco e Leonardo e servono a richiamarti e, se ci accordiamo, per il tuo codice e i premi. <a href="/privacy.html">Informativa</a>.
   </footer>
 </main>
-
-<script src="/segnalatori/qrcode.js"></script><!-- qrcode-generator 1.4.4 di Kazuhiko Arase, licenza MIT (nel file) -->
 <script type="module">
-import { leggiCodice } from '/demo/tessera/codice.js'
+// la richiesta va al server del lavoro di Sava; chi è già entrato (o arriva dal link con ?c=) va dritto al suo gestionale
+try { const io = JSON.parse(localStorage.getItem('mirion-segnalatore')) ?? {}; const q = new URLSearchParams(location.search)
+  if (io.token || q.get('c')) location.replace('/segnalatori/gestionale/' + location.search) } catch {}
 const $ = id => document.getElementById(id)
-// il server del lavoro di Sava: l'indirizzo lo scrive il workflow «Il lavoro di Sava» (come per la demo dei giri)
 const CONFIG = 'https://marcogiani98mail-sketch.github.io/mirion-aggiornamenti/sava/config.json'
-const MEMO = 'mirion-segnalatore'
-const leggi = () => { try { return JSON.parse(localStorage.getItem(MEMO)) ?? {} } catch { return {} } }
-const scrivi = s => { try { localStorage.setItem(MEMO, JSON.stringify(s)) } catch {} }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'
-const ENTRO = new Date().toISOString().slice(0, 10) <= '2026-12-31'
-// I pacchetti B&B del listino (Cervello, «Listino»): canone al mese e avvio
-const PACCHETTI = { base: ['Base', 39, 190], ia: ['Con IA', 59, 290], agenti: ['Con agenti', 99, 490] }
-const STATI = { contatto: 'Segnalata', demo: 'Ha visto la demo', prenotato: 'Ha prenotato', pagante: 'Paga', perso: 'Non interessa' }
-const LIVELLI = ['Segnalatore', 'Venditore', 'Responsabile di zona']
-
 let API = null
 async function api () {
   if (API) return API
@@ -376,10 +234,9 @@ async function api () {
   return API
 }
 async function chiama (percorso, corpo) {
-  const t = leggi().token
-  const r = await fetch((await api()) + percorso, { method: 'POST', headers: { 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) }, body: JSON.stringify(corpo ?? {}) })
+  const r = await fetch((await api()) + percorso, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo ?? {}) })
   const d = await r.json().catch(() => ({}))
-  if (!r.ok) { const e = new Error(d.errore || 'Il server non risponde.'); e.stato = r.status; throw e }
+  if (!r.ok) throw new Error(d.errore || 'Il server non risponde.')
   return d
 }
 const spiega = e => e.message === 'spento' || e.message === 'Failed to fetch' ? 'Il server non risponde in questo momento: riprova fra poco.' : e.message
@@ -402,156 +259,6 @@ $('form').addEventListener('submit', e => {
     })
 })
 
-// ---------- 2. entrare col codice: vale solo se Sava l'ha dato ----------
-async function entra (testo) {
-  const c = leggiCodice(testo)
-  if (!c || !c.codice.startsWith('SG-')) throw new Error('Il codice è fatto così: SG-XXXX-XXXX. Controllalo.')
-  const pin = String(document.querySelector('#entra [name=pin]').value).replace(/\D/g, '')
-  if (pin.length !== 6) throw new Error('Scrivi anche il PIN di 6 cifre che ti ha dato Leonardo.')
-  const d = await chiama('/segnalatore/entra', { codice: c.codice, pin, dispositivo: /Mobi/.test(navigator.userAgent) ? 'telefono' : 'computer' })
-  scrivi({ token: d.token, codice: c.codice, scheda: d.scheda }); apri(d.scheda)
-}
-$('entra').addEventListener('submit', e => {
-  e.preventDefault(); $('stato-codice').className = 'stato'; $('stato-codice').textContent = 'Controllo il codice…'
-  entra(e.target.codice.value).catch(err => { $('stato-codice').className = 'stato errore'; $('stato-codice').textContent = spiega(err) })
-})
-$('esci').addEventListener('click', () => {
-  chiama('/segnalatore/esci').catch(() => {}).finally(() => { scrivi({}); history.replaceState(null, '', '/segnalatori/'); $('app').hidden = true; $('richiesta').hidden = false; document.body.classList.remove('in-app') })
-})
-
-let LINK = '', SCHEDA = null
-function apri (scheda) {
-  SCHEDA = scheda; LINK = 'https://mirionsoftware.com/demo/tessera/?t=' + scheda.codice
-  history.replaceState(null, '', '/segnalatori/' + location.hash)
-  $('richiesta').hidden = true; $('app').hidden = false; document.body.classList.add('in-app')
-  $('chi-codice').textContent = scheda.nome + ' · ' + scheda.codice; $('codice').textContent = scheda.codice; $('link').textContent = LINK; $('apri').href = LINK
-  try { const qr = qrcode(0, 'M'); qr.addData(LINK); qr.make(); $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) } catch { $('qr').hidden = true }
-  premi(); vai(location.hash.slice(1) || 'oggi')
-}
-function vai (v) {
-  if (!document.querySelector(`[data-vista="${v}"]`)) v = 'oggi'
-  for (const d of document.querySelectorAll('[data-vista]')) d.hidden = d.getAttribute('data-vista') !== v
-  for (const b of document.querySelectorAll('#schede button')) b.setAttribute('aria-selected', String(b.getAttribute('data-v') === v))
-  history.replaceState(null, '', '#' + v)
-  if (v === 'oggi') oggi(); if (v === 'persone') persone(); if (v === 'squadra') squadra()
-  window.scrollTo(0, 0)
-}
-$('schede').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) vai(b.getAttribute('data-v')) })
-
-// la squadra (Marco, 3-12 21:40: «qualcosa con cui possono comunicare e vedere i dati degli altri e quanto guadagnano»): la classifica
-// c'è solo per chi mostra i suoi numeri (reciproco), la bacheca per tutti; il server non manda mai i nomi dei clienti
-let SQ = null
-const quando = t => { const d = new Date(t), o = new Date(); return d.toDateString() === o.toDateString() ? 'oggi alle ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) }
-function disegnaSquadra () {
-  if (!SQ) return
-  $('visibile').checked = SQ.visibile
-  $('classifica').innerHTML = !SQ.visibile ? '<p class="vuoto">Per vedere i numeri degli altri, mostra anche i tuoi: è uno scambio alla pari.</p>'
-    : SQ.classifica.length ? '<ol class="classifica">' + SQ.classifica.map((c, i) => `<li class="${c.io ? 'io' : ''}"><span class="pos">${i + 1}</span><div><b>${esc(c.nome)}${c.io ? ' <small>(tu)</small>' : ''}</b><small>${esc(c.zona)} · ${esc(LIVELLI[c.livello - 1] ?? '')}</small></div><div class="n"><b>${c.paganti}</b><small>pagano</small></div><div class="n"><b>${c.portati}</b><small>portati</small></div><div class="n soldi"><b>${euro(c.premi)}</b><small>maturati</small></div></li>`).join('') + '</ol>'
-    : '<p class="vuoto">Ancora nessuno.</p>'
-  $('messaggi').innerHTML = SQ.messaggi.length ? SQ.messaggi.map(m => `<div class="msg${m.mio ? ' mio' : ''}${m.da === 'Leonardo' ? ' leo' : ''}"><div class="chi"><b>${esc(m.da)}</b><small>${quando(m.quando)}</small></div><p>${esc(m.testo)}</p></div>`).join('')
-    : '<p class="vuoto">Nessun messaggio. Scrivi tu il primo.</p>'
-}
-function squadra () {
-  disegnaSquadra()
-  chiama('/segnalatore/squadra').then(d => { SQ = d; disegnaSquadra() }).catch(err => { const st = $('stato-squadra'); st.className = 'stato errore'; st.textContent = spiega(err) })
-}
-$('visibile').addEventListener('change', e => {
-  const st = $('stato-squadra'); st.className = 'stato'; st.textContent = ''
-  chiama('/segnalatore/visibile', { visibile: e.target.checked }).then(d => { SQ = d; disegnaSquadra() }).catch(err => { e.target.checked = !e.target.checked; st.className = 'stato errore'; st.textContent = spiega(err) })
-})
-$('scrivi').addEventListener('submit', e => {
-  e.preventDefault(); const f = e.target, st = $('stato-squadra'), t = f.testo.value.trim(); if (!t) return
-  st.className = 'stato'; st.textContent = 'Lo mando…'
-  chiama('/segnalatore/scrivi', { testo: t }).then(d => { SQ = d; f.reset(); st.textContent = ''; disegnaSquadra() }).catch(err => { st.className = 'stato errore'; st.textContent = spiega(err) })
-})
-
-// il premio di una persona che paga (Marco, 3-12 22:39: niente più avvio per i clienti): un premio fisso, quando il cliente ha pagato
-// il primo mese, più una parte del canone per i mesi pagati, al massimo 12
-const mesiDa = dal => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number), d = new Date(); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }
-// per livello: [premio fisso in euro, parte del canone]. 1 = 30 € + 10%; 2 e 3 = 50 € + 15% (il 3 prende anche il 5% del canone dei clienti della zona, contato a parte)
-const QUOTE = { 1: [30, 0.1], 2: [50, 0.15], 3: [50, 0.15] }
-const quote = liv => QUOTE[liv] ?? QUOTE[1]
-const annoDi = ([, canone], liv) => { const [f, qc] = quote(liv); return f + canone * qc * 12 }
-function premio (p, liv = SCHEDA?.livello ?? 1) {
-  const [, canone] = PACCHETTI[p.pacchetto] ?? PACCHETTI.ia, [a, qc] = quote(liv)
-  // il premio fisso matura dopo il primo mese di canone pagato (ricerca 3-12, approvata da Marco)
-  if (p.stato === 'pagante') { const m = mesiDa(p.pagaDal); return { ora: (m >= 1 ? a : 0) + canone * qc * m, anno: a + canone * qc * 12 } }
-  if (p.stato === 'prenotato') return { ora: 0, anno: a + canone * qc * 12 }
-  return { ora: 0, anno: 0 }
-}
-function oggi () {
-  const ps = SCHEDA.portati ?? [], paga = ps.filter(p => p.stato === 'pagante').length, liv = SCHEDA.livello ?? 1
-  const ora = ps.reduce((s, p) => s + premio(p).ora, 0), anno = ps.reduce((s, p) => s + premio(p).anno, 0)
-  // 4-12: le volte che il tuo link è stato aperto (solo un numero, niente di chi l'ha aperto) e le prenotazioni dal sito arrivano da sole
-  const v = SCHEDA.visti ?? { tot: 0, mese: 0 }
-  $('numeri').innerHTML = [[v.tot, v.mese !== v.tot ? `link aperto (${v.mese} questo mese)` : 'volte che hanno aperto il link'], [ps.length, 'persone'], [ps.filter(p => p.stato === 'prenotato' || p.stato === 'pagante').length, 'hanno prenotato'], [paga, 'pagano'], [euro(ora), 'premi maturati']]
-    .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')
-  const serve = liv === 1 ? 3 : 10
-  const piu = liv === 1 ? ` Da Venditore, su un cliente «Con IA», prendi ${euro(annoDi(PACCHETTI.ia, 2))} in un anno invece di ${euro(annoDi(PACCHETTI.ia, 1))}.` : liv === 2 ? ' Da Responsabile di zona prendi anche il 5% del canone di tutti i clienti della zona.' : ''
-  const annoSu = anno && liv === 1 ? ps.reduce((s, p) => s + premio(p, 2).anno, 0) : 0
-  $('prossimo').innerHTML = `<b>Livello ${liv}, ${LIVELLI[liv - 1]}.</b> ` + (liv >= 3 ? 'Sei al livello più alto.' : paga >= serve ? `Hai ${paga} clienti paganti: parlane con Leonardo per salire di livello.` : `Ti ${serve - paga === 1 ? 'manca 1 cliente pagante' : 'mancano ' + (serve - paga) + ' clienti paganti'} per diventare ${LIVELLI[liv]}.`) + piu +
-    (anno ? ` Con chi ha prenotato o paga, in un anno arrivi a circa ${euro(anno)}${annoSu > anno ? ` (da Venditore sarebbero ${euro(annoSu)})` : ''}.` : '')
-  $('mossa').innerHTML = '<b>La tua prossima mossa</b><p>' + mossa(ps, paga, liv, serve) + '</p><small>È solo un suggerimento: fai con i tuoi tempi.</small>'
-  $('barra').style.width = (liv >= 3 ? 100 : Math.min(100, paga / serve * 100)) + '%'
-}
-// la prossima mossa (Marco, 3-12 21:44: «il gestionale gli aiuta a farli in caso vogliano farlo»): un suggerimento, mai un obbligo
-function mossa (ps, paga, liv, serve) {
-  const nome = p => '<b>' + esc(p.nome) + '</b>'
-  const cont = ps.filter(p => p.stato === 'contatto'), demo = ps.filter(p => p.stato === 'demo'), pren = ps.filter(p => p.stato === 'prenotato')
-  if (!ps.length && SCHEDA.visti?.tot) return `Il tuo link è stato aperto ${SCHEDA.visti.tot === 1 ? 'una volta' : SCHEDA.visti.tot + ' volte'}. Se sai a chi l'hai mandato, segnalalo nella scheda Persone: così Leonardo lo segue.`
-  if (!ps.length) return 'Pensa a tre persone che hanno un\'attività con clienti, appuntamenti o prenotazioni da seguire, e manda loro il tuo link. Oppure segnalale nella scheda Persone.'
-  if (demo.length) return `${nome(demo[0])} ha visto la demo: se ha domande, digli che lo chiama Leonardo. Non c'è costo di avvio: solo il canone.`
-  if (cont.length) return `Hai girato il link a ${cont.length === 1 ? nome(cont[0]) : cont.length + ' persone'}: fra qualche giorno chiedi se ${cont.length === 1 ? 'ha' : 'hanno'} guardato la demo. Una volta sola, senza insistere.`
-  if (pren.length) return `${nome(pren[0])} ha prenotato: lo chiama Marco per partire. Tu intanto pensa a chi altro potrebbe servire.`
-  if (liv < 3 && paga < serve) return `Ti ${serve - paga === 1 ? 'manca 1 cliente pagante' : 'mancano ' + (serve - paga) + ' clienti paganti'} per diventare ${LIVELLI[liv]}: pensa a un'altra persona a cui mandare il link.`
-  if (liv === 1) return 'Hai i clienti per diventare Venditore: chiedi a Leonardo una giornata di demo insieme.'
-  return 'Stai andando forte. Se vuoi, scrivi un consiglio agli altri nella bacheca della squadra.'
-}
-function persone () {
-  const ps = [...(SCHEDA.portati ?? [])].reverse()
-  $('persone').innerHTML = ps.length ? ps.map(p => {
-    const pr = premio(p)
-    return `<div class="persona"><div class="riga1"><b>${esc(p.nome)}</b><small>${esc(p.comune)}</small>${pr.ora ? `<span class="euro">${euro(pr.ora)}</span>` : pr.anno ? `<span class="euro" style="color:var(--tenue)">fino a ${euro(pr.anno)}</span>` : ''}</div>
-      <div class="sotto"><span class="stati scelte"><button type="button" aria-pressed="true" tabindex="-1">${p.controllato ? esc(STATI[p.stato] ?? p.stato) : p.prenotaSito ? 'Ha prenotato: Leonardo la controlla' : 'Leonardo la sta controllando'}</button></span>${p.stato === 'pagante' || p.stato === 'prenotato' ? `<small>${esc(PACCHETTI[p.pacchetto]?.[0] ?? '')}</small>` : ''}${p.prenotaSito ? `<small>prenotato col tuo codice il ${esc(p.prenotaSito.split('-').reverse().join('-'))}</small>` : ''}</div></div>`
-  }).join('') : '<p class="vuoto">Ancora nessuno. Gira il tuo link, o segnala qui un\'attività che conosci.</p>'
-}
-$('nuova').addEventListener('submit', e => {
-  e.preventDefault(); const f = e.target, st = $('stato-persone'); if (!f.nome.value.trim()) return
-  st.className = 'stato'; st.textContent = 'La mando a Leonardo…'
-  chiama('/segnalatore/segnala', { nome: f.nome.value, comune: f.comune.value })
-    .then(d => { SCHEDA = d.scheda; const s = leggi(); s.scheda = d.scheda; scrivi(s); f.reset(); st.textContent = 'Mandata: Leonardo la controlla e ti aggiorna qui.'; persone() })
-    .catch(err => { st.className = 'stato errore'; st.textContent = spiega(err) })
-})
-
-function premi () {
-  const liv = SCHEDA?.livello ?? 1, [qa, qc] = quote(liv), su = liv === 1
-  $('quota').innerHTML = `<b>Un premio di ${qa} € e il ${qc * 100}% del canone per 12 mesi</b>, su ogni cliente che hai portato e che paga${liv === 3 ? ', più il 5% del canone dei clienti della zona' : ''}. Ecco un esempio sui tre pacchetti di Mirion:`
-  // una card di vetro per pacchetto, come le card di Mirion (Marco, 3-12 21:33: «stile Mirion»)
-  $('premi').innerHTML = Object.values(PACCHETTI).map(pk => {
-    const [nome, canone] = pk, a = qa, c = canone * qc
-    return `<div class="pacchetto"><div class="pt"><b>${nome}</b><span class="etichetta">${canone} €/mese</span></div>
-      <div class="cifre"><div><b>${euro(a)}</b><span>premio fisso</span></div><div><b>${euro(c)}</b><span>al mese</span></div><div class="tot"><b>${euro(a + c * 12)}</b><span>in un anno</span></div></div>
-      ${su ? `<div class="sali"><span>Da Venditore</span><b>${euro(annoDi(pk, 2))}</b><span>in un anno</span></div>` : ''}</div>`
-  }).join('')
-
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-copia]'); if (!b) return
-  navigator.clipboard?.writeText(LINK).then(() => { const t = b.textContent; b.textContent = 'Copiato'; setTimeout(() => { b.textContent = t }, 1600) }, () => {})
-})
-
-// all'apertura: se su questo telefono è già entrato, la sua scheda (subito quella salvata, poi quella aggiornata da Sava);
-// se arriva da un link con ?c=, il codice è già scritto e basta toccare «Entra»; altrimenti la richiesta
-const q = new URLSearchParams(location.search), io = leggi()
-if (io.token && io.scheda) {
-  apri(io.scheda)
-  chiama('/segnalatore/io').then(d => { io.scheda = d.scheda; scrivi(io); SCHEDA = d.scheda; premi(); vai(location.hash.slice(1) || 'oggi') })
-    .catch(err => { if (err.stato === 401) { scrivi({ avviso: err.message }); location.reload() } })
-} else {
-  // uscito perché il PIN è cambiato o perché ora serve il PIN (dal 4-12): si dice perché
-  if (io.avviso) { $('stato-codice').className = 'stato errore'; $('stato-codice').textContent = io.avviso + ' Il PIN te lo dà Leonardo.'; scrivi({}); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
-  if (q.get('c')) { document.querySelector('#entra [name=codice]').value = q.get('c'); document.querySelector('#entra [name=pin]').focus(); document.getElementById('entra').scrollIntoView({ block: 'center' }) }
-}
 </script>
 </body>
 </html>
