@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancellare i dati · Mirion</title>
+<meta name="description" content="Come togliere a Mirion l'accesso a Facebook, Instagram, WhatsApp, Google e agli altri servizi, e come chiederci di cancellare i tuoi dati.">
+<meta name="theme-color" content="#0f0a11">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/caratteri.css">
+<link rel="stylesheet" href="pagina.css">
+<!-- BOZZA del 29-11-2026, scritta da Claude. È la pagina delle «istruzioni per l'eliminazione dei dati» che chiede l'app Meta «Mirion»
+     (URL: https://mirionsoftware.com/cancellazione-dati.html) e che serve anche a Google. Segue la procedura 10 delle bozze legali di Sava
+     (Procedura per i diritti delle persone). NON è consulenza legale: va fatta controllare al consulente privacy prima della revisione Meta. -->
+<style>
+  .testo ol, .testo ul { padding-left: 1.3rem; display: grid; gap: 8px; }
+  .testo b { color: var(--testo); }
+  .passo { margin-top: 18px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--linea); background: color-mix(in srgb, var(--carta) 85%, transparent); }
+  .passo h3 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--titoli); letter-spacing: -.02em; color: var(--testo); }
+  .passo p { margin: 6px 0 0; }
+  .mail { display: inline-flex; align-items: center; height: 46px; padding: 0 1.2rem; border-radius: 14px; margin-top: 12px; font: 600 .95rem var(--corpo); text-decoration: none; color: #1a0f1c; background: linear-gradient(90deg, var(--lilla), var(--arancio)); }
+</style>
+</head>
+<body>
+<header class="cima"><a class="marchio" href="./"><img src="favicon.svg" alt="">Mirion</a></header>
+<main class="testo">
+  <h1>Cancellare i tuoi dati</h1>
+  <p class="data">Istruzioni per togliere i collegamenti e cancellare i dati · aggiornate il 29 novembre 2026</p>
+
+  <p>Mirion è un programma che gira sul tuo computer. I dati che legge da Facebook, Instagram, WhatsApp, Google e dagli altri servizi che colleghi restano sul tuo computer e non arrivano a noi. Per questo, nella maggior parte dei casi, puoi cancellarli da solo in pochi minuti. Se preferisci, lo facciamo noi: basta una mail.</p>
+
+  <h2>1. Togli il collegamento da Mirion</h2>
+  <div class="passo">
+    <h3>Dentro il programma</h3>
+    <ol>
+      <li>Apri Mirion e vai in <b>Flussi → Le API</b> (il centro di controllo dei collegamenti).</li>
+      <li>Scegli il servizio (per esempio Meta, Google o Microsoft) e togli il collegamento.</li>
+      <li>Mirion cancella dal tuo computer la chiave d'accesso e i dati che aveva letto da quel servizio, e smette subito di leggerli.</li>
+    </ol>
+  </div>
+
+  <h2>2. Togli il permesso anche dal servizio</h2>
+  <p>Così Mirion non può più usare il vecchio accesso, nemmeno da un altro computer.</p>
+  <div class="passo">
+    <h3>Facebook e Instagram</h3>
+    <ol>
+      <li>Su Facebook apri <b>Impostazioni e privacy → Impostazioni → App e siti web</b> (o vai su <a href="https://www.facebook.com/settings?tab=business_tools" rel="noopener">facebook.com/settings?tab=business_tools</a> per le integrazioni aziendali).</li>
+      <li>Trova <b>Mirion</b> e premi <b>Rimuovi</b>.</li>
+      <li>Se Facebook te lo propone, spunta anche la cancellazione delle attività fatte con Mirion.</li>
+    </ol>
+    <p>Per Instagram vale lo stesso: il profilo professionale è collegato tramite la tua Pagina Facebook.</p>
+  </div>
+  <div class="passo">
+    <h3>WhatsApp</h3>
+    <p>Se hai collegato il numero aziendale con WhatsApp Business Platform, in <b>Meta Business Suite → Impostazioni → Utenti → Utenti di sistema</b> togli l'accesso a Mirion o elimina il token che avevi creato.</p>
+  </div>
+  <div class="passo">
+    <h3>Google (Gmail, Calendar, YouTube, Business Profile)</h3>
+    <p>Vai su <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>, apri <b>Mirion</b> e premi <b>Rimuovi tutti gli accessi</b>.</p>
+  </div>
+  <div class="passo">
+    <h3>Microsoft 365</h3>
+    <p>Vai su <a href="https://myapps.microsoft.com" rel="noopener">myapps.microsoft.com</a> (account di lavoro) o su <a href="https://account.live.com/consent/Manage" rel="noopener">account.live.com/consent/Manage</a> (account personale) e togli Mirion.</p>
+  </div>
+  <div class="passo">
+    <h3>Gli altri servizi</h3>
+    <p>TikTok, LinkedIn, Stripe, Cal.com e Telegram hanno un elenco delle app collegate nelle impostazioni del tuo account: togli Mirion da lì. Per Stripe, Cal.com, Telegram e Anthropic, se avevi creato una chiave apposta per Mirion, cancellala dal pannello del servizio.</p>
+  </div>
+
+  <h2>3. Se vuoi cancellare tutto</h2>
+  <p>Disinstalla Mirion dal computer e cancella le cartelle dei suoi dati (su Windows: la cartella di Mirion dentro <b>%APPDATA%</b> e, se c'è, <b>%USERPROFILE%\.mirion</b>). Con la cartella spariscono anche le chiavi cifrate e tutto quello che Mirion aveva salvato.</p>
+
+  <h2>4. Chiedilo a noi</h2>
+  <p>Se non riesci a farlo da solo, o vuoi che cancelliamo i dati che abbiamo noi (per esempio quelli che ci hai mandato con il modulo del sito o per email), scrivici dall'indirizzo che usi con noi. Nella mail indica il tuo nome e cosa vuoi cancellare; se ci scrivi per Facebook o Instagram, aggiungi il nome della tua Pagina.</p>
+  <a class="mail" href="mailto:mirion.exe.mail@gmail.com?subject=Cancellazione%20dei%20miei%20dati">Scrivi a mirion.exe.mail@gmail.com</a>
+  <ul style="margin-top:22px">
+    <li>Ti rispondiamo per confermare di aver ricevuto la richiesta e la completiamo <b>entro 30 giorni</b>, gratis.</li>
+    <li>Cancelliamo i dati ovunque li abbiamo (posta, elenchi dei contatti) e ti scriviamo quando è fatto.</li>
+    <li>Teniamo solo quello che la legge ci obbliga a tenere, per esempio le fatture per 10 anni, e te lo diciamo.</li>
+  </ul>
+  <p>Se usi Mirion Fit tramite il tuo personal trainer, i dati dell'app li gestisce il trainer: puoi chiedere a lui, oppure scrivere a noi e gli passiamo la richiesta. I dettagli sono nella <a href="fit/privacy.html">privacy di Mirion Fit</a>.</p>
+
+  <p>Tutto su come usiamo i dati è nella <a href="privacy.html">informativa privacy</a>. Se pensi che non abbiamo rispettato una tua richiesta, puoi fare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+
+  <p style="margin-top:36px"><a href="./">← Torna al sito</a></p>
+</main>
+<footer>© 2026 Marco Giani · Mirion · <a href="privacy.html">Privacy</a> · <a href="cancellazione-dati.html">Cancellare i dati</a> · <a href="mailto:mirion.exe.mail@gmail.com">mirion.exe.mail@gmail.com</a></footer>
+</body>
+</html>
