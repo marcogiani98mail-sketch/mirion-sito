@@ -168,6 +168,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 .ig { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
 .ig .bollo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, var(--lilla), var(--arancio)); color: #1a0f1c; }
 .ig .bollo svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+.percentuali { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.percentuali div { flex: 1 1 200px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--viola); background: linear-gradient(160deg, color-mix(in srgb, var(--viola) 18%, var(--carta)), var(--carta)); display: grid; gap: 4px; }
+.percentuali b { font: 700 1.9rem/1 var(--titoli); background: linear-gradient(90deg, var(--lilla), var(--arancio)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.percentuali span { color: var(--testo-2); font-size: .9rem; }
+.guadagno { display: grid; gap: 6px; margin-top: 14px; }
+.guadagno > div { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); font-size: .92rem; }
+.guadagno > div span:nth-child(n+2) { text-align: right; } .guadagno small { display: block; color: var(--tenue); font-size: .8rem; }
+.guadagno .g-testa { background: none; border: 0; padding-block: 0; color: var(--tenue); font-size: .78rem; font-weight: 700; }
+.guadagno .g-tot { font-weight: 700; color: var(--testo); }
+@media (max-width: 560px) { .guadagno > div { grid-template-columns: 1.3fr 1fr 1fr; } .guadagno > div span:nth-child(2) { display: none; } }
+.tasti-f { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tasti-f .lascia { height: 44px; padding: 0 1rem; border-radius: 12px; border: 1px solid var(--linea-forte); background: none; color: var(--testo-2); cursor: pointer; font: 600 .88rem var(--corpo); }
 .tabella { display: grid; gap: 6px; margin-top: 14px; }
 .riga-t { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); font-size: .9rem; }
 .riga-t small { display: block; color: var(--tenue); font-size: .78rem; } .riga-t span:nth-child(n+3) { text-align: right; font-weight: 700; }
@@ -338,6 +350,21 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 
     <div data-vista="regole" hidden>
       <section class="blocco vetro">
+        <h2>Come guadagni</h2>
+        <p>Su ogni cliente che hai portato e che paga. Si guadagna solo quando il cliente paga: niente quote per entrare.</p>
+        <div class="percentuali">
+      <div><b>30 €</b><span>per ogni cliente che hai portato, quando ha pagato il primo mese</span></div>
+      <div><b>10%</b><span>del canone che paga ogni mese, per 12 mesi</span></div>
+    </div>
+        <div class="guadagno">
+      <div class="g-testa"><span>Pacchetto del cliente</span><span>Premio fisso</span><span>10% del canone</span><span>In 12 mesi</span></div>
+      <div><span><b>Base</b><small>39 € al mese</small></span><span>30 €</span><span>3,90 € al mese</span><span class="g-tot">76,80 €</span></div>
+      <div><span><b>Con IA</b><small>59 € al mese</small></span><span>30 €</span><span>5,90 € al mese</span><span class="g-tot">100,80 €</span></div>
+      <div><span><b>Con agenti</b><small>99 € al mese</small></span><span>30 €</span><span>9,90 € al mese</span><span class="g-tot">148,80 €</span></div>
+    </div>
+        <p class="piccolo" style="margin-top:10px">Il premio fisso matura quando il cliente ha pagato il primo mese; il 10% matura mese per mese, mentre il cliente paga. Te li paghiamo dopo che il cliente ha pagato noi.</p>
+      </section>
+      <section class="blocco vetro">
         <h2>Come va un cliente</h2>
         <ol class="regole">
           <li><b>Tu</b> fai conoscere Mirion: giri il tuo link, porti follower alla pagina Instagram e segnali qui le attività interessate.</li>
@@ -418,7 +445,7 @@ const SQUADRA_FINTA = () => ({ visibile: FINTA.visibile, persone: 4,
 function finto (percorso, corpo) {
   if (percorso === '/segnalatore/io') return { scheda: FINTA }
   if (percorso === '/segnalatore/segnala') { FINTA.portati.push({ nome: corpo.nome, comune: corpo.comune, stato: 'contatto', pacchetto: 'ia', controllato: false, dal: OGGI() }); return { scheda: FINTA } }
-  if (percorso === '/segnalatore/incontro') { const p = FINTA.portati.find(x => x.nome === corpo.nome && (x.comune ?? '') === (corpo.comune ?? '')); if (p) p.incontro = { modo: corpo.modo, giorno: corpo.giorno, ora: corpo.ora, nota: corpo.nota, stato: 'chiesto' }; return { scheda: FINTA } }
+  if (percorso === '/segnalatore/incontro') { const p = FINTA.portati.find(x => x.nome === corpo.nome && (x.comune ?? '') === (corpo.comune ?? '')); if (p && corpo.annulla) p.incontro = null; else if (p) p.incontro = { modo: corpo.modo, giorno: corpo.giorno, ora: corpo.ora, nota: corpo.nota, stato: 'chiesto' }; return { scheda: FINTA } }
   if (percorso === '/segnalatore/ricorda') { const p = FINTA.portati.find(x => x.nome === corpo.nome && (x.comune ?? '') === (corpo.comune ?? '')); if (p) { p.ricorda = corpo.ricorda; p.notaMia = corpo.nota } return { scheda: FINTA } }
   if (percorso === '/segnalatore/visibile') { FINTA.visibile = corpo.visibile; return SQUADRA_FINTA() }
   if (percorso === '/segnalatore/squadra') return SQUADRA_FINTA()
@@ -555,13 +582,33 @@ function persone () {
       <div class="sotto"><span class="stato-p">${esc(stato)}</span>${p.stato === 'pagante' || p.stato === 'prenotato' ? `<small>${esc(PACCHETTI[p.pacchetto]?.[0] ?? '')}${p.stato === 'pagante' ? ` · ${pr.mesi} ${pr.mesi === 1 ? 'mese pagato' : 'mesi pagati'} su 12` : ''}</small>` : ''}<small>dal ${esc(data(p.dal))}</small></div>
       ${inc(p.incontro)}
       ${ORGANIZZA === i ? `<form class="organizza" data-org="${i}"><div class="modi" role="radiogroup" aria-label="Come"><label><input type="radio" name="modo" value="incontro" checked>Un incontro</label><label><input type="radio" name="modo" value="chiamata">Una chiamata</label></div>
-        <div class="campi"><label>Il giorno<input type="date" name="giorno" min="${OGGI()}" value="${esc(p.incontro?.giorno ?? '')}" required></label><label>L'ora<input type="time" name="ora" value="${esc(p.incontro?.ora ?? '')}"></label><label>Una nota per Leonardo<input type="text" name="nota" maxlength="200" placeholder="Es. meglio di mattina, al B&amp;B"></label></div>
-        <button type="submit">Manda a Leonardo</button></form>` : ''}
-      ${APERTA === i ? `<form class="ricorda" data-i="${i}"><label>Ricontattala il<input type="date" name="ricorda" value="${esc(p.ricorda)}"></label><label>La tua nota<input type="text" name="nota" maxlength="200" value="${esc(p.notaMia)}" placeholder="Solo per te"></label><button type="submit">Salva</button></form>`
+        <div class="campi"><label>Il giorno<input type="date" name="giorno" min="${OGGI()}" value="${esc(p.incontro?.giorno ?? '')}" required></label><label>L'ora<input type="time" name="ora" value="${esc(p.incontro?.ora ?? '')}"></label><label>Una nota per Leonardo<input type="text" name="nota" maxlength="200" placeholder="Es. meglio di mattina, da lui in negozio"></label></div>
+        <div class="tasti-f"><button type="submit">Manda a Leonardo</button><button type="button" class="lascia" data-chiudi>Lascia</button>${p.incontro?.stato === 'chiesto' ? `<button type="button" class="lascia" data-annulla="${i}">${TOGLI === 'inc' + i ? 'Tocca ancora: annulla la richiesta' : 'Annulla la richiesta'}</button>` : ''}</div></form>` : ''}
+      ${APERTA === i ? `<form class="ricorda" data-i="${i}"><label>Ricontattala il<input type="date" name="ricorda" value="${esc(p.ricorda)}"></label><label>La tua nota<input type="text" name="nota" maxlength="200" value="${esc(p.notaMia)}" placeholder="Solo per te"></label><div class="tasti-f"><button type="submit">Salva</button><button type="button" class="lascia" data-chiudi>Lascia</button>${p.ricorda || p.notaMia ? `<button type="button" class="lascia" data-togli-ric="${i}">${TOGLI === 'ric' + i ? 'Tocca ancora: togli' : 'Togli il promemoria'}</button>` : ''}</div></form>`
         : `<div class="azioni-p">${perso || p.stato === 'pagante' || ORGANIZZA === i || ['fissato', 'fatto'].includes(p.incontro?.stato) ? '' : `<button type="button" class="promemoria" data-org-apri="${i}">${p.incontro ? 'Cambia giorno o ora' : 'Organizza con Leonardo'}</button>`}<button type="button" class="promemoria" data-apri="${i}">${p.ricorda ? 'Da ricontattare il ' + esc(data(p.ricorda)) : 'Segnati quando ricontattarla'}${p.notaMia ? ' · ' + esc(p.notaMia) : ''}</button></div>`}</div>`
   }).join('') : '<p class="vuoto">Ancora nessuno. Gira il tuo link, o segnala qui un\'attività che conosci.</p>'
 }
+// tornare indietro (Marco, 4-12): ogni modulo si chiude con «Lascia»; promemoria e richiesta si tolgono con un secondo tocco
+let TOGLI = null
 $('persone').addEventListener('click', e => {
+  if (e.target.closest('[data-chiudi]')) { APERTA = null; ORGANIZZA = null; TOGLI = null; persone(); return }
+  const st = $('stato-persone'), errore = err => { st.className = 'stato errore'; st.textContent = spiega(err) }
+  const tr = e.target.closest('[data-togli-ric]')
+  if (tr) {
+    const i = Number(tr.getAttribute('data-togli-ric')), p = SCHEDA.portati[i]
+    if (TOGLI !== 'ric' + i) { TOGLI = 'ric' + i; persone(); return }
+    TOGLI = null
+    chiama('/segnalatore/ricorda', { nome: p.nome, comune: p.comune, ricorda: '', nota: '' }).then(d => { aggiorna(d.scheda); APERTA = null; st.className = 'stato'; st.textContent = 'Promemoria tolto.'; persone() }).catch(errore)
+    return
+  }
+  const an = e.target.closest('[data-annulla]')
+  if (an) {
+    const i = Number(an.getAttribute('data-annulla')), p = SCHEDA.portati[i]
+    if (TOGLI !== 'inc' + i) { TOGLI = 'inc' + i; persone(); return }
+    TOGLI = null
+    chiama('/segnalatore/incontro', { nome: p.nome, comune: p.comune, annulla: true }).then(d => { aggiorna(d.scheda); ORGANIZZA = null; st.className = 'stato'; st.textContent = 'Richiesta annullata: Leonardo non la vede più.'; persone() }).catch(errore)
+    return
+  }
   const b = e.target.closest('[data-apri]'); if (b) { APERTA = Number(b.getAttribute('data-apri')); ORGANIZZA = null; persone() }
   const o = e.target.closest('[data-org-apri]'); if (o) { ORGANIZZA = Number(o.getAttribute('data-org-apri')); APERTA = null; persone() }
 })
