@@ -265,16 +265,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       <section class="blocco vetro">
         <h2>Chi segnalare</h2>
         <div class="chi-segnalare">
-          <div><b>Chi ha un B&amp;B o una casa vacanza</b><span>Prenotazioni da più portali, schedine alla Questura, tassa di soggiorno, messaggi agli ospiti: Mirion li tiene in un posto solo.</span></div>
-          <div><b>Chi gestisce appartamenti per altri</b><span>Più alloggi, più proprietari, più pulizie da organizzare: è chi ne ha più bisogno.</span></div>
-          <div><b>Chi fa pulizie e check-in per gli affitti brevi</b><span>Turni, chiavi, foto a fine pulizia e conti per ogni alloggio.</span></div>
+          <div><b>Chi ha un'attività e perde tempo in lavori ripetitivi</b><span>Messaggi, appuntamenti, fatture, promemoria fatti a mano ogni giorno: Mirion li fa al posto suo.</span></div>
+          <div><b>Chi tiene tutto su fogli e chat</b><span>Clienti, ordini e conti sparsi fra quaderni, Excel e WhatsApp: Mirion li mette in un posto solo.</span></div>
+          <div><b>Chi gestisce persone o più sedi</b><span>Turni, compiti e conti da tenere in ordine: è chi ne ha più bisogno.</span></div>
         </div>
         <details class="consigli"><summary>Come parlarne, se ti serve</summary>
           <ul>
             <li><b>Parti da chi conosci davvero</b> e che è d'accordo a ricevere il link.</li>
             <li><b>Non spiegare tutto tu</b>: manda il link, la demo spiega da sola. Se hanno domande, ci pensa Leonardo.</li>
             <li><b>Se sono interessati</b>, organizza con Leonardo un incontro o una chiamata: nella scheda Persone, «Organizza con Leonardo». Poi segue tutto lui.</li>
-            <li><b>Il momento giusto</b> è quando si lamentano di messaggi, prenotazioni o burocrazia.</li>
+            <li><b>Il momento giusto</b> è quando si lamentano di lavori ripetitivi, messaggi o burocrazia.</li>
             <li><b>Dopo una settimana</b> chiedi se hanno guardato la demo. Una volta sola, senza insistere.</li>
             <li><b>Non c'è costo di avvio</b>: si paga solo il canone al mese.</li>
           </ul>
@@ -514,7 +514,7 @@ function mossa (ps) {
   const sentire = ps.filter(p => p.ricorda && p.ricorda <= OGGI())
   if (sentire.length) return `Oggi è il giorno per ricontattare ${nome(sentire[0])}${sentire.length > 1 ? ` e altre ${sentire.length - 1}` : ''}: lo trovi qui sotto.`
   if (!ps.length && SCHEDA.visti?.tot) return `Il tuo link è stato aperto ${SCHEDA.visti.tot === 1 ? 'una volta' : SCHEDA.visti.tot + ' volte'}. Se sai a chi l'hai mandato, segnalalo nella scheda Persone: così Leonardo lo segue.`
-  if (!ps.length) return 'Pensa a tre persone che hanno un B&B, una casa vacanza o che gestiscono appartamenti, e manda loro il tuo link. Oppure segnalale nella scheda Persone.'
+  if (!ps.length) return 'Pensa a tre persone che hanno un\'attività e perdono tempo in lavori ripetitivi, e manda loro il tuo link. Oppure segnalale nella scheda Persone.'
   const fissati = ps.filter(p => p.incontro?.stato === 'fissato').sort((a, b) => (a.incontro.giorno + a.incontro.ora).localeCompare(b.incontro.giorno + b.incontro.ora))
   if (fissati.length) return `${MODO[fissati[0].incontro.modo] ?? 'Incontro'} con ${nome(fissati[0])} fissat${fissati[0].incontro.modo === 'chiamata' ? 'a' : 'o'} ${quandoInc(fissati[0].incontro)}: avvisa la persona, se serve. Il resto lo fa Leonardo.`
   const daOrg = ps.filter(p => p.controllato && ['contatto', 'demo'].includes(p.stato) && !p.incontro)
