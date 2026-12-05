@@ -142,6 +142,9 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 .chi-segnalare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
 .chi-segnalare div { padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 6px; }
 .chi-segnalare b { font: 700 1rem/1.25 var(--titoli); } .chi-segnalare span { color: var(--testo-2); font-size: .9rem; }
+.chi-segnalare.idee { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .chi-segnalare.idee { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .chi-segnalare.idee { grid-template-columns: 1fr; } }
 .percorso { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; counter-reset: p; }
 .percorso li { counter-increment: p; font-size: .74rem; color: var(--tenue); padding-top: 10px; border-top: 4px solid var(--linea); }
 .percorso li.fatto { border-top-color: var(--viola); color: var(--testo-2); }
@@ -287,6 +290,23 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
             </div>
           </div>
         </div>
+      </section>
+      <!-- 5-12 (Marco: «metti anche un'area con delle idee su come fare a spargere la voce»): idee, non messaggi pronti da copiare -->
+      <section class="blocco vetro" id="idee">
+        <p class="occhiello">Idee per spargere la voce</p>
+        <h2 style="margin-top:4px">Come far conoscere Mirion, senza fare spam</h2>
+        <p>Qualche idea da provare. Usa le tue parole: funzionano meglio di qualunque testo pronto.</p>
+        <div class="chi-segnalare idee">
+          <div><b>Condividi i post di Mirion</b><span>Quando esce un post o un reel su @mirion.isvs, mettilo nelle tue storie di Instagram o nello stato di WhatsApp, con il tuo link.</span></div>
+          <div><b>Metti like e commenta</b><span>Ogni like, commento o condivisione ai post di @mirion.isvs fa vedere la pagina a più persone. Bastano due secondi.</span></div>
+          <div><b>Fai vedere la demo dal telefono</b><span>Quando qualcuno ti racconta del suo lavoro, apri la demo dal tuo link e fagliela vedere lì: in un minuto capisce cos'è.</span></div>
+          <div><b>Pensa a chi ha un B&amp;B o una casa vacanza</b><span>Oggi Mirion si concentra su B&amp;B, affitti brevi e imprese di pulizie: sono le persone a cui serve di più, e quelle che segue meglio.</span></div>
+          <div><b>Chiedi «conosci qualcuno che…?»</b><span>Ai tuoi amici e parenti chiedi se conoscono qualcuno con un B&amp;B o un'attività piena di lavori ripetitivi. Se è d'accordo, segnalalo qui.</span></div>
+          <div><b>Usa il QR, di persona</b><span>A una cena, in negozio, a un evento: fai inquadrare il QR del tuo link. Chi prenota arriva da solo nella tua scheda Persone.</span></div>
+          <div><b>Lascia parlare Leonardo</b><span>Non serve spiegare tutto: appena qualcuno è curioso, organizza con Leonardo una chiamata di dieci minuti dalla scheda Persone.</span></div>
+          <div><b>Racconta cosa funziona</b><span>Se un'idea ti ha portato qualcuno, scrivila nella bacheca della squadra: la proveranno anche gli altri.</span></div>
+        </div>
+        <p class="piccolo" style="margin-top:12px">Sempre e solo con persone che conosci e che sono d'accordo: niente gruppi a caso, niente messaggi a sconosciuti.</p>
       </section>
       <section class="blocco vetro">
         <h2>Chi segnalare</h2>
