@@ -230,7 +230,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       <h2>Quanto guadagni</h2>
       <p>Su ogni cliente che hai portato e che paga. I clienti non pagano nessun costo di avvio, solo il canone al mese.</p>
         <div class="percentuali">
-      <div><b>30 €</b><span>per ogni cliente che hai portato, quando ha pagato il primo mese</span></div>
+      <div><b>30 €</b><span>per ogni cliente che hai portato, quando ha pagato i primi 2 mesi</span></div>
       <div><b>10%</b><span>del canone che paga ogni mese, per 12 mesi</span></div>
     </div>
         <div class="guadagno">
@@ -408,7 +408,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
         <h2>Come guadagni</h2>
         <p>Su ogni cliente che hai portato e che paga. Si guadagna solo quando il cliente paga: niente quote per entrare.</p>
         <div class="percentuali">
-      <div><b>30 €</b><span>per ogni cliente che hai portato, quando ha pagato il primo mese</span></div>
+      <div><b>30 €</b><span>per ogni cliente che hai portato, quando ha pagato i primi 2 mesi</span></div>
       <div><b>10%</b><span>del canone che paga ogni mese, per 12 mesi</span></div>
     </div>
         <div class="guadagno">
@@ -417,7 +417,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       <div><span><b>Con IA</b><small>59 € al mese</small></span><span>30 €</span><span>5,90 € al mese</span><span class="g-tot">100,80 €</span></div>
       <div><span><b>Con agenti</b><small>99 € al mese</small></span><span>30 €</span><span>9,90 € al mese</span><span class="g-tot">148,80 €</span></div>
     </div>
-        <p class="piccolo" style="margin-top:10px">Il premio fisso matura quando il cliente ha pagato il primo mese; il 10% matura mese per mese, mentre il cliente paga. Te li paghiamo dopo che il cliente ha pagato noi.</p>
+        <p class="piccolo" style="margin-top:10px">Il premio fisso matura quando il cliente ha pagato i primi 2 mesi; il 10% matura mese per mese, mentre il cliente paga. Te li paghiamo dopo che il cliente ha pagato noi.</p>
       </section>
       <section class="blocco vetro">
         <h2>Come va un cliente</h2>
@@ -430,9 +430,9 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
       <section class="blocco vetro">
         <h2>Quando e come si paga</h2>
         <ul class="regole">
-          <li><b>Il premio fisso matura quando il cliente ha pagato il primo mese</b>: se lascia subito, non c'è premio. Quello sul canone matura mese per mese, per 12 mesi.</li>
-          <li><b>A gennaio 2027 ti paghiamo tutto insieme</b>, appena apriamo la partita IVA: tutti i premi maturati fino ad allora.</li>
-          <li><b>Poi ogni mese</b>, quando i premi maturati arrivano almeno a 25 €; sotto, si sommano al mese dopo. Con una ricevuta per prestazione occasionale.</li>
+          <li><b>Il premio fisso matura quando il cliente ha pagato i primi 2 mesi</b>: se lascia prima, non c'è premio. Quello sul canone matura mese per mese, per 12 mesi.</li>
+          <li><b>Si paga ogni trimestre</b>, il 1° di gennaio, aprile, luglio e ottobre, a partire da gennaio 2027, appena apriamo la partita IVA.</li>
+          <li><b>Quando hai maturato almeno 50 €</b>; sotto, si sommano e passano al trimestre dopo. Quando un cliente finisce i suoi 12 mesi, il saldo te lo paghiamo comunque. Con una ricevuta per prestazione occasionale.</li>
           <li><b>Ogni pagamento lo vedi qui</b>, nella scheda Premi, con la data.</li>
           <li><b>Vale l'accordo che abbiamo firmato</b>: una pagina con chi sei, il tuo codice e queste regole.</li>
         </ul>
@@ -528,15 +528,29 @@ async function chiama (percorso, corpo) {
 const spiega = e => e.message === 'spento' || e.message === 'Failed to fetch' ? 'Il server non risponde in questo momento: riprova fra poco.' : e.message
 
 // ---------- i conti ----------
-const mesiDa = dal => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number), d = new Date(); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }
-function premio (p, liv = SCHEDA?.livello ?? 1) {
+const mesiDa = (dal, d = new Date()) => { if (!/^\d{4}-\d{2}$/.test(dal ?? '')) return 0; const [a, m] = dal.split('-').map(Number); return Math.max(0, Math.min(12, (d.getFullYear() - a) * 12 + d.getMonth() + 1 - m + 1)) }
+// 5-12 (Marco): il fisso dopo i primi 2 mesi pagati; si paga a trimestre (1 gen, apr, lug, ott) da gennaio 2027, se si arriva a 50 €;
+// finiti i 12 mesi di un cliente il saldo si paga comunque. Stesse regole del gestionale di Leonardo.
+const FISSO_DOPO = 2, SOGLIA = 50, PRIMO_PAGAMENTO = '2027-01-01'
+function premio (p, liv = SCHEDA?.livello ?? 1, al = new Date()) {
   const [, canone] = PACCHETTI[p.pacchetto] ?? PACCHETTI.ia, [a, qc] = QUOTE[liv] ?? QUOTE[1]
-  if (p.stato === 'pagante') { const m = mesiDa(p.pagaDal); return { ora: (m >= 1 ? a : 0) + canone * qc * m, anno: a + canone * qc * 12, mesi: m } }
+  if (p.stato === 'pagante') { const m = mesiDa(p.pagaDal, al); return { ora: (m >= FISSO_DOPO ? a : 0) + canone * qc * m, anno: a + canone * qc * 12, mesi: m } }
   if (p.stato === 'prenotato') return { ora: 0, anno: a + canone * qc * 12, mesi: 0 }
   return { ora: 0, anno: 0, mesi: 0 }
 }
 function maturato (x) { return (x.portati ?? []).reduce((t, p) => t + premio(p, x.livello ?? 1).ora, 0) }
 const pagato = x => (x.pagati ?? []).reduce((t, y) => t + (Number(y.euro) || 0), 0)
+function prossimoPagamento (x) {
+  const pt = (x.portati ?? []).filter(p => p.stato === 'pagante'); if (!pt.length) return null
+  const oggi = new Date(), primo = new Date(PRIMO_PAGAMENTO + 'T00:00:00Z')
+  let q = new Date(Date.UTC(oggi.getFullYear(), Math.floor(oggi.getMonth() / 3) * 3 + 3, 1)); if (q < primo) q = primo
+  for (let i = 0; i < 8; i++, q = new Date(Date.UTC(q.getUTCFullYear(), q.getUTCMonth() + 3, 1))) {
+    const al = new Date(q.getTime() - 86400000)
+    const resta = pt.reduce((t, p) => t + premio(p, x.livello ?? 1, al).ora, 0) - pagato(x)
+    if (resta > 0 && (resta >= SOGLIA || pt.some(p => mesiDa(p.pagaDal, al) >= 12))) return { quando: q.toISOString().slice(0, 10), euro: Math.round(resta * 100) / 100 }
+  }
+  return null
+}
 
 // ---------- entrare ----------
 async function entra (testo) {
@@ -697,10 +711,9 @@ function premi () {
   const avanti = (SCHEDA.portati ?? []).reduce((t, p) => t + Math.max(0, premio(p).anno - premio(p).ora), 0)
   $('conti').innerHTML = [[euro(mat), 'maturati finora'], [euro(ric), 'già ricevuti'], [euro(resta), 'da ricevere'], [euro(avanti), 'ancora da maturare con chi ha prenotato o paga']]
     .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')
-  const primo = new Date() < new Date('2027-01-01')
-  $('quando-arriva').innerHTML = resta <= 0 ? 'Non hai premi da ricevere in questo momento.'
-    : primo ? `<b>Ti arrivano a gennaio 2027</b>, tutti insieme, appena apriamo la partita IVA. Poi ogni mese.`
-      : resta >= 25 ? '<b>Ti arrivano con il prossimo pagamento del mese.</b>' : `<b>Ti arrivano quando arrivi a 25 €</b>: ne mancano ${euro(25 - resta)}, si sommano al mese dopo.`
+  const pp = prossimoPagamento(SCHEDA)
+  $('quando-arriva').innerHTML = (pp ? `<b>Prossimo pagamento: ${euro(pp.euro)} il ${esc(data(pp.quando))}.</b> ` : resta <= 0 ? 'Non hai premi da ricevere in questo momento. ' : '')
+    + 'Si paga ogni trimestre (1° gennaio, aprile, luglio, ottobre) da gennaio 2027, quando hai maturato almeno 50 €; sotto, passa al trimestre dopo.'
   const ps = (SCHEDA.portati ?? []).filter(p => p.stato === 'pagante' || p.stato === 'prenotato')
   $('tabella').innerHTML = ps.length ? '<div class="riga-t testa-t"><span>Attività</span><span>Stato</span><span>Maturato</span><span>In un anno</span></div>' + ps.map(p => { const pr = premio(p)
     return `<div class="riga-t"><span><b>${esc(p.nome)}</b><small>${esc(PACCHETTI[p.pacchetto]?.[0] ?? '')}</small></span><span>${p.stato === 'pagante' ? `paga da ${pr.mesi} ${pr.mesi === 1 ? 'mese' : 'mesi'}` : 'ha prenotato'}</span><span>${euro(pr.ora)}</span><span>${euro(pr.anno)}</span></div>` }).join('')
