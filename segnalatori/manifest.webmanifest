@@ -1,10 +1,16 @@
 {
+  "id": "/segnalatori/gestionale/",
   "name": "Mirion · Segnalatori",
   "short_name": "Segnalatori",
+  "description": "La tua pagina da segnalatore di Mirion: link, persone, premi.",
+  "lang": "it",
   "start_url": "/segnalatori/gestionale/",
   "scope": "/segnalatori/",
   "display": "standalone",
   "background_color": "#0f0a11",
   "theme_color": "#0f0a11",
-  "icons": [{ "src": "/icona-512.png", "sizes": "512x512", "type": "image/png" }]
+  "icons": [
+    { "src": "/segnalatori/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }

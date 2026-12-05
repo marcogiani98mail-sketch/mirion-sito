@@ -9,6 +9,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/segnalatori/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Segnalatori">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/caratteri.css">
 <link rel="stylesheet" href="/posti.css">
 <!-- Il gestionale del segnalatore (4-12-2026): si entra con codice + PIN; ?prova=1 mostra tutto con dati inventati. Regole nel cervello, «Segnalatori». -->
@@ -143,6 +147,11 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
 .chi-segnalare div { padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--carta-2) 80%, transparent); border: 1px solid var(--linea); display: grid; gap: 6px; }
 .chi-segnalare b { font: 700 1rem/1.25 var(--titoli); } .chi-segnalare span { color: var(--testo-2); font-size: .9rem; }
 .chi-segnalare.idee { grid-template-columns: repeat(4, 1fr); }
+.installa { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.installa[hidden] { display: none; }
+.installa .bollo { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #1a0f1c; background: linear-gradient(135deg, var(--lilla), var(--arancio)); }
+.installa .bollo svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.installa p b { color: var(--testo); }
 @media (max-width: 1000px) { .chi-segnalare.idee { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .chi-segnalare.idee { grid-template-columns: 1fr; } }
 .percorso { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; counter-reset: p; }
@@ -254,6 +263,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--linea); color: var(--tenu
         <h2>Come stai andando</h2>
         <div class="numeri" id="numeri"></div>
         <div class="mossa" id="mossa"></div>
+      </section>
+      <!-- 5-12 (Marco: «il segnalatore può installare tipo web app»): la pagina si mette nella schermata Home come un'app -->
+      <section class="blocco vetro installa" id="installa" hidden>
+        <div class="bollo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></div>
+        <div>
+          <h2>Mettila nella schermata Home</h2>
+          <p id="installa-come">Così la apri come un'app, con un tocco, senza cercare il link.</p>
+          <div class="tasti">
+            <button type="button" class="forte" id="installa-si" hidden>Installa</button>
+            <button type="button" id="installa-no">Non ora</button>
+          </div>
+        </div>
       </section>
       <section class="blocco vetro" id="da-sentire-box">
         <h2>Da ricontattare</h2>
@@ -733,6 +754,24 @@ else if (io.token && io.scheda) {
   if (io.avviso) { $('stato-codice').className = 'stato errore'; $('stato-codice').textContent = io.avviso + ' Il PIN te lo dà Leonardo.'; scrivi({}) }
   if (q.get('c')) { document.querySelector('#entra [name=codice]').value = q.get('c'); document.querySelector('#entra [name=pin]').focus() }
 }
+</script>
+<script>
+// 5-12: «Installa» dove il browser lo permette (Chrome, Edge, Android); su iPhone e iPad la strada di Safari. Sparisce se è già un'app o con «Non ora».
+(() => {
+  const box = document.getElementById('installa'), si = document.getElementById('installa-si'), come = document.getElementById('installa-come')
+  const giaApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+  let no = false; try { no = localStorage.getItem('mirion-segnalatore-installa') === 'no' } catch {}
+  if (giaApp || no) return
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  let invito = null
+  if (ios) come.innerHTML = 'Così la apri come un\'app, con un tocco. In <b>Safari</b> tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. La prima volta che la apri da lì, rientra con codice e PIN.'
+  else come.innerHTML = 'Così la apri come un\'app, con un tocco, dal telefono o dal computer. Se qui non vedi «Installa», apri il menu del browser (i tre puntini) e scegli <b>Installa app</b> o <b>Aggiungi alla schermata Home</b>.'
+  box.hidden = false
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; si.hidden = false })
+  si.addEventListener('click', async () => { if (!invito) return; invito.prompt(); const r = await invito.userChoice.catch(() => null); invito = null; si.hidden = true; if (r?.outcome === 'accepted') box.hidden = true })
+  addEventListener('appinstalled', () => { box.hidden = true })
+  document.getElementById('installa-no').addEventListener('click', () => { box.hidden = true; try { localStorage.setItem('mirion-segnalatore-installa', 'no') } catch {} })
+})()
 </script>
 </body>
 </html>
