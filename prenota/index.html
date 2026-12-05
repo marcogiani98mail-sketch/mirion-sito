@@ -23,10 +23,10 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }
 .vedi-demo svg { width: 18px; height: 18px; fill: var(--lilla); }
 .vedi-demo small { color: var(--tenue); font-size: .85rem; }
 @media (max-width: 760px) { .vedi-demo a { width: 100%; justify-content: center; } }</style>
-<!-- Marco, 2-12-2026: prezzo e canone si vedono qui e alla fine delle demo, non in home né su Instagram. Posti contati per settore:
-     ALPHA 2 posti (0 € fino al 31-3-2027, poi -20% per 12 mesi, il canone parte da solo salvo disdetta),
+<!-- Marco, 2-12-2026: prezzo e canone si vedono qui e alla fine delle demo, non in home né su Instagram. Posti contati (5-12-2026, Marco: «alpha e beta uniche per tutto, non per genere»: un solo contatore per tutti i settori):
+     ALPHA 2 posti in tutto (0 € fino al 31-3-2027, poi -20% per 12 mesi, il canone parte da solo salvo disdetta),
      NIENTE AVVIO per nessuno (Marco, 3-12 22:43: «l'avvio è troppo alto», poi «pubblica»): solo il canone al mese.
-     BETA 10 posti, si apre quando l'Alpha del settore è prenotata (1 mese di prova, poi canone pieno).
+     BETA 10 posti in tutto, si apre quando l'Alpha è prenotata (1 mese di prova, poi canone pieno).
      Fino al 1-1-2027 non si incassa niente: la prenotazione non costa e non impegna. I numeri del contatore vengono dal server di
      Mirion Alpha (GET /posti) e sono solo prenotazioni vere.
      3-12-2026, Marco: «devono esserci la selezione della sezione … 6 pagine diverse con prezzi diversi». Una pagina per settore,
@@ -43,7 +43,7 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }
   <section class="testa">
     <p class="occhiello">Posti per gennaio 2027</p>
     <h1>Prenota il <span class="sfuma">tuo posto.</span></h1>
-    <p class="lead"><span id="per-chi">Scegli il tuo settore: ognuno ha i suoi posti e i suoi prezzi.</span> I posti sono contati. Prenotare non costa nulla e non ti impegna: l'Alpha parte l'8 gennaio 2027, la Beta dal 18 gennaio 2027, in ordine di prenotazione. Il giorno esatto dell'installazione te lo diamo noi quando ti chiamiamo.</p>
+    <p class="lead"><span id="per-chi">Scegli il tuo settore: ognuno ha i suoi prezzi.</span> I posti Alpha e Beta sono contati e sono gli stessi per tutti i settori. Prenotare non costa nulla e non ti impegna: l'Alpha parte l'8 gennaio 2027, la Beta dal 18 gennaio 2027, in ordine di prenotazione. Il giorno esatto dell'installazione te lo diamo noi quando ti chiamiamo.</p>
   </section>
 
   <p class="occhiello" id="et-settore">Il tuo settore</p>
@@ -252,11 +252,11 @@ body.scegli .settori a { font-size: 1.02rem; padding: 1em 1.3em; }
     $('nota-caselle').textContent = (sp.length === c.voci.length ? 'Tutte le funzioni: è il pacchetto completo. ' : sp.length + ' funzioni su ' + c.voci.length + ': il prezzo scende con quelle che togli. ') + 'Prezzi al mese per il pacchetto ' + s.prezzi[pacchetto].nome + '. È un preventivo indicativo: Leonardo te lo conferma quando ti chiama.';
     var f = fase(s), p = suMisura(s.prezzi), sconto = p.ia.beta.scontoAvvio;
     $('contatore').innerHTML =
-      '<div class="fase vetro ' + (f === 'alpha' ? 'attiva' : 'chiusa') + '"><span class="tag">Alpha · ' + esc(NOMI[settore]) + '</span><h2>' + (s.alpha.liberi ? 'I primi ' + s.alpha.posti : 'Alpha al completo') + '</h2>' +
+      '<div class="fase vetro ' + (f === 'alpha' ? 'attiva' : 'chiusa') + '"><span class="tag">Alpha · tutti i settori</span><h2>' + (s.alpha.liberi ? 'I primi ' + s.alpha.posti + ' in tutto' : 'Alpha al completo') + '</h2>' +
         '<p class="cosa"><b>Parte l\'8 gennaio 2027.</b> Niente canone fino al 31 marzo 2027. In cambio ci dici cosa funziona e cosa no.</p>' +
         '<div class="posti" aria-hidden="true">' + quadratini(s.alpha.posti, s.alpha.presi) + '</div>' +
         '<p class="conto"><b>' + s.alpha.liberi + '</b> ' + (s.alpha.liberi === 1 ? 'posto libero' : 'posti liberi') + ' su ' + s.alpha.posti + '</p></div>' +
-      '<div class="fase vetro ' + (f === 'beta' ? 'attiva' : 'chiusa') + '"><span class="tag">Beta · ' + esc(NOMI[settore]) + '</span><h2>' + (s.beta.aperta ? (s.beta.liberi ? 'Aperta' : 'Beta al completo') : 'Si apre quando l\'Alpha è piena') + '</h2>' +
+      '<div class="fase vetro ' + (f === 'beta' ? 'attiva' : 'chiusa') + '"><span class="tag">Beta · tutti i settori</span><h2>' + (s.beta.aperta ? (s.beta.liberi ? 'Aperta' : 'Beta al completo') : 'Si apre quando l\'Alpha è piena') + '</h2>' +
         '<p class="cosa"><b>Parte dal 18 gennaio 2027.</b> Nessun costo di avvio: installiamo noi, il primo mese di prova è gratis, poi il canone.</p>' +
         '<div class="posti" aria-hidden="true">' + quadratini(s.beta.posti, s.beta.presi) + '</div>' +
         '<p class="conto"><b>' + s.beta.liberi + '</b> ' + (s.beta.liberi === 1 ? 'posto' : 'posti') + ' su ' + s.beta.posti + (s.beta.aperta ? '' : ', ancora chiusi') + '</p></div>';
